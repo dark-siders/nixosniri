@@ -1,0 +1,79 @@
+@import '/home/darkside/.cache/wal/colors-waybar.css';
+
+/* параметры вообще для всего */
+*{
+    font-family: JetBrainsMono;
+    font-size: 11px;
+}
+
+/* COLOR */
+
+@define-color bg @background;
+@define-color fg @foreground;
+@define-color textcolor @cursor;
+
+
+
+/* параметры для окна */
+window {
+    background-color: @background;
+    border-radius: 15px;
+}
+
+/* параметры для окна ввода */
+#input {
+    margin: 10 15 10 15px;
+    padding: 5;
+    border-radius: 5px;
+    border: none;
+    border-bottom: 0px solid #2f343f;
+    background-color: @foreground;
+    color: @background;
+}
+
+/* параметры для окна с приложениями */
+#inner-box {
+    background-color: @background;
+
+}
+
+/* параметры пространства вокруг окна wofi */
+#outer-box {
+    margin: 20px;
+    padding:0px;
+    background-color: @background;
+}
+
+/* параметры для полосы прокрутки */
+#scroll {
+    background-color: @background;
+}
+
+/* параметры для текста */
+#text {
+padding: 5px;
+color: @foreground;
+}
+
+/* параметры для 2й колонки если таковая имеется */
+#entry:nth-child(even){
+    background-color: @background;
+}
+
+/* параметры для выделенного пункта */
+#entry:selected {
+    border-radius: 5px;
+    background-color: @background;
+    font-color: @background;
+}
+
+/* параметры выделенного текста */
+#text:selected {
+color: @color4;
+}
+
+/* параметры для иконок */
+#img
+
+/* параметры для не выделенного */
+#unselected

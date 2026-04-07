@@ -1,0 +1,29 @@
+# ____                     _            _     
+# / ___|_      ____ _ _   _| | ___   ___| | __ 
+# \___ \ \ /\ / / _` | | | | |/ _ \ / __| |/ / 
+#  ___) \ V  V / (_| | |_| | | (_) | (__|   <  
+# |____/ \_/\_/ \__,_|\__, |_|\___/ \___|_|\_\ 
+#                     |___/                    
+
+image=/home/darkside/darkside_wallpapers/Fantasy-Landscape.png
+indicator
+ignore-empty-password
+indicator-thickness=15
+indicator-radius=150
+
+clock
+effect-blur=7x5
+effect-vignette=0.5:0,5
+ring-color=d0eed5
+key-hl-color=b4a7d6
+line-color-0000000
+inside-color=00000088
+inside-clear-color=00000088
+text-color-daa620
+text-clear-color=daa520
+ring-clear-color=890051
+separator-color=00000000
+garce=2
+fade-in-0.5
+
+

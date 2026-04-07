@@ -1,0 +1,37 @@
+{config, pkgs, ...}:
+
+{
+
+    
+ #### СЕРВИСЫ ДЛЯ РАБОТЫ СИСТЕМЫ И СОФТА ###
+### Polkit Settings 
+  security.polkit.enable = true; #Polikit для авторизации
+  security.pam.services.swaylock = {};
+
+ security.polkit.extraConfig = ''
+  polkit.addRule(function(action, subject) {
+    if (action.id.indexOf("org.freedesktop.udisks2.") == 0) {
+      return polkit.Result.YES;
+    }
+  });
+''; 
+
+
+
+
+
+ #Всякие системные настройки для адекватной работы софта
+services.udisks2.enable = true;  # Настройка отображения дисков в GnomeDisks
+services.devmon.enable = true;
+services.gvfs.enable = true;
+# Включение необходимых сервисов
+  services = {
+    dbus.enable = true;
+    upower.enable = true;
+  };
+
+programs.light.enable = true; # Активация сервиса регулировки яркости
+
+}
+
+

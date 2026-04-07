@@ -1,0 +1,15 @@
+
+
+
+
+#!/bin/env bash
+
+choice=$(printf "  Lock\n󰍃  Logout\n󰒲  Suspend\n  Reboot\n  Shutdown" |rofi -dmenu -theme ~/.config/hypr/themes/material/rofi/rofi.rasi )
+
+case "$choice" in
+  "  Lock") swaylock -C ~/.config/hypr/themes/material/swaylock ;;
+  "󰍃  Logout") pkill -KILL -u "$USER" ;;
+  "󰒲  Suspend") systemctl suspend ;;
+  "  Reboot") systemctl reboot ;;
+  "  Shutdown") systemctl poweroff ;;
+esac

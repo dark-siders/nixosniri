@@ -1,0 +1,23 @@
+# -- Настройки темы и оформления --
+#Тема офомления
+theme=GruvboxDark
+# theme=catppuccin-frappe 
+#Уровень прозрачности
+background-opacity=0.8 
+# Скрытие Бара с заголовком
+gtk-titlebar= true 
+# -- Привязки клавиш --
+# -- Создание нового окна --
+keybind = ctrl+shift+h=new_split:left
+keybind = ctrl+shift+j=new_split:down
+keybind = ctrl+shift+k=new_split:up
+keybind = ctrl+shift+l=new_split:right
+
+# -- Перемещение между окнами --
+
+keybind = ctrl+alt+j=goto_split:down
+keybind = ctrl+alt+k=goto_split:up
+keybind = ctrl+alt+h=goto_split:left
+keybind = ctrl+alt+l=goto_split:right
+
+#-- 

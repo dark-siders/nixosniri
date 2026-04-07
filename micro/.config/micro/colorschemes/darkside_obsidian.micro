@@ -1,0 +1,13 @@
+color-link color:#f92672
+color-keyword color:#f92672
+color-statement color:#ae81ff
+color-type color:#a6e22e
+color-ident color:#66d9ef
+color-constant color:#ae81ff
+color-string color:#e6db74
+color-comment color:#75715e
+color-error color:#f92672
+color-diff-add color:#a6e22e
+color-diff-del color:#f92672
+color-diff-mod color:#ae81ff
+color-diff-text color:#66d9ef
