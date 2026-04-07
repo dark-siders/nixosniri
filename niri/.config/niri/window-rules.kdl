@@ -1,0 +1,111 @@
+window-rule {
+    // Это регулярное выражение намеренно сделано максимально конкретным,
+    // так как это конфиг по умолчанию, и мы не хотим ложных срабатываний.
+    // Вы можете обойтись просто app-id="wezterm", если хотите.
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+}
+
+// Открывать картинку-в-картинке Firefox как плавающее окно по умолчанию.
+// window-window-rule {
+//     // Это регулярное выражение для app-id будет работать для обоих вариантов:
+//     // - обычный Firefox (app-id "firefox")
+//     // - Flatpak Firefox (app-id "org.mozilla.firefox")
+//     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+//     open-floating true
+// }
+
+
+// window-window-rule {
+//app-id "firefox"
+//  }
+//Скругление окон
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+// Пример: заблокировать два менеджера паролей от захвата экрана.
+// (Это правило примера закомментировано с помощью "/-".)
+/-window-window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+
+    block-out-from "screen-capture"
+
+    // Используйте это вместо этого, если вы хотите, чтобы они были видны сторонним инструментам создания скриншотов.
+    // block-out-from "screencast"
+}
+
+// Пример: включить скругленные углы для всех окон.
+// (Это правило примера закомментировано с помощью "/-".)
+window-rule {
+    match app-id="alacritty"
+    open-floating true
+
+}
+
+
+// --- Workspaces ---
+window-rule {
+    match app-id="firefox"
+    open-on-workspace "browser"
+}
+window-rule {
+    match app-id="telegram"
+    open-on-workspace "browser"
+}
+window-rule {
+    match app-id="Nautilus"
+    open-on-workspace "finder"
+}
+window-rule {
+    match app-id="nemo"
+    open-on-workspace "finder"
+}
+window-rule {
+    match app-id="obsidian"
+    open-on-workspace "obsidian"
+}
+window-rule {
+    match app-id="org.remmina.Remmina"
+    open-on-workspace "work"
+}
+window-rule {
+    match app-id="net.lutris.Lutris"
+    open-on-workspace "5"
+}
+window-rule {
+    match app-id="Spotify"
+    open-on-workspace "6"
+}
+
+// // --- Floating ---
+// window-rule {
+//     match app-id="imv"
+//     open-floating true
+// }
+// window-rule {
+//     match app-id="mpv"
+//     open-floating true
+// }
+// window-rule {
+//     match app-id="org.pulseaudio.pavucontrol"
+//     open-floating true
+// }
+// window-rule {
+//     match app-id="com.mitchellh.ghostty"
+//     open-floating true
+// }
+// window-rule {
+//     match app-id="firefox"
+//     open-floating true
+// }
+// window-rule {
+//     match app-id="net.lutris.Lutris"
+//     open-floating true
+// }
+// window-rule {
+//     match app-id="org.telegram.desktop"
+//     open-floating true
+// }

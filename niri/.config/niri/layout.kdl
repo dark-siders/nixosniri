@@ -1,0 +1,11 @@
+layout {
+    gaps 8
+
+    border {
+        width 2
+    }
+
+    focus-ring {
+        width 3
+    }
+}

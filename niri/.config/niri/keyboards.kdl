@@ -1,0 +1,41 @@
+input {
+    keyboard {
+        xkb {
+            // Вы можете задать правила, модель, раскладку, вариант и опции.
+            // Для получения дополнительной информации смотрите xkeyboard-config(7).
+
+            // Например:
+             layout "us,ru"
+             options "grp:caps_toggle,compose:ralt,ctrl:nocaps"
+
+            // Если этот раздел пуст, niri возьмёт настройки xkb
+            // из org.freedesktop.locale1. Вы можете управлять ими с помощью
+            // localectl set-x11-keymap.
+        }
+
+        // Включить NumLock при запуске. Отсутствие этого параметра отключает его.
+        numlock
+    }
+touchpad {
+        // off (выкл)
+        tap
+        // dwt
+        // dwtp
+        // drag false
+        // drag-lock
+        natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "two-finger"
+        // disabled-on-external-mouse
+    }
+
+mouse {
+        // off (выкл)
+        // natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "no-scroll"
+    }
+
+}

@@ -1,0 +1,590 @@
+// Этот конфиг написан в формате KDL: https://kdl.dev
+// "/-" закомментирует следующий узел.
+// Проверьте вики для полного описания конфигурации:
+// https://yalter.github.io/niri/Configuration:-Introduction
+
+// Конфигурация устройств ввода.
+// Полный список опций смотрите на вики:
+// https://yalter.github.io/niri/Configuration:-Input
+input {
+    keyboard {
+        xkb {
+            // Вы можете задать правила, модель, раскладку, вариант и опции.
+            // Для получения дополнительной информации смотрите xkeyboard-config(7).
+
+            // Например:
+             layout "us,ru"
+             options "grp:caps_toggle,compose:ralt,ctrl:nocaps"
+
+            // Если этот раздел пуст, niri возьмёт настройки xkb
+            // из org.freedesktop.locale1. Вы можете управлять ими с помощью
+            // localectl set-x11-keymap.
+        }
+
+        // Включить NumLock при запуске. Отсутствие этого параметра отключает его.
+        numlock
+    }
+
+    // Следующие разделы содержат настройки libinput.
+    // Отсутствие настроек отключает их или оставляет значения по умолчанию.
+    // Все закомментированные настройки здесь являются примерами, а не значениями по умолчанию.
+    touchpad {
+        // off (выкл)
+        tap
+        // dwt
+        // dwtp
+        // drag false
+        // drag-lock
+        natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "two-finger"
+        // disabled-on-external-mouse
+    }
+
+    mouse {
+        // off (выкл)
+        // natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "no-scroll"
+    }
+
+    trackpoint {
+        // off (выкл)
+        // natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "on-button-down"
+        // scroll-button 273
+        // scroll-button-lock
+        // middle-emulation
+    }
+
+    // Раскомментируйте, чтобы мышь перемещалась в центр новых окон при фокусе.
+    // warp-mouse-to-focus
+
+    // Фокусировать окна и выходы при наведении мыши на них.
+    // Установка max-scroll-amount="0%" включает это только для окон, уже полностью видимых на экране.
+    // focus-follows-mouse max-scroll-amount="0%"
+}
+
+
+
+
+include "monitors.kdl"
+
+// Настройки, влияющие на расположение и размер окон.
+// Больше информации на вики:
+// https://yalter.github.io/niri/Configuration:-Layout
+layout {
+    // Установка промежутков вокруг окон в логических пикселях.
+    gaps 16
+
+    // Когда центрировать колонку при смене фокуса. Варианты:
+    // - "never" (никогда): поведение по умолчанию. Фокусировка на колонке за пределами экрана оставит её у левого или правого края.
+    // - "always" (всегда): сфокусированная колонка всегда будет по центру.
+    // - "on-overflow" (при переполнении): фокусировка на колонке центрирует её, если она не помещается вместе с предыдущей сфокусированной колонкой.
+    center-focused-column "never"
+
+    // Вы можете настроить ширину, между которыми переключается "switch-preset-column-width" (Mod+R).
+    preset-column-widths {
+        // Пропорция задает ширину как долю от ширины выхода с учетом промежутков.
+        // Например, на выходе можно идеально разместить четыре окна с шириной "proportion 0.25".
+        // Предустановленные ширины по умолчанию: 1/3, 1/2 и 2/3 от выхода.
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+
+        // Fixed задает ширину точно в логических пикселях.
+        // fixed 1920
+    }
+
+    // Вы также можете настроить высоты, между которыми переключается "switch-preset-window-height" (Mod+Shift+R).
+    // preset-window-heights { }
+
+    // Вы можете изменить ширину по умолчанию для новых окон.
+    default-column-width { proportion 0.5; }
+    // Если оставить скобки пустыми, окна сами будут определять свою начальную ширину.
+    // default-column-width {}
+
+    // По умолчанию кольцо фокуса и граница отображаются как сплошной прямоугольник
+    // за окнами. То есть они будут видны сквозь полупрозрачные окна.
+    // Это связано с тем, что окна, использующие клиентские декорации, могут иметь произвольную форму.
+    //
+    // Если вам это не нравится, раскомментируйте `prefer-no-csd` ниже.
+    // Niri будет рисовать кольцо фокуса и границу *вокруг* окон, которые согласны отказаться от
+    // своих клиентских декораций.
+    //
+    // В качестве альтернативы вы можете переопределить это с помощью правила окна под названием
+    // `draw-border-with-background`.
+
+    // Вы можете изменить внешний вид кольца фокуса.
+    focus-ring {
+        // Раскомментируйте эту строку, чтобы отключить кольцо фокуса.
+        // off
+
+        // На сколько логических пикселей кольцо выступает за пределы окон.
+        width 4
+
+        // Цвета можно задавать различными способами:
+        // - Имена цветов CSS: "red"
+        // - Шестнадцатеричный RGB: "#rgb", "#rgba", "#rrggbb", "#rrggbbaa"
+        // - Нотация, подобная CSS: "rgb(255, 127, 0)", rgba(), hsl() и некоторые другие.
+
+        // Цвет кольца на активном мониторе.
+        active-color "#7fc8ff"
+
+        // Цвет кольца на неактивных мониторах.
+        //
+        // Кольцо фокуса рисуется только вокруг активного окна, поэтому единственное место,
+        // где вы можете увидеть его неактивный цвет, — это другие мониторы.
+        inactive-color "#505050"
+
+        // Вы также можете использовать градиенты. Они имеют приоритет над сплошными цветами.
+        // Градиенты рендерятся так же, как CSS linear-gradient(angle, from, to).
+        // Угол (angle) аналогичен используемому в linear-gradient и является необязательным,
+        // по умолчанию равен 180 (градиент сверху вниз).
+        // Вы можете использовать любой онлайн-инструмент CSS linear-gradient для их настройки.
+        // Также поддерживается изменение цветового пространства, проверьте вики для получения дополнительной информации.
+        //
+        // active-gradient from="#80c8ff" to="#c7ff7f" angle=45
+
+        // Вы также можете раскрасить градиент относительно всего представления рабочей области,
+        // а не только относительно самого окна.
+        // Для этого установите relative-to="workspace-view".
+        //
+        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+    }
+
+    // Вы также можете добавить границу. Она похожа на кольцо фокуса, но всегда видна.
+    border {
+        // Настройки такие же, как и для кольца фокуса.
+        // Если вы включаете границу, вероятно, вы захотите отключить кольцо фокуса.
+        off
+
+        width 4
+        active-color "#ffc87f"
+        inactive-color "#505050"
+
+        // Цвет границы вокруг окон, которые запрашивают ваше внимание.
+        urgent-color "#9b0000"
+
+        // Градиенты могут использовать несколько различных интерполяционных цветовых пространств.
+        // Например, это пастельный радужный градиент через in="oklch longer hue".
+        //
+        // active-gradient from="#e5989b" to="#ffb4a2" angle=45 relative-to="workspace-view" in="oklch longer hue"
+
+        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+    }
+
+    // Вы можете включить тени для окон.
+    shadow {
+        // Раскомментируйте следующую строку, чтобы включить тени.
+        // on
+
+        // По умолчанию тень рисуется только вокруг окна, но не позади него.
+        // Раскомментируйте этот параметр, чтобы тень рисовалась позади окна.
+        //
+        // Учтите, что niri не имеет возможности узнать радиус скругления углов CSD окна.
+        // Он вынужден предполагать, что окна имеют квадратные углы, что приводит к
+        // артефактам тени внутри скругленных углов CSD. Этот параметр исправляет эти артефакты.
+        //
+        // Однако вместо этого вы можете установить prefer-no-csd и/или
+        // geometry-corner-radius. Тогда niri будет знать радиус скругления углов и
+        // рисовать тень правильно, без необходимости рисовать её позади окна.
+        // Это также удалит клиентские тени, если окно их рисует.
+        //
+        // draw-behind-window true
+
+        // Вы можете изменить внешний вид теней. Значения ниже указаны в логических
+        // пикселях и соответствуют свойствам CSS box-shadow.
+
+        // Softness контролирует радиус размытия тени.
+        softness 30
+
+        // Spread расширяет тень.
+        spread 5
+
+        // Offset смещает тень относительно окна.
+        offset x=0 y=5
+
+        // Вы также можете изменить цвет и прозрачность тени.
+        color "#0007"
+    }
+
+    // Struts (распорки) уменьшают область, занимаемую окнами, аналогично панелям layer-shell.
+        // Вы можете думать о них как о своего рода внешних промежутках. Они устанавливаются в логических пикселях.
+        // Левые и правые распорки приведут к тому, что следующее окно сбоку всегда будет видно.
+        // Верхние и нижние распорки просто добавят внешние промежутки в дополнение к области, занимаемой
+        // панелями layer-shell и обычными промежутками.
+    struts {
+        // left 64
+        // right 64
+        // top 64
+        // bottom 64
+    }
+}
+// Добавляйте строки, подобные этой, для запуска процессов при старте.
+// Учтите, что запуск niri как сеанса поддерживает xdg-desktop-autostart,
+// который может быть более удобным в использовании.
+// Смотрите раздел binds ниже для получения дополнительных примеров запуска.
+
+// Эта строка запускает waybar, часто используемую панель для композиторов Wayland.
+//spawn-at-startup "waybar"
+
+// Чтобы выполнить команду оболочки (с переменными, конвейерами и т.д.), используйте spawn-sh-at-startup:
+ spawn-sh-at-startup "waybar -c $HOME/.config/waybar/waybar_config.jsonc -s $HOME/.config/waybar/waybar_def.css"
+
+// spawn-at-startup "/usr/lib/polkit-1/polkitd"
+// spawn-at-startup "nm-applet"
+// spawn-at-startup "blueman"
+// spawn-at-startup "blueman-applet"
+// spawn-at-startup "dunst"
+// spawn-at-startup "hypridle"
+// spawn-at-startup "swww init"
+// spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+// #spawn-at-startup "swaybg -i /home/darkside/.wallpapers/photo_2024"
+
+
+
+
+hotkey-overlay {
+    // Раскомментируйте эту строку, чтобы отключить всплывающее окно "Важные горячие клавиши" при запуске.
+    // skip-at-startup
+}
+
+// Раскомментируйте эту строку, чтобы предложить клиентам по возможности отказаться от своих клиентских декораций.
+// Если клиент специально запрашивает CSD, запрос будет удовлетворен.
+// Кроме того, клиентам будет сообщено, что они "замощены" (tiled), что удалит некоторые скругленные углы со стороны клиента.
+// Эта опция также исправит отрисовку границы/кольца фокуса за некоторыми полупрозрачными окнами.
+// После включения или отключения этой опции вам нужно перезапустить приложения, чтобы изменения вступили в силу.
+// prefer-no-csd
+
+// Вы можете изменить путь, по которому сохраняются скриншоты.
+// Символ ~ в начале будет заменен на домашний каталог.
+// Путь форматируется с помощью strftime(3) для указания даты и времени снимка экрана.
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+// Вы также можете установить значение null, чтобы отключить сохранение скриншотов на диск.
+// screenshot-path null
+
+// Настройки анимации.
+// В вики объясняется, как настраивать отдельные анимации:
+// https://yalter.github.io/niri/Configuration:-Animations
+animations {
+    // Раскомментируйте, чтобы отключить все анимации.
+    // off
+
+    // Замедлить все анимации на этот коэффициент. Значения ниже 1 ускоряют их.
+    // slowdown 3.0
+}
+
+// Правила окон позволяют настроить поведение для отдельных окон.
+// Больше информации на вики:
+// https://yalter.github.io/niri/Configuration:-Window-Rules
+
+// Обход ошибки начальной конфигурации WezTerm
+// путем установки пустого default-column-width.
+window-rule {
+    // Это регулярное выражение намеренно сделано максимально конкретным,
+    // так как это конфиг по умолчанию, и мы не хотим ложных срабатываний.
+    // Вы можете обойтись просто app-id="wezterm", если хотите.
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+}
+
+// Открывать картинку-в-картинке Firefox как плавающее окно по умолчанию.
+window-rule {
+    // Это регулярное выражение для app-id будет работать для обоих вариантов:
+    // - обычный Firefox (app-id "firefox")
+    // - Flatpak Firefox (app-id "org.mozilla.firefox")
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// Пример: заблокировать два менеджера паролей от захвата экрана.
+// (Это правило примера закомментировано с помощью "/-".)
+/-window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+
+    block-out-from "screen-capture"
+
+    // Используйте это вместо этого, если вы хотите, чтобы они были видны сторонним инструментам создания скриншотов.
+    // block-out-from "screencast"
+}
+
+// Пример: включить скругленные углы для всех окон.
+// (Это правило примера закомментировано с помощью "/-".)
+/-window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+binds {
+    // Клавиши состоят из модификаторов, разделенных знаками +, и заканчиваются именем клавиши XKB.
+    // Чтобы найти имя XKB для конкретной клавиши, вы можете использовать программу вроде wev.
+    //
+    // "Mod" — это специальный модификатор, равный Super при работе на TTY и Alt при работе в окне winit.
+    //
+    // Большинство действий, которые вы можете здесь привязать, также могут быть вызваны программно с помощью
+    // `niri msg action do-something`.
+
+    // Mod-Shift-/, что обычно совпадает с Mod-?,
+    // показывает список важных горячих клавиш.
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // Предлагаемые привязки для запуска программ: терминал, лаунчер приложений, блокировщик экрана.
+    Mod+RETURN hotkey-overlay-title="Открыть терминал: alacritty" { spawn "alacritty"; }
+    Mod+D hotkey-overlay-title="Запустить приложение: rofi" { spawn-sh "rofi -show drun -theme $HOME/.config/rofi/rofi.rasi"; }
+    Super+Alt+L hotkey-overlay-title="Заблокировать экран: swaylock" { spawn "swaylock"; }
+
+    
+    // Используйте spawn-sh для выполнения команды оболочки. Делайте так, если вам нужны конвейеры, несколько команд и т.д.
+    // Примечание: вся команда передается как один аргумент. Она передается буквально в `sh -c`.
+    // Например, это стандартная привязка для переключения экранного диктора (orca).
+    Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
+
+    // Пример привязки клавиш громкости для PipeWire и WirePlumber.
+    // Свойство allow-when-locked=true позволяет им работать, даже когда сеанс заблокирован.
+    // Использование spawn-sh позволяет передавать несколько аргументов вместе с командой.
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+
+    // Пример привязки клавиш яркости для brightnessctl.
+    // Вы также можете использовать обычный spawn с несколькими аргументами (чтобы не использовать "sh"),
+    // но вам нужно вручную поместить каждый аргумент в отдельные кавычки "".
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+
+    // Открыть/закрыть обзор: уменьшенное представление рабочих областей и окон.
+    // Вы также можете переместить мышь в верхний левый "горячий угол"
+    // или сделать смахивание четырьмя пальцами вверх на тачпаде.
+    Mod+TAB repeat=false { toggle-overview; }
+
+    Mod+Q repeat=false { close-window; }
+
+    Mod+Left  { focus-column-left; }
+    Mod+Down  { focus-window-down; }
+    Mod+Up    { focus-window-up; }
+    Mod+Right { focus-column-right; }
+    Mod+H     { focus-column-left; }
+    Mod+J     { focus-window-down; }
+    Mod+K     { focus-window-up; }
+    Mod+L     { focus-column-right; }
+
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Down  { move-window-down; }
+    Mod+Ctrl+Up    { move-window-up; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+H     { move-column-left; }
+    Mod+Ctrl+J     { move-window-down; }
+    Mod+Ctrl+K     { move-window-up; }
+    Mod+Ctrl+L     { move-column-right; }
+
+    // Альтернативные команды, которые перемещаются между рабочими областями при достижении
+    // первого или последнего окна в колонке.
+    // Mod+J     { focus-window-or-workspace-down; }
+    // Mod+K     { focus-window-or-workspace-up; }
+    // Mod+Ctrl+J     { move-window-down-or-to-workspace-down; }
+    // Mod+Ctrl+K     { move-window-up-or-to-workspace-up; }
+
+    Mod+Home { focus-column-first; }
+    Mod+End  { focus-column-last; }
+    Mod+Ctrl+Home { move-column-to-first; }
+    Mod+Ctrl+End  { move-column-to-last; }
+
+    Mod+Shift+Left  { focus-monitor-left; }
+    Mod+Shift+Down  { focus-monitor-down; }
+    Mod+Shift+Up    { focus-monitor-up; }
+    Mod+Shift+Right { focus-monitor-right; }
+    Mod+Shift+H     { focus-monitor-left; }
+    Mod+Shift+J     { focus-monitor-down; }
+    Mod+Shift+K     { focus-monitor-up; }
+    Mod+Shift+L     { focus-monitor-right; }
+
+    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+Up    { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
+
+    // В качестве альтернативы есть команды для перемещения только одного окна:
+    // Mod+Shift+Ctrl+Left  { move-window-to-monitor-left; }
+    // ...
+
+    // А также вы можете переместить целую рабочую область на другой монитор:
+    // Mod+Shift+Ctrl+Left  { move-workspace-to-monitor-left; }
+    // ...
+
+    Mod+Page_Down      { focus-workspace-down; }
+    Mod+Page_Up        { focus-workspace-up; }
+    Mod+U              { focus-workspace-down; }
+    Mod+I              { focus-workspace-up; }
+    Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
+    Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }
+    Mod+Ctrl+U         { move-column-to-workspace-down; }
+    Mod+Ctrl+I         { move-column-to-workspace-up; }
+
+    // В качестве альтернативы есть команды для перемещения только одного окна:
+    // Mod+Ctrl+Page_Down { move-window-to-workspace-down; }
+    // ...
+
+    Mod+Shift+Page_Down { move-workspace-down; }
+    Mod+Shift+Page_Up   { move-workspace-up; }
+    Mod+Shift+U         { move-workspace-down; }
+    Mod+Shift+I         { move-workspace-up; }
+
+    // Вы можете привязать прокрутку колесика мыши, используя следующий синтаксис.
+    // Эти привязки будут менять направление в зависимости от настройки natural-scroll.
+    //
+    // Чтобы не пролистывать рабочие области слишком быстро, вы можете использовать
+    // свойство cooldown-ms. Привязка будет ограничена по частоте этим значением.
+    // Вы можете установить задержку для любой привязки, но она наиболее полезна для колесика.
+    Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
+
+    Mod+WheelScrollRight      { focus-column-right; }
+    Mod+WheelScrollLeft       { focus-column-left; }
+    Mod+Ctrl+WheelScrollRight { move-column-right; }
+    Mod+Ctrl+WheelScrollLeft  { move-column-left; }
+
+    // Обычно прокрутка вверх и вниз с Shift в приложениях приводит к
+    // горизонтальной прокрутке; эти привязки повторяют это поведение.
+    Mod+Shift+WheelScrollDown      { focus-column-right; }
+    Mod+Shift+WheelScrollUp        { focus-column-left; }
+    Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
+    Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }
+
+    // Аналогично, вы можете привязать "такты" прокрутки тачпада.
+    // Прокрутка тачпада непрерывна, поэтому для этих привязок она разбивается на
+    // дискретные интервалы.
+    // На эти привязки также влияет natural-scroll тачпада, поэтому эти
+    // примеры привязок "инвертированы", так как у нас natural-scroll включен для
+    // тачпадов по умолчанию.
+    // Mod+TouchpadScrollDown { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02+"; }
+    // Mod+TouchpadScrollUp   { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02-"; }
+
+    // Вы можете ссылаться на рабочие области по индексу. Однако имейте в виду, что
+    // niri — это динамическая система рабочих областей, поэтому эти команды являются своего рода
+    // "действиями по лучшему усмотрению". Попытка сослаться на индекс рабочей области, превышающий
+    // текущее количество рабочих областей, приведет к ссылке на самую нижнюю
+    // (пустую) рабочую область.
+    //
+    // Например, при наличии 2 рабочих областей + 1 пустой, индексы 3, 4, 5 и так далее
+    // будут ссылаться на 3-ю рабочую область.
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+
+    // В качестве альтернативы есть команды для перемещения только одного окна:
+    // Mod+Ctrl+1 { move-window-to-workspace 1; }
+
+    // Переключает фокус между текущей и предыдущей рабочей областью.
+    // Mod+Tab { focus-workspace-previous; }
+
+    // Следующие привязки перемещают сфокусированное окно внутрь и из колонки.
+    // Если окно одно, они поглощают его в соседнюю колонку сбоку.
+    // Если окно уже находится в колонке, они извлекают его наружу.
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+
+    // Поглотить одно окно справа в нижнюю часть сфокусированной колонки.
+    Mod+Comma  { consume-window-into-column; }
+    // Извлечь нижнее окно из сфокусированной колонки вправо.
+    Mod+Period { expel-window-from-column; }
+
+    Mod+R { switch-preset-column-width; }
+    // Также возможен цикл по предустановкам в обратном порядке.
+    // Mod+R { switch-preset-column-width-back; }
+    Mod+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R { reset-window-height; }
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+
+    // Расширить сфокусированную колонку до пространства, не занятого другими полностью видимыми колонками.
+    // Делает колонку "заполняющей остальное пространство".
+    Mod+Ctrl+F { expand-column-to-available-width; }
+
+    Mod+C { center-column; }
+
+    // Центрировать все полностью видимые колонки на экране.
+    Mod+Ctrl+C { center-visible-columns; }
+
+    // Более точная регулировка ширины.
+    // Эта команда также может:
+    // * установить ширину в пикселях: "1000"
+    // * изменить ширину в пикселях: "-5" или "+5"
+    // * установить ширину как процент от ширины экрана: "25%"
+    // * изменить ширину как процент от ширины экрана: "-10%" или "+10%"
+    // Размеры в пикселях используют логические (масштабированные) пиксели. Например, на выходе с масштабом 2.0,
+    // set-column-width "100" сделает так, что колонка будет занимать 200 физических пикселей экрана.
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+
+    // Более точная регулировка высоты, когда окно находится в колонке с другими окнами.
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+
+    // Переместить сфокусированное окно между плавающим и замощенным (tiling) макетом.
+    Mod+V       { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+
+    // Переключить режим отображения колонки с вкладками.
+    // Окна в этой колонке будут отображаться как вертикальные вкладки,
+    // а не сложенные друг на друга.
+    Mod+W { toggle-column-tabbed-display; }
+
+    // Действия для переключения раскладок клавиатуры.
+    // Примечание: если вы раскомментируете их, убедитесь, что у вас НЕТ
+    // соответствующей горячей клавиши переключения раскладки, настроенной в опциях xkb выше.
+    // Наличие обоих одновременно на одной и той же горячей клавише нарушит переключение,
+    // так как при нажатии клавиши оно произойдет дважды (один раз через xkb, один раз через niri).
+    // Mod+Space       { switch-layout "next"; }
+    // Mod+Shift+Space { switch-layout "prev"; }
+
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+
+    // Такие приложения, как клиенты удаленного рабочего стола и программные KVM-переключатели, могут
+    // запросить, чтобы niri прекратил обработку определенных здесь сочетаний клавиш,
+    // чтобы они могли, например, передавать нажатия клавиш как есть на удаленную машину.
+    // Хорошей идеей будет привязать "запасной выход" для переключения ингибитора,
+    // чтобы проблемное приложение не могло захватить вашу сессию.
+    //
+    // Свойство allow-inhibiting=false может быть применено и к другим привязкам,
+    // что гарантирует, что niri всегда будет их обрабатывать, даже когда активен ингибитор.
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    // Действие quit (выход) покажет диалог подтверждения, чтобы избежать случайных выходов.
+    Mod+Shift+E { quit; }
+    Ctrl+Alt+Delete { quit; }
+
+    // Выключает мониторы. Чтобы включить их снова, выполните любое действие, например,
+    // подвигайте мышью или нажмите любую другую клавишу.
+    Mod+Shift+P { power-off-monitors; }
+}

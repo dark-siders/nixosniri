@@ -1,0 +1,195 @@
+/* @import '/home/darkside/.config/hypr/themes/catppuccin/waybar/frappe.css';  */
+
+* {
+	font-family: 'Noto Sans Mono', 'Font Awesome 5 Free', 'Font Awesome 5 Brands', 'monospace', 'JetBrainsMono Nerd Font', 'fontawesome';
+	font-weight: bold;
+	font-size: 15px;
+
+}
+
+
+
+@define-color bg #282828;
+@define-color red #fb4934;
+@define-color green #b8bb26;
+@define-color yellow #fabd2f;
+@define-color blue #83a598;
+@define-color purple #d3869b;
+@define-color aqua #8ec07c;
+@define-color orange #fe8019;
+
+window#waybar {
+    background-color: @bg;
+    background: transparent;
+  color: @yellow;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+#mpris,
+#backlight,
+#power-profiles-daemon,
+#disk,
+#battery,
+#temperature,
+#custom-powermenu,
+#custom-menu,
+#window,
+#custom-cava,
+#custom-cmus,
+#custom-games,
+#custom-media,
+#tray,
+#custom-clipboard,
+#custom-weather,
+#pulseaudio,
+#language,
+#cpu,
+#memory,
+#clock,
+#custom-notification,
+#group-notification {
+	/* background-color: @red ; */
+	color : @bg;
+	padding: 0 10px;
+	margin: 0px;
+	border: 1px solid;
+	border-radius:15;
+}
+
+
+#custom-powermenu{
+	color:@bg;
+    background-color:@red;
+    padding-right: 15px;
+    padding-left: 15px
+}
+
+
+
+#custom-menu {
+color : @bg
+}
+#window {
+color: @bg;
+background-color:#f8bd96;
+}
+#custom-cava {
+
+}
+#custom-cmus {
+color: @peach;
+}
+#custom-games {
+
+}
+#tray {
+	color: @bg;
+    background-color: @blue
+
+}
+
+
+#custom-clipboard {
+	color:@white;
+    background-color:@bg;
+    /* border-radius: 10px; */
+    padding-right: 15px;
+
+}
+
+
+
+#custom-weather {
+color: @bg ;
+background-color:@yellow;
+}
+#pulseaudio {
+	color:@yellow;
+    background-color:@bg;
+}
+#language {
+	color: @bg;
+    background-color:@blue
+}
+#cpu {
+	color:@bg;
+    background-color:#fae3b0;
+}
+#memory {
+color:@bg;
+background:#fae3b0;
+}
+#clock {
+	color: @bg;
+    background-color:@purple
+}
+
+#temperature{
+    color:@bg;
+    background-color: @orange
+}
+#disk {
+    color:@bg;
+    background-color:#8e80ba;
+    
+}
+
+#battery {
+    color:@bg;
+    background-color:@red;
+}
+#backlight{
+    color:@bg;
+    background-color:#dba85a;
+}
+
+#power-profiles-daemon{
+    background-color: @green;
+    color: @bg;
+    border-radius: 10px;
+    padding-right: 17px
+}
+
+
+#mpris {
+    color: @green;
+    background-color: @bg;
+
+}
+
+
+#workspaces {
+	padding: 0px 3px;
+    background-color: @bg;
+	margin-left: 1px;
+	margin-right: 1px;
+	border: 1px solid @orange;
+	border-radius: 15;
+}
+#workspaces button {
+    padding: 0 5px;
+    color:  #fbf1c7;
+	border-radius: 0;
+}
+#workspaces button:hover {
+	color: #d65d0e;
+    border-color: #d65d0e;
+
+}
+#workspaces button.active {
+ 	color: #fe8019;
+}
+#workspaces button.empty {
+	color:#55d4dd;
+}
+#workspaces button.urgent {
+  color: #FF5252;
+}
+#workspaces button.occupied {
+  color: #3949ab;        
+}
+
+
+#custom-notification {
+    background-color: #d3869b;
+}

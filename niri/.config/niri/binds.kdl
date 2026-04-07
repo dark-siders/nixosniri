@@ -1,0 +1,104 @@
+
+    binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+// Apps
+    Mod+RETURN hotkey-overlay-title="Открыть терминал: alacritty" { spawn "alacritty"; }
+    Mod+D hotkey-overlay-title="Запустить приложение: rofi" { spawn-sh "rofi -show drun -theme $HOME/.config/rofi/rofi.rasi"; }
+    Super+Shift+L hotkey-overlay-title="Заблокировать экран: swaylock" { spawn-sh "swaylock -C ~/.config/swaylock/swaylock"; }
+    Mod+Shift+M hotkey-overlay-title="Перезапуск Waybar" {spawn-sh "pkill waybar && waybar -c $HOME/.config/waybar/waybar_config.jsonc -s $HOME/.config/waybar/waybar_def.css";}
+
+//keybinds Apps
+Mod+O {spawn-sh "flatpak run md.obsidian.Obsidian";}
+Mod+N {spawn-sh "nautilus";}
+
+    //Sound
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+
+    // Пример привязки клавиш яркости для brightnessctl.
+    // Вы также можете использовать обычный spawn с несколькими аргументами (чтобы не использовать "sh"),
+    // но вам нужно вручную поместить каждый аргумент в отдельные кавычки "".
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+//Keyborad Binds
+    Mod+TAB repeat=false { toggle-overview; } // Овервью со всеми рабочими столами и приложениями
+    Mod+C repeat=false { close-window; } //Закрыть текущее окно
+    // Перемещение фокуса окна
+    Mod+Left  { focus-column-left; }
+    Mod+Down  { focus-window-down; }
+    Mod+Up    { focus-window-up; }
+    Mod+Right { focus-column-right; }
+    Mod+H     { focus-column-left; }
+    Mod+J     { focus-window-down; }
+    Mod+K     { focus-window-up; }
+    Mod+L     { focus-column-right; }
+    // Перемещение окна на другой ворспейс
+    
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Down  { move-window-down; }
+    Mod+Ctrl+Up    { move-window-up; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+H     { move-column-left; }
+    Mod+Ctrl+J     { move-window-down; }
+    Mod+Ctrl+K     { move-window-up; }
+    Mod+Ctrl+L     { move-column-right; }
+// Фокус на другой Экран
+Mod+Shift+Left  { focus-monitor-left; }
+    Mod+Shift+Down  { focus-monitor-down; }
+    Mod+Shift+Up    { focus-monitor-up; }
+    Mod+Shift+Right { focus-monitor-right; }
+    Mod+Shift+H     { focus-monitor-left; }
+    Mod+Shift+J     { focus-monitor-down; }
+    Mod+Shift+K     { focus-monitor-up; }
+    Mod+Shift+L     { focus-monitor-right;}
+
+    //Перемещение на другой экран
+    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+Up    { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
+//  Настройка Воркспейсов
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+
+    Mod+R { switch-preset-column-width; } //Ресайз окна
+    
+    Mod+F { maximize-column; } // Окно на весь экран
+    Mod+Shift+F { fullscreen-window; }
+    Mod+Ctrl+F { expand-column-to-available-width; }
+    Mod+Z { center-column; } //Центрировать окно
+    
+ // Действие quit (выход) покажет диалог подтверждения, чтобы избежать случайных выходов.
+    Mod+Shift+E { quit; }
+    Ctrl+Alt+Delete { quit; }
+
+    // Выключает мониторы. Чтобы включить их снова, выполните любое действие, например,
+    // подвигайте мышью или нажмите любую другую клавишу.
+    Mod+Shift+P { power-off-monitors; }
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+
+}
