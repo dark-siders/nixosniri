@@ -8,14 +8,7 @@
     autosuggestions.enable = true;
     syntaxHighlighting.enable = true;
 
-    # Плагины Zsh: подключаем тему Powerlevel10k
-    plugins = [
-      {
-        name = "powerlevel10k";
-        src = pkgs.zsh-powerlevel10k;
-        file = "share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
-      }
-    ];
+       
 
     # Алиасы
     shellAliases = {
@@ -23,6 +16,13 @@
       ls  = "lsd";
       yt  = "cd /home/darkside/youtube && yt-dlp -f 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best'";
     };
+    promptInit = "source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
+
+#  let
+#     p10k = builtins.readFile $HOME/nixosniri/zshSetngs/.p10k;
+# in {
+#         program.zsh.initExtra = p10k;
+#     }
 
     # Oh My Zsh
     ohMyZsh = {
@@ -31,13 +31,7 @@
       plugins = [ "git" "docker" "z" "fzf" "history" ];
     };
 
-    # Source для дополнительного содержимого, например ~/.p10k.zsh
-    initExtra = ''
-      if [[ -f ~/.p10k.zsh ]]; then
-        source ~/.p10k.zsh
-      fi
-    '';
-  };
+      };
 
   # Опционально: сделать Powerlevel10k доступным в системных пакетах
   environment.systemPackages = [

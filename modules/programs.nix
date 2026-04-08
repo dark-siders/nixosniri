@@ -106,19 +106,19 @@
 
 
 ########## Софт для адекватной работы графики
-    #dxvk 
-   # vulkan-loader 
-   # libGL 
-   # libva 
-   # libvdpau 
+    dxvk 
+    vulkan-loader 
+    libGL 
+    libva 
+    libvdpau 
     #libpulseaudio 
-    #mesa-demos 
-    #virtualgl 
-   # virtualglLib 
-    #mesa 
-   # mesa.drivers 
-  #  vulkan-loader 
- #   vulkan-validation-layers 
+    mesa-demos 
+    virtualgl 
+   virtualglLib 
+    mesa 
+    mesa.drivers 
+    vulkan-loader 
+    vulkan-validation-layers 
 #    amdvlk 
 ##########
 

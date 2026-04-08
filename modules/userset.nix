@@ -3,9 +3,9 @@
 {
     
   # -- Настройки пользователя
- #programs.zsh = {
-  #  enable = true;
-#};
+ programs.zsh = {
+    enable = true;
+};
 
   users.users.darkside = {
     isNormalUser = true;
@@ -22,6 +22,7 @@
 services.displayManager.sddm = {
   enable = true;
   wayland.enable = true;
+
 };
 services.displayManager.defaultSession = "niri";
 
@@ -32,5 +33,5 @@ services.displayManager.autoLogin = {
 };
 
  users.groups.video = {};
-  #Група видео для пользователя чтоб яркостью на ноуте управлять
+#Група видео для пользователя чтоб яркостью на ноуте управлять
 }

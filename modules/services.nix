@@ -19,7 +19,6 @@
 
 
 
-
  #Всякие системные настройки для адекватной работы софта
 services.udisks2.enable = true;  # Настройка отображения дисков в GnomeDisks
 services.devmon.enable = true;
@@ -31,7 +30,7 @@ services.gvfs.enable = true;
   };
 
 programs.light.enable = true; # Активация сервиса регулировки яркости
-
+programs.niri.enable =  true;
 }
 
 

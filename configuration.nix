@@ -50,7 +50,7 @@
 # hardware.graphics.enable = true;
 #services.xserver.videoDrivers = [ "amdgpu" ]; # Необходимо отключить для адекватной работы драйверов в виртуалке
 
-
+documentation.enable=false;
 
 
 
@@ -92,5 +92,4 @@ services.xserver.displayManager.sessionCommands = ''
 
  
 }
-
 
