@@ -1,10 +1,3 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
@@ -15,7 +8,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="powerlevel10k/powerlevel10k"
+ZSH_THEME="robbyrussell"
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -77,15 +70,8 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(
-git
-z
-docker
-fzf
-zsh-autosuggestions
-history
-zsh-syntax-highlighting
-)
+plugins=(git)
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
@@ -116,33 +102,3 @@ source $ZSH/oh-my-zsh.sh
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-#
-source ~/powerlevel10k/powerlevel10k.zsh-theme
-
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-# AUTOSTART
-
-if [ "$(tty)" = "/dev/tty1" ]; then
-Hyprland
-fi
-
-
-
-
-alias cls="clear"
-alias yt="cd /home/darkside/youtube && yt-dlp -f 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best'"
-alias obsidian_push="cd ~ && ./ObsidianBase.sh"
-alias obsidian_pull="cd /media/DataLinux/Obsidian && git pull"
-alias ls="lsd"
-#zoxide
-eval "$(zoxide init zsh)"
-alias yt_music="cd ~/LOFY && yt-dlp -x --audio-format mp3"
-export TERM=xterm-256color
-alias record="wf-recorder --audio --file=recording_with_audio.mp4"
-alias gs="git status"
-alias dell="sudo nix-env --delete-generations old --profile /nix/var/nix/profiles/system & sudo nix-collect-garbage -d " #чистка NixOS от старых снепшотов + чистка Root от старых снепшотов
-export LANG=ru_RU.UTF-8
-export LC_MESSAGES=ru_RU.UTF-8

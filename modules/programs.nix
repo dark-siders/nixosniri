@@ -8,20 +8,7 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [ # ТУТ прописывается  софт и шрифты
 
-	##Шрифты##
-	#fonts = with pkgs;[
-  	#noto-fonts-cjk-sans
-  #	font-awesome
-#	powerline-fonts
-#	nerdfonts
- #  	powerline-symbols
-#(nerdfonts.override { fonts = [ "FiraCode" "Hack" ]; })
-#	 jetbrains-mono
-   #	noto-fonts
-    	#noto-fonts-color-emoji
-    	#jetbrains-mono
-    	#nerd-fonts.symbols-only
-	#];
+	
 
     ##---СОФТ Консольный
 
@@ -78,10 +65,12 @@
     gnome-tweaks # Доп настройки Gnome для установки тем
     gnome-disk-utility # Утилита для работы с дисками
     telegram-desktop # Клиент телеги
-    hypridle # Менеджер электропитания
-    # hyprlock # Экран блокировки
+    swayidle # Менеджер электропитания
+    swaybg
+    caffeine-ng
+    hyprlock # Экран блокировки
     nautilus # Файловый менеджер
-    swaynotificationcenter # Демон уведомлений
+    swaynotificationcenter # Демон уведомлений (swaync)
     networkmanagerapplet # Управление сетью
     grim # Для скриншотов
     slurp # Для скриншотов

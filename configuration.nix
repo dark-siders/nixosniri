@@ -24,7 +24,8 @@
       ./modules/programs.nix
  #     ./modules/amd_graphics.nix
        ./modules/mirrors.nix
-
+       ./modules/fonts.nix
+       ./modules/zsh.nix
     ];
 
 
