@@ -23,6 +23,7 @@
       ./modules/systemset.nix
       ./modules/programs.nix
  #     ./modules/amd_graphics.nix
+       ./modules/mirrors.nix
 
     ];
 
