@@ -26,6 +26,7 @@
        ./modules/mirrors.nix
        ./modules/fonts.nix
        ./modules/zsh.nix
+       ./modules/theme_icons.nix
     ];
 
 
