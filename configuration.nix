@@ -25,6 +25,7 @@
  #     ./modules/amd_graphics.nix
        ./modules/mirrors.nix
        ./modules/fonts.nix
+       ./modules/autoclean.nix
        ./modules/zsh.nix
        ./modules/theme_icons.nix
        ./modules/apps_setting/firefox.nix
