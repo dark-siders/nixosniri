@@ -1,7 +1,9 @@
 {config, pkgs, ...}:
 {
+
+
     programs.firefox.enable = true;
-    # languagePacks = [ "ru" ];
+    programs.firefox.languagePacks = [ "ru" "en-US" ];
     programs.firefox.policies = {
 
         DisableTelemetry = true;
@@ -14,10 +16,15 @@ Preferences = {"privacy.trackingprotection.enabled" = true;};
 Preferences = {"sidebar.verticalTabs" = true;}; 
 Preferences = {"sidebar.revamp" = true;};
 
-
+Preferences = {"intl.locale.requested" = "ru";};
+Preferences = {"browser.search.region" = "ru";};
+Preferences = {"distribution.searchplugins.defaultLocale" = "ru";};
 
     RequestedLocales = [ "ru" ];
-
+environment.variables = { 
+    LANGUAGE = "ru_RU.UTF-8";
+        LC_ALL = "ru_RU.UTF-8";
+        };
 
         ExtensionSettings = {
            "*" = {
