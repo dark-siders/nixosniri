@@ -27,6 +27,7 @@
        ./modules/fonts.nix
        ./modules/zsh.nix
        ./modules/theme_icons.nix
+       ./modules/apps_setting/firefox.nix
     ];
 
 
