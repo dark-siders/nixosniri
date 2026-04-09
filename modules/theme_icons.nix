@@ -11,6 +11,8 @@
 environment.variables = {
     GTK_ICONS_THEME = "Papirus";
     GTK_THEME = "Orchis-Dark";
+    QT_QPA_PLATFORMTHEME = "gtk3";
+    QT_STYLE_OVERRIDE = "adwaita-dark";
 
 };
 
