@@ -14,11 +14,15 @@
 
 Preferences = {"privacy.trackingprotection.enabled" = true;};
 Preferences = {"sidebar.verticalTabs" = true;}; 
+
+Preferences = {"browser.tabs.verticalTabs" = true;}; 
 Preferences = {"sidebar.revamp" = true;};
 
 Preferences = {"intl.locale.requested" = "ru";};
 Preferences = {"browser.search.region" = "ru";};
 Preferences = {"distribution.searchplugins.defaultLocale" = "ru";};
+
+
 
     RequestedLocales = [ "ru" ];
 environment.variables = { 
