@@ -15,7 +15,7 @@ Preferences = {"privacy.trackingprotection.enabled" = true;};
         ExtensionSettings = {
            "*" = {
             installation_mode = "blocked";  };
-
+  # Id find to : about:debugging#/runtime/this-firefox
         #dark reader
         "addon@darkreader.org" = {
             installation_mode = "force_installed";
