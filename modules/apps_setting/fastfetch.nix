@@ -15,7 +15,7 @@
       modules = [
         {
           type = "custom";
-          format = "\\u001b[36m    コンピューター";
+          format = "   コンピューター";
         }
         {
           type = "custom";
