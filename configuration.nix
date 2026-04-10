@@ -29,6 +29,7 @@
        ./modules/autoclean.nix
        ./modules/zsh.nix
        ./modules/theme_icons.nix
+       ./modules/flatpak.nix
        ./modules/apps_setting/firefox.nix
     ];
 
