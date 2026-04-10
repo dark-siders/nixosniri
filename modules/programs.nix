@@ -66,6 +66,7 @@
     gnome-disk-utility # Утилита для работы с дисками
     telegram-desktop # Клиент телеги
     swayidle # Менеджер электропитания
+    swaylock
     swaybg
     caffeine-ng
     hyprlock # Экран блокировки
