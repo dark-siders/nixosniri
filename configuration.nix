@@ -9,6 +9,7 @@
 {
   imports =
     [ # Include the results of the hardware scan.
+        <home-manager/nixos>
       ./hardware-configuration.nix
  #     ./modules/bluetooth.nix
       ./modules/locale.nix
@@ -55,7 +56,12 @@
 
 documentation.enable=false;
 
-
+home-manager.users.darkside = {
+    imports = [
+    ./modules/apps_setting/ghostty.nix
+    ];
+    home.stateVersion =  "25.05";
+};
 
 #--- СОФТ И ШРИФТЫ --- 
 

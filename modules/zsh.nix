@@ -18,11 +18,6 @@
     };
     promptInit = "source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
 
-#  let
-#     p10k = builtins.readFile $HOME/nixosniri/zshSetngs/.p10k;
-# in {
-#         program.zsh.initExtra = p10k;
-#     }
 
     # Oh My Zsh
     ohMyZsh = {
