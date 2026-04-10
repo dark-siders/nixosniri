@@ -117,7 +117,7 @@
     virtualgl 
    virtualglLib 
     mesa 
-    mesa.drivers 
+    # mesa.drivers 
     vulkan-loader 
     vulkan-validation-layers 
 #    amdvlk 

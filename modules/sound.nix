@@ -6,7 +6,7 @@
   
 #sound.enable = true;
 
-  hardware.pulseaudio = {
+  services.pulseaudio = {
     enable = false;  # Отключаем PulseAudio, если используем PipeWire
   };
 
