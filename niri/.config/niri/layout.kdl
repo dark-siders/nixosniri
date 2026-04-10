@@ -6,6 +6,9 @@ layout {
     }
 
     focus-ring {
+
+    active-color "7fc8ff00"
         width 3
     }
+
 }

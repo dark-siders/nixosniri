@@ -21,7 +21,7 @@
       sensible
       {
         # Используем catppuccin из стандартных пакетов nixpkgs
-        plugin = catppuccin;
+        plugin = gruvbox;
         extraConfig = ''
           set -g @catppuccin_flavor 'frappe'
           set -g @catppuccin_window_tabs_enabled on # Пример опции для версии от dreamsofcode

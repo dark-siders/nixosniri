@@ -60,6 +60,7 @@ home-manager.users.darkside = {
     imports = [
     ./modules/apps_setting/ghostty.nix
     ./modules/apps_setting/fastfetch.nix
+    ./modules/apps_setting/tmux.nix
     ];
     home.stateVersion =  "25.05";
 };
