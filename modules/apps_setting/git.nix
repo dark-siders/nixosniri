@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-  programs.git.settings = {
+  programs.git = {
     userName  = "dark_siders";
     userEmail = "dark_siders";
    };

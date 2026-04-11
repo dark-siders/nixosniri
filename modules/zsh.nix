@@ -5,7 +5,7 @@
     enable = true;
 
     # Включаем подсказки и подсветку
-    autosuggestions.enable = true;
+    autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
        
@@ -17,11 +17,21 @@
     ls  = "lsd";
     yt  = "cd /home/darkside/youtube && yt-dlp -f 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best'";
     };
-    promptInit = "source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
+    
 
+
+    
+
+
+
+    initExtra = ''
+    source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
+    source ~/powerlevel10k/powerlevel10k.zsh-theme
+    [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+'';
 
     # Oh My Zsh
-    ohMyZsh = {
+    oh-my-zsh = {
       enable = true;
       # theme  = "powerlevel10k/powerlevel10k";
       plugins = [ "git" "docker" "z" "fzf" "history" ];
@@ -29,8 +39,12 @@
 
       };
 
+
+     # source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
+
+
   # Опционально: сделать Powerlevel10k доступным в системных пакетах
-  environment.systemPackages = [
+  home.packages = [
     pkgs.zsh-powerlevel10k
     pkgs.lsd
     pkgs.yt-dlp
