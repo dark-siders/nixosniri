@@ -1,19 +1,23 @@
 {config, pkgs, ...}:
 {
     environment.systemPackages = with pkgs;  [
+     ## icons
     gruvbox-dark-icons-gtk
-    gruvbox-dark-gtk
     papirus-icon-theme
+    gruvbox-plus-icons
+     ## themes
+    gruvbox-dark-gtk
+    gruvbox-gtk-theme
     orchis-theme 
     ];
 
 
 # programs.dconf.enable = true;
 environment.variables = {
-    GTK_ICONS_THEME = "oomox-gruvbox-dark";
-    GTK_THEME = "Orchis-Dark";
+    GTK_ICONS_THEME = "Gruvbox-Dark";
+    GTK_THEME = "Gruvbox-Plus-Dark";
     QT_QPA_PLATFORMTHEME = "gtk3";
-    QT_STYLE_OVERRIDE = "gruvbox-dark";
+    QT_STYLE_OVERRIDE = "Gruvbox-Plus-Dark";
 
 };
 

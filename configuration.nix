@@ -27,12 +27,12 @@
        ./modules/mirrors.nix
        ./modules/fonts.nix
        ./modules/autoclean.nix
-       ./modules/zsh.nix
        ./modules/theme_icons.nix
        ./modules/flatpak.nix
        ./modules/apps_setting/firefox.nix
        ./modules/apps_setting/obs.nix
        ./modules/polkit-gnome.nix
+        ./modules/zsh.nix
     ];
 
 

@@ -23,7 +23,7 @@
     # Oh My Zsh
     ohMyZsh = {
       enable = true;
-      theme  = "powerlevel10k/powerlevel10k";
+      # theme  = "powerlevel10k/powerlevel10k";
       plugins = [ "git" "docker" "z" "fzf" "history" ];
     };
 
