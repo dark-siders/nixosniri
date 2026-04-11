@@ -32,6 +32,7 @@
        ./modules/flatpak.nix
        ./modules/apps_setting/firefox.nix
        ./modules/apps_setting/obs.nix
+       ./modules/polkit-gnome.nix
     ];
 
 
@@ -65,6 +66,7 @@ home-manager.users.darkside = {
     ./modules/apps_setting/tmux.nix
     ./modules/apps_setting/git.nix
     ];
+
     home.stateVersion =  "25.05";
 };
 
