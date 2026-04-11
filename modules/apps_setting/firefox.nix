@@ -72,14 +72,19 @@ environment.variables = {
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/traduzir-paginas-web/latest.xpi";
         };
 
+    
+    #obsidian-webClips
+        "clipper@obsidian.md" = {
+            installation_mode = "force_installed";
+            install_url = "https://addons.mozilla.org/firefox/downloads/latest/web-clipper-obsidian/latest.xpi";
+        };
 
 
-
-
-
-
-
-
+    #LoStFilm
+        "dev@lostfilm.tv" = {
+            installation_mode = "force_installed";
+            install_url = "https://addons.mozilla.org/firefox/downloads/latest/lostfilm-tv-официальный-плагин/latest.xpi";
+        };
 
 
 

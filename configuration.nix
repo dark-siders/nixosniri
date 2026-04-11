@@ -31,6 +31,7 @@
        ./modules/theme_icons.nix
        ./modules/flatpak.nix
        ./modules/apps_setting/firefox.nix
+       ./modules/apps_setting/obs.nix
     ];
 
 
@@ -62,6 +63,7 @@ home-manager.users.darkside = {
     ./modules/apps_setting/ghostty.nix
     ./modules/apps_setting/fastfetch.nix
     ./modules/apps_setting/tmux.nix
+    ./modules/apps_setting/git.nix
     ];
     home.stateVersion =  "25.05";
 };

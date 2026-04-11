@@ -12,9 +12,10 @@
 
     # Алиасы
     shellAliases = {
-      cls = "clear";
-      ls  = "lsd";
-      yt  = "cd /home/darkside/youtube && yt-dlp -f 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best'";
+    record = "wf-recorder --audio --file=recording_with_audio.mp4";
+    cls = "clear";
+    ls  = "lsd";
+    yt  = "cd /home/darkside/youtube && yt-dlp -f 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best'";
     };
     promptInit = "source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
 
