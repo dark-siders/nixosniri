@@ -1,27 +1,53 @@
-{config, pkgs, ...}:
+{ pkgs, ... }:
+
 {
-    environment.systemPackages = with pkgs;  [
-     ## icons
-    gruvbox-dark-icons-gtk
-    papirus-icon-theme
-    gruvbox-plus-icons
-     ## themes
-    gruvbox-dark-gtk
+  # Установка необходимых пакетов для Gruvbox
+  home.packages = with pkgs; [
     gruvbox-gtk-theme
-    orchis-theme 
-    ];
+    gruvbox-plus-icons
+    capitaine-cursors
+  ];
 
+  # Настройка GTK
+  gtk = {
+    enable = true;
+    
+    theme = {
+      name = "Gruvbox-Dark-B"; # Темная версия Gruvbox
+      package = pkgs.gruvbox-gtk-theme;
+    };
 
-# programs.dconf.enable = true;
-environment.variables = {
-    GTK_ICONS_THEME = "Gruvbox-Dark";
-    GTK_THEME = "Gruvbox-Plus-Dark";
-    QT_QPA_PLATFORMTHEME = "gtk3";
-    QT_STYLE_OVERRIDE = "Gruvbox-Plus-Dark";
+    iconTheme = {
+      name = "Gruvbox-Plus-Dark";
+      package = pkgs.gruvbox-plus-icons;
+    };
 
-};
+    cursorTheme = {
+      name = "capitaine-cursors";
+      package = pkgs.capitaine-cursors;
+      size = 24;
+    };
 
-services.xserver.enable = true;
+    # Настройки для GTK2
+    gtk2.extraConfig = "gtk-application-prefer-dark-theme = 1";
+    
+    # Настройки для GTK3 и GTK4
+    gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
+    gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
+  };
 
+  # Принудительная активация темного режима в системных настройках (для libadwaita/GTK4)
+  dconf.settings = {
+    "org/gnome/desktop/interface" = {
+      color-scheme = "prefer-dark";
+      cursor-theme = "capitaine-cursors";
+    };
+  };
 
-} ## end Config File
+  # Настройка Qt приложений, чтобы они использовали GTK тему
+  qt = {
+    enable = true;
+    platformTheme.name = "gtk";
+    style.name = "adwaita-dark";
+  };
+}
