@@ -15,11 +15,11 @@ environment.sessionVariables = {
 };
 
 # Включаем порталы (без них Wayland-приложения часто падают при запуске)
-xdg.portal = {
-  enable = true;
-  extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
-  config.common.default = "*";
-};
+# xdg.portal = {
+#   enable = true;
+#   extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
+#   config.common.default = "*";
+# };
 
 
 
