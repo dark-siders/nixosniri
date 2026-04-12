@@ -11,13 +11,13 @@
     [ # Include the results of the hardware scan.
         <home-manager/nixos>
       ./hardware-configuration.nix
- #     ./modules/bluetooth.nix
+     ./modules/bluetooth.nix
       ./modules/locale.nix
       # ./modules/disks.nix
       ./modules/sound.nix
       ./modules/userset.nix
       ./modules/keyboard.nix
-  #    ./modules/virtualization.nix
+     ./modules/virtualization.nix
    #   ./modules/steam.nix
       ./modules/services.nix
       ./modules/xdg-portal.nix
