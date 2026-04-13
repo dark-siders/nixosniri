@@ -40,10 +40,14 @@ git clone https://gitlab.com/dark_siders/nixosniri && cd nixosniri
 ```
 2. Копирование и сборка конфига NIXOS
 ```
-sudo cp configuration.nix /etc/nixos && sudo cp -r modules/ /etc/nixos && sudo nixos-rebuild switch
+sudo cp configuration.nix /etc/nixos && sudo cp -r modules/ /etc/nixos && sudo nixos-rebuild switch && stow_configs.sh
 ```
 
-# NOT Actual Parametrs : 
+3. Flakes : sudo nixos-rebuild switch --flake .#darkide_nb
+
+
+
+<!--# NOT Actual Parametrs : -->
 
 <!--  -->
 <!-- # Настройка OH.MY.ZSH -->
