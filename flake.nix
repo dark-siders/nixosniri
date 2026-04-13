@@ -1,8 +1,9 @@
 {
   description = "Nixos Darkside Niri Flake";
 inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager/master";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+## Для подключения Home-Manager, или использовать ветку master (26.05) или указать релиз нужной ветки
+    home-manager.url = "github:nix-community/home-manager/release-25.05"; 
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
