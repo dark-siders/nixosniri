@@ -31,7 +31,7 @@
        ./modules/apps_setting/firefox.nix
        ./modules/apps_setting/obs.nix
        ./modules/polkit-gnome.nix
-       ./modules/wayland.nix
+       # ./modules/wayland.nix
     ];
 
 

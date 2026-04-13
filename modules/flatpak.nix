@@ -45,6 +45,12 @@ environment.sessionVariables = {
   ];
 };
 
+fonts.fontDir.enable=true;
+
+
+
+
+
   # Важно для корректного отображения иконок и работы меню
   xdg.portal.enable = true;
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];

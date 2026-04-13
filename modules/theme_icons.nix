@@ -8,6 +8,15 @@
     capitaine-cursors
   ];
 
+
+
+  home.sessionVariables = {
+      ## Flatpak theme
+  GTK_THEME = "Gruvbox-Dark-B";
+  XCURSOR_THEME = "capitaine-cursors";
+# QT_QPA_PLATFORMTHEME = "gtk3";
+
+  };
   # Настройка GTK
   gtk = {
     enable = true;
@@ -47,7 +56,7 @@
   # Настройка Qt приложений, чтобы они использовали GTK тему
   qt = {
     enable = true;
-    platformTheme.name = "gtk";
+    # platformTheme.name = "gtk";
     style.name = "adwaita-dark";
   };
 }
