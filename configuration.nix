@@ -9,8 +9,8 @@
 {
   imports =
     [ # Include the results of the hardware scan.
-        <home-manager/nixos>
-      ./hardware-configuration.nix
+        # <home-manager/nixos>
+      /etc/nixos/hardware-configuration.nix
      ./modules/bluetooth.nix
       ./modules/locale.nix
       # ./modules/disks.nix
@@ -57,6 +57,10 @@
 #services.xserver.videoDrivers = [ "amdgpu" ]; # Необходимо отключить для адекватной работы драйверов в виртуалке
 
 documentation.enable=false;
+##Enable Flakes
+nix.settings.experimental-features = ["nix-command" "flakes"];
+
+
 
 home-manager.users.darkside = {
     imports = [

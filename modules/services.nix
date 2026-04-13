@@ -29,7 +29,7 @@ services.gvfs.enable = true;
     upower.enable = true;
   };
 
-programs.light.enable = true; # Активация сервиса регулировки яркости
+# programs.brightnessctl.enable = true; # Активация сервиса регулировки яркости
 programs.niri.enable =  true;
 }
 
