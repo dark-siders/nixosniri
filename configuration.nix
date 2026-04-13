@@ -10,7 +10,7 @@
   imports =
     [ # Include the results of the hardware scan.
         # <home-manager/nixos>
-      /etc/nixos/hardware-configuration.nix
+      ./hardware-configuration.nix
      ./modules/bluetooth.nix
       ./modules/locale.nix
       # ./modules/disks.nix

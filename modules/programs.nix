@@ -58,7 +58,7 @@
     # wofi  # Лаунчер запуска приложений
     rofi
     firefox # Браузер
-    anilibria-winmaclinux # Клиент Аниме анилибрии
+    # anilibria-winmaclinux # Клиент Аниме анилибрии
     remmina # RDP Клиент
     blueman # Для блютуза
     gnome-tweaks # Доп настройки Gnome для установки тем
