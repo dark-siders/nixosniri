@@ -43,8 +43,10 @@ git clone https://gitlab.com/dark_siders/nixosniri && cd nixosniri
 sudo cp configuration.nix /etc/nixos && sudo cp -r modules/ /etc/nixos && sudo nixos-rebuild switch && stow_configs.sh
 ```
 
-3. Flakes : sudo nixos-rebuild switch --flake .#darkide_nb
-
+3. Flakes : 
+```
+sudo nixos-rebuild switch --flake .#darkside_nb
+```
 
 
 <!--# NOT Actual Parametrs : -->
