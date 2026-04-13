@@ -84,7 +84,7 @@
     obsidian # Продвинутый заметочник
     vlc # Медиа плеер
     anydesk # клиент andesk
-    spotify # клиент спотифай
+#    spotify # клиент спотифай
     syncthing # Синхронизатор файлов
     qbittorrent # Торрент клиент
 
