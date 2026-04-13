@@ -11,11 +11,17 @@ inputs = {
   };
 
   outputs = { self, nixpkgs, home-manager, nix-flatpak, ... } @ inputs: {
-    nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
+    nixosConfigurations = {
+    #LAPTOPS CONFUGURATIONS
+
+
+    darkside_nb = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
+        ./hosts/darkside_nb/hardware-configuration.nix
         ./configuration.nix
+        #./hosts/darkside_nb/modules/disk_nb.nix
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
         {
@@ -24,6 +30,33 @@ inputs = {
           # Тут НЕ должно быть лишних ';' перед закрытием скобок
         }
       ];
+    };
+
+### PC CONFIGURATION FLAKE
+
+    darkside_pc = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [
+        # ./hosts/darkside_pc/hardware-configuration.nix
+        ./configuration.nix
+        ./hosts/darkside_pc/pc.nix
+        #./modules/disk_pc.nix
+        #./modules/steam.nix
+        #./modules/amd_graphics.nix
+        nix-flatpak.nixosModules.nix-flatpak
+        home-manager.nixosModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          # Тут НЕ должно быть лишних ';' перед закрытием скобок
+        }
+      ];
+    };
+
+
+## Other Machine flakes
+
     };
   };
   

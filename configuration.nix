@@ -10,10 +10,10 @@
   imports =
     [ # Include the results of the hardware scan.
         # <home-manager/nixos>
-      ./hardware-configuration.nix
+      # ./hardware-configuration.nix
      ./modules/bluetooth.nix
       ./modules/locale.nix
-      # ./modules/disks.nix
+      # ./modules/disks_pc.nix
       ./modules/sound.nix
       ./modules/userset.nix
       ./modules/keyboard.nix
@@ -22,7 +22,7 @@
       ./modules/services.nix
       ./modules/xdg-portal.nix
       ./modules/systemset.nix
-      ./modules/programs.nix
+      ./modules/programs_general.nix
  #     ./modules/amd_graphics.nix
        ./modules/mirrors.nix
        ./modules/fonts.nix

@@ -100,7 +100,7 @@
     # lutris # Игровой лаунчер
     # heroic # Игровой лаунчер
     kdePackages.kdenlive # Видеомонтажка
-    corectrl # Для управления видеокартами AMD
+    # corectrl # Для управления видеокартами AMD
     # steam # Клиент стима
     linuxKernel.packages.linux_zen.xone # Подключение рессивера геймпада XBOX
 
