@@ -18,8 +18,12 @@
     overrides = {
       "com.thincast.client" = {
         Context = {
+            ### Блок для орисовки удаленного изображения
+            device = ["all"];
           sockets = [ "wayland" "x11" "fallback-x11" ];
         };
+### Block Opengl
+        Environment = { "LD_LIBRARY_PATH" = "/run/opengl-driver/lib";};
       };
     };
   };
