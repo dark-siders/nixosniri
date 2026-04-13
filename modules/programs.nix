@@ -97,11 +97,11 @@
     libvirt # Компонент для гипервизора
     qemu_full # Гипервизор
     OVMFFull # Поддержка UEFI для qemu
-    lutris # Игровой лаунчер
-    heroic # Игровой лаунчер
+    # lutris # Игровой лаунчер
+    # heroic # Игровой лаунчер
     kdePackages.kdenlive # Видеомонтажка
     corectrl # Для управления видеокартами AMD
-    steam # Клиент стима
+    # steam # Клиент стима
     linuxKernel.packages.linux_zen.xone # Подключение рессивера геймпада XBOX
 
 
