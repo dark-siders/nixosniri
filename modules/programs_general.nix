@@ -55,6 +55,7 @@
     #hyprland # Оконный менеджер
     niri
     waybar # Бар для hyprland
+    quickshell
     # wofi  # Лаунчер запуска приложений
     rofi
     firefox # Браузер

@@ -19,8 +19,15 @@
   # programs.mtr.enable = true;
    programs.gnupg.agent = { 
 	enable = true; # Включение поддержки паролей gpg
-  #   enableSSHSupport = true;
+    # enableSSHSupport = true;
    };
+
+services.openssh = {
+    enable = false;
+    permitRootLogin  = "no";
+    passwordAuthentication = true;
+};
+
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
