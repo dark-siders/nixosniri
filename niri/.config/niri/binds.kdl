@@ -87,7 +87,8 @@ Mod+Shift+Left  { focus-monitor-left; }
     
     Mod+F { maximize-column; } // Окно на весь экран
     Mod+Shift+F { fullscreen-window; }
-    Mod+Ctrl+F { expand-column-to-available-width; }
+    Mod+Ctrl+F { expand-column-to-available-width; } //Растянуть  текущее окно на всю ширину
+    Mod+Ctrl+T { toggle-window-floating;} //Сделать текущее окно плавующим
     Mod+Z { center-column; } //Центрировать окно
     
  // Действие quit (выход) покажет диалог подтверждения, чтобы избежать случайных выходов.
