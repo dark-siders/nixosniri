@@ -92,7 +92,11 @@
         };
 
 
-
+    #VoiceOverTranslation
+        "vot-extension@firefox" = {
+            installation_mode = "force_installed";
+            install_url = "https://github.com/ilyhalight/voice-over-translation/releases/download/1.11.5/vot-extension-firefox-1.11.5.xpi";
+        };
 
 
        }; # end Extension Settings
