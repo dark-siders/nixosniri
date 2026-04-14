@@ -1,16 +1,30 @@
+// modules/Workspaces.qml
 import QtQuick
-import QtQuick.Layouts
 import Quickshell
+import Quickshell.Services.Niri // Импортируем сервис Niri
 
-Row {
-    spacing: 6
-    // Здесь ваша логика с Process и Repeater
-    Repeater {
-        model: [1, 2, 3, 4, 5]
-        Rectangle {
-            width: 26; height: 26
-            color: activeWorkspaceId === modelData ? "#3c3836" : "transparent"
-            // ... остальной код
+Item {
+    id: root
+    implicitWidth: row.width
+    implicitHeight: 30
+
+    // Создаем связь с сервисом Niri
+    property var activeWorkspace: Niri.activeWorkspace
+    
+    Row {
+        id: row
+        spacing: 8
+        Repeater {
+            model: Niri.workspaces
+            delegate: Rectangle {
+                width: 12; height: 12
+                radius: 6
+                // Теперь activeWorkspaceId будет браться из сервиса
+                color: modelData.id === (Niri.activeWorkspace ? Niri.activeWorkspace.id : -1) 
+                       ? "#ebdbb2" // Gruvbox Light
+                       : "#504945" // Gruvbox Gray
+            }
         }
     }
 }
+

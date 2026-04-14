@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import "modules" //Импортируем папку с модулями
+import "./modules" as Modules //подключаем папку с модулями
 
 PanelWindow {
     id: bar
