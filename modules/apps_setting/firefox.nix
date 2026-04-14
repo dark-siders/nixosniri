@@ -1,9 +1,11 @@
-{config, pkgs, ...}:
+{config,pkgs, ...}:
 {
 
 
     programs.firefox.enable = true;
     programs.firefox.languagePacks = [ "ru" "en-US" ];
+
+
     programs.firefox.policies = {
 
         DisableTelemetry = true;
@@ -12,23 +14,26 @@
         StartPage = "homepage";
              };
 
-Preferences = {"privacy.trackingprotection.enabled" = true;};
-Preferences = {"sidebar.verticalTabs" = true;}; 
 
-Preferences = {"browser.tabs.verticalTabs" = true;}; 
-Preferences = {"sidebar.revamp" = true;};
 
-Preferences = {"intl.locale.requested" = "ru";};
-Preferences = {"browser.search.region" = "ru";};
-Preferences = {"distribution.searchplugins.defaultLocale" = "ru";};
+ Preferences = {
+"privacy.trackingprotection.enabled" = true;
+    "sidebar.verticalTabs" = true;
+    "browser.tabs.verticalTabs" = true;
+    "sidebar.revamp" = true;
+    "intl.locale.requested" = "ru";
+    "browser.search.region" = "ru";
+    "distribution.searchplugins.defaultLocale" = "ru";
+
+};
 
 
 
     RequestedLocales = [ "ru" ];
-environment.variables = { 
-    LANGUAGE = "ru_RU.UTF-8";
-        LC_ALL = "ru_RU.UTF-8";
-        };
+# environment.variables = { 
+#     LANGUAGE = "ru_RU.UTF-8";
+#         LC_ALL = "ru_RU.UTF-8";
+#         };
 
         ExtensionSettings = {
            "*" = {
