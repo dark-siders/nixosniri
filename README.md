@@ -51,10 +51,10 @@ services.displayManager = {
 
 1. Клонирование репозитория
 
-```
+
 git clone [https://gitlab.com/dark_siders/nixosniri](https://gitlab.com/dark_siders/nixosniri) && cd nixosniri
 
-```
+
 2.Сборка через Flakes (Recommended)
 
 Для активации конкретной конфигурации (например, для ноутбука):
