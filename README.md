@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="screens/nb.png" width="45%" alt="Desktop Station">
-  <img src="screens/pc.jpg" width="45%" alt="Laptop Station">
-</p>
+  <img src="screens/nb.png" width="45%" alt="Laptop Station"> 
+  <!-- <img src="screens/pc.jpg" width="45%" alt="Desktop Station"> -->
+ </p>
 
 <h1 align="center">❄️ NixOS + Niri Config ❄️</h1>
 
