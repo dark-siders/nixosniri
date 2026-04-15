@@ -8,7 +8,7 @@
     Super+Shift+L hotkey-overlay-title="Заблокировать экран: swaylock" { spawn-sh "swaylock -C ~/.config/swaylock/swaylock"; }
 
 //keybinds Apps
-Mod+O {spawn-sh "flatpak run md.obsidian.Obsidian";}
+Mod+O {spawn-sh "obsidian";}
 Mod+N {spawn-sh "nautilus";}
 
     //Sound

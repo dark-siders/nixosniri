@@ -94,7 +94,6 @@
     qemu_full # Гипервизор
     OVMFFull # Поддержка UEFI для qemu
     kdePackages.kdenlive # Видеомонтажка
-    # corectrl # Для управления видеокартами AMD
     linuxKernel.packages.linux_zen.xone # Подключение рессивера геймпада XBOX
 
 
@@ -109,14 +108,13 @@
     virtualgl 
    virtualglLib 
     mesa 
-    # mesa.drivers 
     vulkan-loader 
     vulkan-validation-layers 
-#    amdvlk 
 ##########
 
 
     obs-studio # OBS
+    wf-recorder # Как замена OBS для записи экрана 
     qdiskinfo # Мониторинг состояния дисков
     parted # Работа с разделами дисков
 

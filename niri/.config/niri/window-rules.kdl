@@ -67,8 +67,9 @@ window-rule {
     open-on-workspace "finder"
 }
 window-rule {
-    match app-id="obsidian"
+    match app-id="electron"
     open-on-workspace "obsidian"
+    open-maximized true
 }
 window-rule {
     match app-id="org.remmina.Remmina"
@@ -77,10 +78,6 @@ window-rule {
 window-rule {
     match app-id="net.lutris.Lutris"
     open-on-workspace "5"
-}
-window-rule {
-    match app-id="Spotify"
-    open-on-workspace "6"
 }
 
 // // --- Floating ---
