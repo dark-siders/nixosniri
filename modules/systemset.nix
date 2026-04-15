@@ -22,7 +22,7 @@
     # enableSSHSupport = true;
    };
 
-services.openssh = {
+services.openssh.settings = {
     enable = false;
     permitRootLogin  = "no";
     passwordAuthentication = true;

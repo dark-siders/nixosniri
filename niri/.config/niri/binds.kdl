@@ -6,7 +6,6 @@
     Mod+RETURN hotkey-overlay-title="Открыть терминал: ghostty" { spawn "ghostty"; }
     Mod+D hotkey-overlay-title="Запустить приложение: rofi" { spawn-sh "rofi -show drun -theme $HOME/.config/rofi/rofi.rasi"; }
     Super+Shift+L hotkey-overlay-title="Заблокировать экран: swaylock" { spawn-sh "swaylock -C ~/.config/swaylock/swaylock"; }
-    Mod+Shift+M hotkey-overlay-title="Перезапуск Waybar" {spawn-sh "pkill waybar && waybar -c $HOME/.config/waybar/waybar_config.jsonc -s $HOME/.config/waybar/waybar_def.css";}
 
 //keybinds Apps
 Mod+O {spawn-sh "flatpak run md.obsidian.Obsidian";}

@@ -9,21 +9,16 @@
 {
   imports =
     [ # Include the results of the hardware scan.
-        # <home-manager/nixos>
-      # ./hardware-configuration.nix
-     ./modules/bluetooth.nix
+        ./modules/bluetooth.nix
       ./modules/locale.nix
-      # ./modules/disks_pc.nix
       ./modules/sound.nix
       ./modules/userset.nix
       ./modules/keyboard.nix
      ./modules/virtualization.nix
-   #   ./modules/steam.nix
       ./modules/services.nix
       ./modules/xdg-portal.nix
       ./modules/systemset.nix
       ./modules/programs_general.nix
- #     ./modules/amd_graphics.nix
        ./modules/mirrors.nix
        ./modules/fonts.nix
        ./modules/autoclean.nix
@@ -32,7 +27,6 @@
        # ./modules/apps_setting/obs.nix
        ./modules/polkit-gnome.nix
        ./modules/noctalia.nix
-       # ./modules/wayland.nix
     ];
 
 
@@ -94,16 +88,11 @@ environment.sessionVariables = {
 };
 
 
- #Nemo Как основной Ф.М
-# Устанавливаем Nemo как дефолтный файловый менеджер
-# environment.variables = {
-#   XDG_OPEN = "nemo";
-# };
 
 
-    programs.niri = {
-    	enable = true;
-    	#xwayland.enable = true;
+ programs.niri = {
+    enable = true;
+    #xwayland.enable = true;
  };
 
     ### --- Настройка Темы Оформления ---

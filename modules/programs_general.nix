@@ -53,13 +53,9 @@
 
     ### --- Софт Графический ---
 
-    #hyprland # Оконный менеджер
-    niri
-    waybar # Бар для hyprland
-    # wofi  # Лаунчер запуска приложений
+    niri # Scroll Window Manager
     rofi
     firefox # Браузер
-    # anilibria-winmaclinux # Клиент Аниме анилибрии
     remmina # RDP Клиент
     blueman # Для блютуза
     gnome-tweaks # Доп настройки Gnome для установки тем
@@ -97,11 +93,8 @@
     libvirt # Компонент для гипервизора
     qemu_full # Гипервизор
     OVMFFull # Поддержка UEFI для qemu
-    # lutris # Игровой лаунчер
-    # heroic # Игровой лаунчер
     kdePackages.kdenlive # Видеомонтажка
     # corectrl # Для управления видеокартами AMD
-    # steam # Клиент стима
     linuxKernel.packages.linux_zen.xone # Подключение рессивера геймпада XBOX
 
 

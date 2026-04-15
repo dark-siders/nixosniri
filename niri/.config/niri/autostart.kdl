@@ -1,16 +1,11 @@
-// spawn-sh-at-startup "waybar -c $HOME/.config/waybar/waybar_config.jsonc -s $HOME/.config/waybar/waybar_def.css"
 spawn-at-startup "noctalia-shell"
 spawn-at-startup "/run/current-system/sw/libeexec/polkit-gnome-authentication-agent-1"
 spawn-at-startup "nm-applet"
 spawn-at-startup "blueman"
 spawn-at-startup "blueman-applet"
-// spawn-at-startup "mako"
 spawn-sh-at-startup "swaync"
 spawn-at-startup "hypridle"
-// spawn-at-startup "swww init"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
-spawn-sh-at-startup  "swaybg -i /home/darkside/darkside_wallpapers/frieren-sousou-no-frieren-4k.jpg &"
-
 spawn-at-startup "caffeine"
 spawn-at-startup "swayidle" "-w" \
     "timeout" "300" "niri msg action power-off-monitors && hyprlock"

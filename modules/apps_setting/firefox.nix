@@ -30,15 +30,11 @@
 
 
     RequestedLocales = [ "ru" ];
-# environment.variables = { 
-#     LANGUAGE = "ru_RU.UTF-8";
-#         LC_ALL = "ru_RU.UTF-8";
-#         };
 
         ExtensionSettings = {
            "*" = {
             installation_mode = "blocked";  };
-  # Id find to : about:debugging#/runtime/this-firefox
+  # Искать ID расширения в  about:debugging#/runtime/this-firefox
     #dark reader
         # "addon@darkreader.org" = {
         #     installation_mode = "force_installed"; 
