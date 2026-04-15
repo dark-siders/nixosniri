@@ -8,12 +8,12 @@
     enable = true;
     config = {
       common.default = [ "niri" "gtk" ];
-      "org.freedesktop.impl.portal.Settings" = { default = [ "niri" ]; };
+      "org.freedesktop.impl.portal.Settings" = { default = [ "gtk" ]; };
       "org.freedesktop.impl.portal.FileChooser" = { default = [ "gtk" ]; };
       "org.freedesktop.impl.portal.Screenshot" = { default = [ "niri" ]; };
     };
     extraPortals = with pkgs; [
-      xdg-desktop-portal-hyprland
+      xdg-desktop-portal-gnome
       xdg-desktop-portal-gtk
 
     ];

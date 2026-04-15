@@ -102,7 +102,16 @@ environment.sessionVariables = {
 services.xserver.displayManager.sessionCommands = ''
   ${pkgs.dconf}/bin/dconf write /org/gnome/desktop/interface/color-scheme "prefer-dark"
 '';
+programs.dconf.enable = true;
+services.dbus.packages = [ pkgs.gcr ];
+environment.variables = {
+  GTK_THEME = "Gruvbox-Dark-B";
+};
 
- 
+environment.systemPackages = with pkgs; [
+  gruvbox-gtk-theme
+  gruvbox-plus-icons
+];
+
 }
 

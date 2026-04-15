@@ -9,10 +9,9 @@
   ];
 
 
-
   home.sessionVariables = {
       ## Flatpak theme
-  GTK_THEME = "Gruvbox-Dark-B";
+  GTK_THEME = "Gruvbox-Dark";
   XCURSOR_THEME = "capitaine-cursors";
 # QT_QPA_PLATFORMTHEME = "gtk3";
 
@@ -22,7 +21,7 @@
     enable = true;
     
     theme = {
-      name = "Gruvbox-Dark-B"; # Темная версия Gruvbox
+      name = "Gruvbox-Dark"; # Темная версия Gruvbox
       package = pkgs.gruvbox-gtk-theme;
     };
 
