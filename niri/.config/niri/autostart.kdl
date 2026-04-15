@@ -1,5 +1,5 @@
-spawn-sh-at-startup "waybar -c $HOME/.config/waybar/waybar_config.jsonc -s $HOME/.config/waybar/waybar_def.css"
-spawn-sh-at-startup "quickshell"
+// spawn-sh-at-startup "waybar -c $HOME/.config/waybar/waybar_config.jsonc -s $HOME/.config/waybar/waybar_def.css"
+spawn-at-startup "noctalia-shell"
 spawn-at-startup "/run/current-system/sw/libeexec/polkit-gnome-authentication-agent-1"
 spawn-at-startup "nm-applet"
 spawn-at-startup "blueman"

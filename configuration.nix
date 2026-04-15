@@ -31,6 +31,7 @@
        ./modules/flatpak.nix
        # ./modules/apps_setting/obs.nix
        ./modules/polkit-gnome.nix
+       ./modules/noctalia.nix
        # ./modules/wayland.nix
     ];
 
@@ -57,6 +58,7 @@
 #services.xserver.videoDrivers = [ "amdgpu" ]; # Необходимо отключить для адекватной работы драйверов в виртуалке
 
 documentation.enable=false;
+
 ##Enable Flakes
 nix.settings.experimental-features = ["nix-command" "flakes"];
 

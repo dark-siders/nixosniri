@@ -1,8 +1,10 @@
-{config, pkgs, ...}:
+{config, pkgs, inputs, ...}:
 {
+
 
   # Включение несвободного софта
   nixpkgs.config.allowUnfree = true;
+
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -11,7 +13,6 @@
 	
 
     ##---СОФТ Консольный
-
     wget 
     git
     curl 
@@ -55,7 +56,6 @@
     #hyprland # Оконный менеджер
     niri
     waybar # Бар для hyprland
-    quickshell
     # wofi  # Лаунчер запуска приложений
     rofi
     firefox # Браузер

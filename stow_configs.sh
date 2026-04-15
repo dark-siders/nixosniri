@@ -1,1 +1,1 @@
-stow alacritty hypridle niri nvim rofi swaylock waybar p10k
+stow alacritty hypridle niri nvim rofi swaylock  p10k noctalia
