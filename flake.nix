@@ -32,7 +32,7 @@ stylix.url = "github:nix-community/stylix/release-25.11";
       modules = [
         ./hosts/darkside_nb/hardware-configuration.nix
         ./configuration.nix
-        ./hosts/darkside_nb/modules/disk_nb.nix
+#        ./hosts/darkside_nb/modules/disk_nb.nix
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
         stylix.nixosModules.stylix
@@ -51,7 +51,7 @@ stylix.url = "github:nix-community/stylix/release-25.11";
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
-        # ./hosts/darkside_pc/hardware-configuration.nix
+        ./hosts/darkside_pc/hardware-configuration.nix
         ./configuration.nix
         ./hosts/darkside_pc/pc.nix
         #./modules/disk_pc.nix
@@ -59,6 +59,8 @@ stylix.url = "github:nix-community/stylix/release-25.11";
         #./modules/amd_graphics.nix
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
+        stylix.nixosModules.stylix
+
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
