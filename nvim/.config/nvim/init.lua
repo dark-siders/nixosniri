@@ -16,6 +16,7 @@ vim.opt.smartindent = true
 vim.opt.splitbelow = true -- horizontal split open below and right
 vim.opt.splitright = true
 vim.opt.termguicolors = true -- 24-bit colors
+vim.opt.clipboard = "unnamedplus"
 
 --vim.o.background = "dark" -- or "light" for light mode
 

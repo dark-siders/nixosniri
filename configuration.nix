@@ -28,13 +28,15 @@
        ./modules/polkit-gnome.nix
        ./modules/noctalia.nix
        ./modules/L2TP.nix
+       # ./modules/dboot.nix
     ];
 
 
 #--- Загрузчик ---
   boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.linuxKernel.packages.linux_zen;
+  boot.loader.efi.canTouchEfiVariables = true; 
+  boot.kernelPackages = pkgs.linuxPackages_zen;
+  # boot.kernelPackages = pkgs.linuxKernel.packages.linux_zen;
   networking.hostName = "nixos"; # Define your hostname.
 
   #--- Сетевые настройки ---

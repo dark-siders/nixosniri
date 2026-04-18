@@ -1,5 +1,42 @@
 {
-  "todos": [],
+  "todos": [
+    {
+      "id": 1776377065959,
+      "text": "alias git st - status",
+      "completed": true,
+      "createdAt": "2026-04-16T22:04:25.959Z",
+      "pageId": 0,
+      "priority": "medium",
+      "details": ""
+    },
+    {
+      "id": 1776294203909,
+      "text": "ПРоверить подключение к серверам по ssh",
+      "completed": true,
+      "createdAt": "2026-04-15T23:03:23.909Z",
+      "pageId": 0,
+      "priority": "medium",
+      "details": ""
+    },
+    {
+      "id": 1776377006308,
+      "text": "почининить отображение zsh  по ssh",
+      "completed": true,
+      "createdAt": "2026-04-16T22:03:26.308Z",
+      "pageId": 0,
+      "priority": "medium",
+      "details": ""
+    },
+    {
+      "id": 1776377018617,
+      "text": "Подключить Synology  к ноуту",
+      "completed": true,
+      "createdAt": "2026-04-16T22:03:38.617Z",
+      "pageId": 0,
+      "priority": "medium",
+      "details": ""
+    }
+  ],
   "pages": [
     {
       "id": 0,
@@ -7,8 +44,8 @@
     }
   ],
   "current_page_id": 0,
-  "count": 0,
-  "completedCount": 0,
+  "count": 4,
+  "completedCount": 4,
   "showCompleted": true,
   "showBackground": true,
   "isExpanded": false,

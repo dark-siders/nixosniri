@@ -56,6 +56,7 @@
     niri # Scroll Window Manager
     rofi
     firefox # Браузер
+    chromium
     remmina # RDP Клиент
     blueman # Для блютуза
     gnome-tweaks # Доп настройки Gnome для установки тем

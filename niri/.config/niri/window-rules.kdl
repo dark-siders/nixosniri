@@ -53,14 +53,17 @@ window-rule {
 window-rule {
     match app-id="firefox"
     open-on-workspace "browser"
+    open-maximized true
 }
 window-rule {
     match app-id="telegram"
     open-on-workspace "browser"
+    open-maximized true
 }
 window-rule {
     match app-id="Nautilus"
     open-on-workspace "finder"
+    open-maximized true
 }
 window-rule {
     match app-id="nemo"
@@ -72,8 +75,9 @@ window-rule {
     open-maximized true
 }
 window-rule {
-    match app-id="org.remmina.Remmina"
+    match app-id="com.thincast.rdc"
     open-on-workspace "work"
+    open-maximized true
 }
 window-rule {
     match app-id="net.lutris.Lutris"

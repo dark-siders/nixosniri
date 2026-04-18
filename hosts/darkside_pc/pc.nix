@@ -1,6 +1,6 @@
 {pkgs, ...}:
 {
-    environments.system.Packages = with pkgs; [
+    environment.system.Packages = with pkgs; [
 # Игровые Лаунчены и софт ддля адекватной работы графики 
     lutris
     heroic

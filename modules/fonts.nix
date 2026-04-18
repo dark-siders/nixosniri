@@ -7,6 +7,7 @@
 	powerline-fonts
    	powerline-symbols
 	jetbrains-mono
+    iosevka
     noto-fonts
     noto-fonts-color-emoji
     jetbrains-mono

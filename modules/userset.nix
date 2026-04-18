@@ -10,7 +10,7 @@
   users.users.darkside = {
     isNormalUser = true;
     description = "darkside";
-    extraGroups = [ "networkmanager" "wheel" "storage" "disk" "plugdev" "libvirtd" "kvm" ];
+    extraGroups = [ "networkmanager" "wheel" "storage" "disk" "plugdev" "libvirtd" "kvm" "video" ];
     packages = with pkgs; [];
     shell = pkgs.zsh;  #Включение ZSH По умолчанию
 

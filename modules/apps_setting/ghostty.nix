@@ -7,6 +7,8 @@ enable = true;
 settings = {
 theme = "Gruvbox Dark";
 
+term = "xterm-256color";
+
 background-opacity = 0.8;
 gtk-titlebar = true;
 font-size =  12;

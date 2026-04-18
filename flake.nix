@@ -10,6 +10,8 @@ noctalia = {
  inputs.nixpkgs.follows = "nixpkgs";
 };
 
+# stylix.url = "github:nix-community/stylix"; 
+
 
 ##  Добавляем Flatpak
     nix-flatpak.url = "github:gmodena/nix-flatpak";
@@ -30,9 +32,11 @@ noctalia = {
       modules = [
         ./hosts/darkside_nb/hardware-configuration.nix
         ./configuration.nix
-        #./hosts/darkside_nb/modules/disk_nb.nix
+        ./hosts/darkside_nb/modules/disk_nb.nix
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
+        # stylix.nixosModules.stylix
+
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
