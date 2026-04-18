@@ -95,8 +95,9 @@ environment.sessionVariables = {
 
  programs.niri = {
     enable = true;
-    #xwayland.enable = true;
+    # xwayland.enable = true;
  };
+programs.xwayland.enable = true;
 
     ### --- Настройка Темы Оформления ---
 
