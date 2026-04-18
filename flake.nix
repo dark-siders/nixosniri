@@ -10,7 +10,7 @@ noctalia = {
  inputs.nixpkgs.follows = "nixpkgs";
 };
 
-# stylix.url = "github:nix-community/stylix"; 
+stylix.url = "github:nix-community/stylix/release-25.11"; 
 
 
 ##  Добавляем Flatpak
@@ -21,7 +21,7 @@ noctalia = {
 
   };
 
-  outputs = { self, nixpkgs, home-manager, nix-flatpak, ... } @ inputs: {
+  outputs = { self, nixpkgs, home-manager, nix-flatpak, stylix, ... } @ inputs: {
     nixosConfigurations = {
     #LAPTOPS CONFUGURATIONS
 
@@ -35,7 +35,7 @@ noctalia = {
         ./hosts/darkside_nb/modules/disk_nb.nix
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
-        # stylix.nixosModules.stylix
+        stylix.nixosModules.stylix
 
         {
           home-manager.useGlobalPkgs = true;
