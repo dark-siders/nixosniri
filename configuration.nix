@@ -4,7 +4,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   imports =
@@ -28,10 +28,15 @@
        ./modules/polkit-gnome.nix
        ./modules/noctalia.nix
        ./modules/L2TP.nix
-       # ./modules/dboot.nix
+       ./modules/stylix.nix
     ];
 
 
+###Отключаем проблемы со Stylix
+
+disabledModules = [
+    "${inputs.stylix}/modules/gnome/nixos.nix"
+  ];
 #--- Загрузчик ---
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true; 
@@ -62,6 +67,12 @@ nix.settings.experimental-features = ["nix-command" "flakes"];
 
 
 home-manager.users.darkside = {
+
+    disabledModules = [
+     "modules/anki/hm.nix"
+  ];
+
+
     imports = [
     ./modules/apps_setting/ghostty.nix
     ./modules/apps_setting/fastfetch.nix

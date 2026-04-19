@@ -25,7 +25,8 @@
           sockets = [ "wayland" "x11" "fallback-x11" ];
         };
 ### Block Opengl
-        Environment = { "LD_LIBRARY_PATH" = "/run/opengl-driver/lib";};
+        Environment = { 
+            "LD_LIBRARY_PATH" = "/run/opengl-driver/lib";};
       };
     };
   };

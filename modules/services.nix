@@ -31,6 +31,9 @@ services.gvfs.enable = true;
 
 # programs.brightnessctl.enable = true; # Активация сервиса регулировки яркости
 programs.niri.enable =  true;
+
+
 }
+
 
 
