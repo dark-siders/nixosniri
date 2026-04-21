@@ -33,6 +33,13 @@ services.gvfs.enable = true;
 programs.niri.enable =  true;
 
 
+## СЕрвисы для работы xwayland
+services.xserver.enable = true;
+services.xserver.displayManager.startx.enable = false;
+services.xserver.desktopManager.xterm.enable = false;
+
+programs.xwayland.enable = true;
+
 }
 
 

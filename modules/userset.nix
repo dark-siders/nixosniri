@@ -20,10 +20,14 @@
 # АВТОЛОГИН
 
 services.displayManager.sddm = {
-  enable = true;
+  enable = false;
   wayland.enable = true;
 
 };
+
+# services.xserver.displayManager.lightdm.greeter.enable = true;
+
+
 services.displayManager.defaultSession = "niri";
 
 #Автологин без Юзер манагера

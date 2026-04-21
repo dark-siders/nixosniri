@@ -90,7 +90,19 @@
     #--- Доп софт для стационарного пк ---
 
     winbox #  Gui Клиент для роутеров
-    winbox4 # Gui Клиент для роутров
+
+    xwayland
+    xwayland-satellite
+    libxcursor
+    libxcb
+    libxcb-cursor
+
+    # libxcb-cursor
+    # qt6.qtwayland
+    # qt5.qtwayland
+    # libsForQt5.qtstyleplugin-kvantum
+    # xcbutilxrm
+
     virt-manager # Менеджер виртуальных машин
     libvirt # Компонент для гипервизора
     qemu_full # Гипервизор
@@ -125,6 +137,7 @@
     xdg-desktop-portal
     xdg-desktop-portal-gtk
     xdg-desktop-portal-hyprland
+    xdg-desktop-portal-wlr
     xorg.setxkbmap
     xdg-utils
     nwg-look # Для установки тем и иконок

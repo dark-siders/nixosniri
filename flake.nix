@@ -12,7 +12,6 @@ noctalia = {
 
 stylix.url = "github:nix-community/stylix/release-25.11"; 
 
-
 ##  Добавляем Flatpak
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 ## Для подключения Home-Manager, или использовать ветку master (26.05) или указать релиз нужной ветки

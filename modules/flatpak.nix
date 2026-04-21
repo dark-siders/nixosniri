@@ -14,25 +14,66 @@
       "com.thincast.client"
       "com.github.tchx84.Flatseal"
       "net.armatik.Kitsune"
-      "com.mikrotik.WinBox"
-    ];
+     "com.usebottles.bottles"
+     "com.mikrotik.WinBox"
+     ];
 
     overrides = {
       "com.thincast.client" = {
         Context = {
             ### Блок для орисовки удаленного изображения
             device = ["all"];
-          sockets = [ "wayland" "x11" "fallback-x11" ];
-        };
+          sockets = [ "wayland" "x11" "fallback-x11"  ];
+                 };
 ### Block Opengl
         Environment = { 
             "LD_LIBRARY_PATH" = "/run/opengl-driver/lib";};
       };
+
+# "com.mikrotik.WinBox" = {
+#         Context = {
+#             ### Блок для орисовки удаленного изображения
+#             device = ["dri"];
+#           sockets = [ "wayland" "x11" "fallback-x11"  ];
+#           filesystems = [
+# "xdg-config/fontconfig:ro" "/run/opengl-driver:ro"
+# ];
+#
+#                  };
+# #             ### Block Opengl
+#         Environment = { 
+#             "LD_LIBRARY_PATH" = "/run/opengl-driver/lib";
+#             "QT_QPA_PLATFORM" = "xbc";
+#
+#             };
+#       };
+
+
+
     };
-  };
+
+
+
+
+
+
+
+
+
+
+  }; #Flatpak services end
+
+
+
+
+
+
 
   # Переменные окружения для шрифтов и иконок
   environment.sessionVariables = {
+    QT_QPA_PLATFORM = "wayland;xcb";
+
+
     XDG_DATA_DIRS = [
       "/var/lib/flatpak/exports/share"
       "$HOME/.local/share/flatpak/exports/share"

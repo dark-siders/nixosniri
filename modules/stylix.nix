@@ -13,7 +13,7 @@ targets  = {
     # Файл wp.png должен лежать в той же папке, что и этот stylix.nix
     # image = ./wp.png; 
     
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark.yaml";
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-medium.yaml";
     polarity = "dark";
 
       };

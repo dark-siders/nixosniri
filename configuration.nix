@@ -28,8 +28,11 @@
        ./modules/polkit-gnome.nix
        ./modules/noctalia.nix
        ./modules/L2TP.nix
-       ./modules/stylix.nix
+       # ./modules/stylix.nix
     ];
+
+
+
 
 
 ###Отключаем проблемы со Stylix
@@ -95,6 +98,7 @@ home-manager.users.darkside = {
 
 ## Переменные окружения
 environment.sessionVariables = {
+     DISPLAY = ":0";
   # Для Wayland
   XDG_SESSION_TYPE = "wayland";
   XDG_CURRENT_DESKTOP = "niri";
@@ -106,9 +110,9 @@ environment.sessionVariables = {
 
  programs.niri = {
     enable = true;
-    # xwayland.enable = true;
+    # xwayland.enable = true;  
+    package = pkgs.niri;
  };
-programs.xwayland.enable = true;
 
     ### --- Настройка Темы Оформления ---
 
