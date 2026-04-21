@@ -80,8 +80,9 @@ window-rule {
     open-maximized true
 }
 window-rule {
-    match app-id="net.lutris.Lutris"
-    open-on-workspace "5"
+    match app-id="WinBox"
+    open-on-workspace "work"
+    open-maximized true
 }
 
 // // --- Floating ---
