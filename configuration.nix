@@ -29,6 +29,7 @@
        ./modules/noctalia.nix
        ./modules/L2TP.nix
        # ./modules/stylix.nix
+       ./modules/winbox.nix
     ];
 
 
