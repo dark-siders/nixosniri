@@ -59,7 +59,10 @@ disabledModules = [
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Moscow";
  # Для Графики AMD
-# hardware.graphics.enable = true;
+hardware.graphics = {
+ enable = true;
+enable32Bit = true;
+};
 #services.xserver.videoDrivers = [ "amdgpu" ]; # Необходимо отключить для адекватной работы драйверов в виртуалке
 
 documentation.enable=false;
