@@ -89,7 +89,7 @@
 
     #--- Доп софт для стационарного пк ---
 
-    winbox #  Gui Клиент для роутеров
+    # winbox #  Gui Клиент для роутеров
 
     xwayland
     xwayland-satellite

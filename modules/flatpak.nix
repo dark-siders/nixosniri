@@ -14,9 +14,8 @@
       "com.thincast.client"
       "com.github.tchx84.Flatseal"
       "net.armatik.Kitsune"
-      "com.usebottles.bottles"
-      "com.mikrotik.WinBox"
-    ];
+      
+         ];
 
     overrides = {
       # Настройки для Thincast
@@ -31,21 +30,25 @@
       };
 
       # Настройки для WinBox
-      "com.mikrotik.WinBox" = {
-        Context = {
-          sockets = [ "x11" "fallback-x11" "wayland" ];
-          filesystems = [ 
-            "/run/opengl-driver:ro" 
-            "xdg-run/flatpak-info:ro" 
-            "xdg-config/fontconfig:ro" 
-          ];
-          device = [ "dri" ];
-        };
-        Environment = {
-          "QT_QPA_PLATFORM" = "xcb";
-          "LD_LIBRARY_PATH" = "/run/opengl-driver/lib";
-        };
-      };
+# "com.mikrotik.WinBox" = {
+#   Context = {
+#     sockets = [ "x11" "fallback-x11" "wayland" ];
+#     # Добавляем доступ к системным либам, где лежит xcb-cursor
+#     filesystems = [ 
+#       "/run/opengl-driver:ro" 
+#       "xdg-run/flatpak-info:ro" 
+#       "xdg-config/fontconfig:ro"
+#       "/run/current-system/sw/lib:ro" # ВАЖНО: проброс системных либ
+#     ];
+#     device = [ "dri" ];
+#   };
+#   Environment = {
+#     "QT_QPA_PLATFORM" = "xcb"; 
+#     # Указываем, где искать плагины и либы внутри
+#     "LD_LIBRARY_PATH" = "/run/opengl-driver/lib:/run/current-system/sw/lib";
+#     "QT_XCB_GL_INTEGRATION" = "none"; # Убирает ошибки GLX, если они будут
+#   };
+# };
     };
   };
 

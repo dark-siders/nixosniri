@@ -4,7 +4,11 @@ spawn-at-startup "nm-applet"
 spawn-at-startup "blueman"
 spawn-at-startup "blueman-applet"
 spawn-sh-at-startup "swaync"
+
 spawn-sh-at-startup "xwayland-satellite"
+
+spawn-at-startup "dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+
 spawn-at-startup "hypridle"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "caffeine"
