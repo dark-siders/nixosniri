@@ -51,7 +51,7 @@ let
     desktopName = "WinBox 4";
     comment = "MikroTik RouterOS configuration tool";
     exec = "${winbox-fhs}/bin/winbox";
-    icon = "/home/darkside/Загрузки/WinBox_Linux/assets/img";
+    icon = "/home/darkside/Загрузки/WinBox_Linux/assets/img/winbox.png";
     categories = [ "Network" ];
     terminal = false;
   };
