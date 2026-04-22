@@ -74,6 +74,8 @@ window-rule {
     open-on-workspace "obsidian"
     open-maximized true
 }
+
+
 window-rule {
     match app-id="com.thincast.rdc"
     open-on-workspace "work"
