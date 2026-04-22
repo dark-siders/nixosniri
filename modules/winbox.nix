@@ -1,10 +1,19 @@
 { pkgs, ... }:
 
 let
-  # Окружение с библиотеками для запуска бинарника
   winbox-fhs = pkgs.buildFHSEnv {
     name = "winbox";
     targetPkgs = pkgs: with pkgs; [
+      # Графика и драйверы
+      libGL
+      libGLU
+      mesa
+      libxkbcommon
+      
+      # Библиотеки Qt и плагины
+      qt6.qtbase
+      
+      # X11 и XCB
       xorg.libX11
       xorg.libxcb
       xorg.libXfixes
@@ -12,8 +21,8 @@ let
       xorg.xcbutilimage
       xorg.xcbutilkeysyms
       xorg.xcbutilrenderutil
-      libGL
-      libxkbcommon
+      
+      # Системные зависимости
       fontconfig
       freetype
       dbus
@@ -21,31 +30,35 @@ let
       icu
       libsecret
     ];
-    # Принудительно запускаем через XWayland для стабильности в Niri
+
     runScript = pkgs.writeScript "winbox-launch" ''
+      # Исправленный путь к плагинам Qt
+      export QT_PLUGIN_PATH=${pkgs.qt6.qtbase}/${pkgs.qt6.qtbase.qtPluginPrefix}
+      
+      # Проброс системных драйверов
+      export LD_LIBRARY_PATH=/run/opengl-driver/lib:/run/opengl-driver-32/lib:$LD_LIBRARY_PATH
+      
+      # Принудительный XWayland для Niri
       export QT_QPA_PLATFORM=xcb
-      # Укажите здесь путь, где у вас лежит бинарник
+      
+      # Путь к бинарнику
       exec /home/darkside/Загрузки/WinBox_Linux/WinBox "$@"
     '';
   };
 
-  # Создаем пункт в меню приложений
   winbox-desktop = pkgs.makeDesktopItem {
     name = "winbox";
     desktopName = "WinBox 4";
+    comment = "MikroTik RouterOS configuration tool";
     exec = "${winbox-fhs}/bin/winbox";
-    icon = "/home/darkside/Загрузки/WinBox_Linux/assets/img/winbox.png";
+    icon = "/home/darkside/Загрузки/WinBox_Linux/assets/img";
     categories = [ "Network" ];
     terminal = false;
   };
 in
 {
-  # Добавляем пакет и ярлык в систему
   environment.systemPackages = [
     winbox-fhs
     winbox-desktop
   ];
-
-  # Разрешаем unfree, если внутри бинарника есть проприетарные компоненты
-  # nixpkgs.config.allowUnfree = true; 
 }
