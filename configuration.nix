@@ -24,12 +24,12 @@
        ./modules/autoclean.nix
        ./modules/apps_setting/firefox.nix
        ./modules/flatpak.nix
-       # ./modules/apps_setting/obs.nix
        ./modules/polkit-gnome.nix
        ./modules/noctalia.nix
        ./modules/L2TP.nix
        # ./modules/stylix.nix
        ./modules/winbox.nix
+       ./modules/swap.nix
     ];
 
 
