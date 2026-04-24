@@ -31,7 +31,7 @@ stylix.url = "github:nix-community/stylix/release-25.11";
       modules = [
         ./hosts/darkside_nb/hardware-configuration.nix
         ./configuration.nix
-#        ./hosts/darkside_nb/modules/disk_nb.nix
+       ./hosts/darkside_nb/modules/disk_nb.nix
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
         stylix.nixosModules.stylix

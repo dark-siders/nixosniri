@@ -25,10 +25,7 @@ services.displayManager.sddm = {
 
 };
 
-# services.xserver.displayManager.lightdm.greeter.enable = true;
 
-
-services.displayManager.defaultSession = "niri";
 
 #Автологин без Юзер манагера
 services.displayManager.autoLogin = {
