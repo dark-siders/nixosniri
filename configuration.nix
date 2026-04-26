@@ -30,6 +30,7 @@
        # ./modules/stylix.nix
        ./modules/winbox.nix
        ./modules/swap.nix
+       ./modules/printers.nix
     ];
 
 

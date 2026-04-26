@@ -126,8 +126,7 @@
     vulkan-loader 
     vulkan-validation-layers 
 ##########
-
-
+    papers
     obs-studio # OBS
     wf-recorder # Как замена OBS для записи экрана 
     qdiskinfo # Мониторинг состояния дисков
