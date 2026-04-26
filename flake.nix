@@ -50,12 +50,12 @@ stylix.url = "github:nix-community/stylix/release-25.11";
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
-        # ./hosts/darkside_pc/hardware-configuration.nix
+         ./hosts/darkside_pc/hardware-configuration.nix
         ./configuration.nix
         ./hosts/darkside_pc/pc.nix
-        #./modules/disk_pc.nix
-        #./modules/steam.nix
-        #./modules/amd_graphics.nix
+        ./modules/disk_pc.nix
+        ./modules/steam.nix
+        ./modules/amd_graphics.nix
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
         # stylix.nixosModules.stylix

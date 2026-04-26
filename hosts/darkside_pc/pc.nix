@@ -15,7 +15,7 @@ environment.systemPackages = with pkgs; [
  
 
  # Для Графики AMD
-# hardware.graphics.enable = true;
+hardware.graphics.enable = true;
 # Необходимо отключить для адекватной работы драйверов в виртуалке
 # services.xserver.videoDrivers = [ "amdgpu" ]; 
 

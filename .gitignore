@@ -1,3 +1,4 @@
-hosts/darkside_nb/hardware-configuration.nix
+nhosts/darkside_nb/hardware-configuration.nix
 hosts/darkside_pc/hardware-configuration.nix
 noctalia/.config/noctalia/plugins/todo/settings.json
+noctalia/.config/noctalia/colors.json
