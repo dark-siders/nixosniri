@@ -100,5 +100,10 @@ Mod+Shift+Left  { focus-monitor-left; }
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
+    
+    // Снимок всего экрана
+    Mod+Print { spawn "grim" "screenshot.png"; }
+    // Выбор области (требуются grim и slurp)
+    Mod+XF86AudioMute { spawn "sh" "-c" "grim -g \"$(slurp)\" - | wl-copy"; }
 
 }

@@ -98,7 +98,7 @@ window-rule {
 // }
 window-rule {
     match app-id="com.mitchellh.ghostty"
-    open-floating true
+    // open-floating true
     default-column-width { fixed 764; }
     default-window-height { fixed 531; }
 }
@@ -112,7 +112,7 @@ window-rule {
 // }
 window-rule {
     match app-id="org.telegram.desktop"
-    open-floating true
+    // open-floating true
     default-column-width { fixed 457; }
     default-window-height { fixed 828; }
 }
