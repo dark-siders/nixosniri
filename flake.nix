@@ -12,6 +12,9 @@ noctalia = {
 
 stylix.url = "github:nix-community/stylix/release-25.11"; 
 
+
+
+
 ##  Добавляем Flatpak
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 ## Для подключения Home-Manager, или использовать ветку master (26.05) или указать релиз нужной ветки
@@ -20,7 +23,7 @@ stylix.url = "github:nix-community/stylix/release-25.11";
 
   };
 
-  outputs = { self, nixpkgs, home-manager, nix-flatpak, stylix, ... } @ inputs: {
+  outputs = { self, nixpkgs, home-manager, nix-flatpak, stylix,  ... } @ inputs: {
     nixosConfigurations = {
     #LAPTOPS CONFUGURATIONS
 
@@ -54,12 +57,11 @@ stylix.url = "github:nix-community/stylix/release-25.11";
         ./configuration.nix
         ./hosts/darkside_pc/pc.nix
         ./modules/disk_pc.nix
-        ./modules/steam.nix
+        ./modules/gaming.nix
         ./modules/amd_graphics.nix
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
         # stylix.nixosModules.stylix
-
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;

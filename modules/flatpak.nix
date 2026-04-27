@@ -14,6 +14,7 @@
       "com.thincast.client"
       "com.github.tchx84.Flatseal"
       "net.armatik.Kitsune"
+      # "ru.linux_gaming.PortProton"
       
          ];
 

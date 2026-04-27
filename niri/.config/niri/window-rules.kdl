@@ -116,3 +116,10 @@ window-rule {
     // default-column-width { fixed 457; }
     // default-window-height { fixed 828; }
 }
+
+window-rule {
+    match app-id="steam"
+    open-on-workspace "game"
+    open-maximized true
+}
+
