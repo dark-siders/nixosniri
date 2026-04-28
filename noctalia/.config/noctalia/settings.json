@@ -43,7 +43,7 @@
         "autoHideDelay": 500,
         "autoShowDelay": 150,
         "backgroundOpacity": 0,
-        "barType": "simple",
+        "barType": "floating",
         "capsuleColorKey": "none",
         "capsuleOpacity": 1,
         "contentPadding": 2,
@@ -54,7 +54,7 @@
         "frameRadius": 12,
         "frameThickness": 8,
         "hideOnOverview": false,
-        "marginHorizontal": 4,
+        "marginHorizontal": 170,
         "marginVertical": 4,
         "middleClickAction": "none",
         "middleClickCommand": "",
@@ -94,10 +94,10 @@
                     "hideIfNotDetected": true,
                     "id": "Battery",
                     "showNoctaliaPerformance": true,
-                    "showPowerProfiles": false
+                    "showPowerProfiles": true
                 },
                 {
-                    "iconColor": "none",
+                    "iconColor": "tertiary",
                     "id": "PowerProfile"
                 },
                 {
@@ -251,7 +251,7 @@
                 },
                 {
                     "displayMode": "onhover",
-                    "iconColor": "none",
+                    "iconColor": "primary",
                     "id": "VPN",
                     "textColor": "none"
                 },
