@@ -31,7 +31,7 @@ services.gvfs.enable = true;
 
 # programs.brightnessctl.enable = true; # Активация сервиса регулировки яркости
 programs.niri.enable =  true;
-
+services.power-profiles-daemon.enable =  true;
 
 ## СЕрвисы для работы xwayland
 services.xserver.enable = true;

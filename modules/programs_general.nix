@@ -89,8 +89,7 @@
     qbittorrent # Торрент клиент
 
     #--- Доп софт для стационарного пк ---
-
-    # winbox #  Gui Клиент для роутеров
+    kdePackages.kdeconnect-kde
 
     xwayland
     xwayland-satellite

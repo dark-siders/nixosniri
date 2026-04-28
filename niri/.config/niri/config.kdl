@@ -4,3 +4,6 @@ include "layout.kdl"
 include "window-rules.kdl"
 include "monitors.kdl"
 include "autostart.kdl"
+
+include "./noctalia.kdl"
+

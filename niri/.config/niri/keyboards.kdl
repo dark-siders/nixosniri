@@ -31,6 +31,7 @@ touchpad {
     }
 
 mouse {
+
         // off (выкл)
         // natural-scroll
         // accel-speed 0.2
@@ -38,4 +39,6 @@ mouse {
         // scroll-method "no-scroll"
     }
 
+    focus-follows-mouse max-scroll-amount="0%"
 }
+
