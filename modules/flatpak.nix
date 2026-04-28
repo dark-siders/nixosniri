@@ -27,6 +27,7 @@
         };
         Environment = { 
           "LD_LIBRARY_PATH" = "/run/opengl-driver/lib";
+          "XDG_ACTIVATION_TOKEN"= "1";
         };
       };
 

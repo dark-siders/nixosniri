@@ -85,7 +85,7 @@ window-rule {
     match app-id="WinBox"
     open-on-workspace "work"
     open-maximized true
-}
+    }
 
 // // --- Floating ---
 // window-rule {

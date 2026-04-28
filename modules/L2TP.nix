@@ -3,35 +3,41 @@
 {
   networking.networkmanager = {
     enable = true;
-    plugins = [ pkgs.networkmanager-l2tp ];
+    # NixOS теперь требует добавлять оба плагина в этот список
+    plugins = [ 
+      pkgs.networkmanager-l2tp 
+      pkgs.networkmanager-strongswan 
+    ];
   };
 
-  # Отключаем модульный include, который ломается, и 
-  # прописываем жесткие пути к плагинам
+  # Создаем директорию для секретов (решает ошибку 'failed to connect')
+  systemd.tmpfiles.rules = [
+    "d /etc/ipsec.d 0700 root root -"
+  ];
+
+  # Настройка strongswan через файл
   environment.etc."strongswan.conf".text = ''
     charon {
       load_modular = no
-      # Указываем, где лежат сами .so файлы плагинов
       plugins {
         load = aes des sha1 sha2 md5 gmp random nonce x509 revocation hmac stroke kernel-netlink socket-default updown openssl
       }
     }
   '';
 
-  # Чтобы charon нашел библиотеки плагинов, нам нужно прокинуть их в PATH или окружение
+  # Прокидываем конфиг в NetworkManager
   systemd.services.NetworkManager.environment = {
     STRONGSWAN_CONF = "/etc/strongswan.conf";
-    # Добавляем путь к плагинам прямо в переменную загрузчика
-    LD_LIBRARY_PATH = "${pkgs.strongswan}/lib/ipsec/plugins";
   };
 
+  # Службы должны быть в системе, но выключены (NM управляет ими сам)
   services.xl2tpd.enable = false;
   services.strongswan.enable = false;
 
   environment.systemPackages = with pkgs; [
     networkmanager-l2tp
+    networkmanager-strongswan
     strongswan
     xl2tpd
   ];
 }
-
