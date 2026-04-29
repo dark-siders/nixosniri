@@ -91,6 +91,8 @@
     #--- Доп софт  ---
     kdePackages.kdeconnect-kde
     wdisplays
+
+
     xwayland
     xwayland-satellite
     libxcursor
