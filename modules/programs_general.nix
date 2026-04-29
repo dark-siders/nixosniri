@@ -88,9 +88,9 @@
     syncthing # Синхронизатор файлов
     qbittorrent # Торрент клиент
 
-    #--- Доп софт для стационарного пк ---
+    #--- Доп софт  ---
     kdePackages.kdeconnect-kde
-
+    wdisplays
     xwayland
     xwayland-satellite
     libxcursor
