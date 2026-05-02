@@ -18,6 +18,8 @@
     yt  = "cd /home/darkside/youtube && yt-dlp -f 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best'";
     yt_music = "yt-dlp -x --audio-format flac";
     gs = "git status";
+    obsidian_pull =  "cd /media/DataLinux/Obsidian && git pull";
+    obsidian_push =  "cd ~ && ./ObsidianBase.sh";
     };
     
 

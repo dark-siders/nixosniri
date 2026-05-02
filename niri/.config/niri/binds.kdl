@@ -12,8 +12,8 @@ Mod+O {spawn-sh "obsidian";}
 Mod+N {spawn-sh "nautilus";}
 Mod+W {spawn-sh "noctalia-shell ipc call wallpaper toggle";}
     //Sound
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
     XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
     XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
@@ -21,7 +21,7 @@ Mod+W {spawn-sh "noctalia-shell ipc call wallpaper toggle";}
     // Вы также можете использовать обычный spawn с несколькими аргументами (чтобы не использовать "sh"),
     // но вам нужно вручную поместить каждый аргумент в отдельные кавычки "".
     XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "5%-"; }
 //Keyborad Binds
     Mod+TAB repeat=false { toggle-overview; } // Овервью со всеми рабочими столами и приложениями
     Mod+C repeat=false { close-window; } //Закрыть текущее окно
