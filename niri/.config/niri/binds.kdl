@@ -94,6 +94,14 @@ Mod+Shift+Left  { focus-monitor-left; }
     Mod+Shift+E { quit; }
     Ctrl+Alt+Delete { quit; }
 
+// Прокрутка рабочих столов вверх/вниз при зажатой клавише Super
+    Mod+WheelScrollDown      { focus-column-right; }
+    Mod+WheelScrollUp        { focus-column-left; }
+
+    // Если вам удобнее использовать горизонтальное колесико (если есть на мыши)
+    Mod+WheelScrollRight     { focus-column-right; }
+    Mod+WheelScrollLeft      { focus-column-left; }
+
     // Выключает мониторы. Чтобы включить их снова, выполните любое действие, например,
     // подвигайте мышью или нажмите любую другую клавишу.
     Mod+Shift+P { power-off-monitors; }
