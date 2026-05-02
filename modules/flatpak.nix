@@ -14,7 +14,8 @@
       "com.thincast.client"
       "com.github.tchx84.Flatseal"
       "net.armatik.Kitsune"
-      # "ru.linux_gaming.PortProton"
+      "ru.linux_gaming.PortProton"
+      "runtime/org.freedesktop.Platform.VulkanLayer.gamescope/x86_64/25.08"
       
          ];
 
