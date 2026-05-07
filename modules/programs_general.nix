@@ -91,7 +91,7 @@
     #--- Доп софт  ---
     kdePackages.kdeconnect-kde
     wdisplays
-
+    adw-gtk3
 
     xwayland
     xwayland-satellite

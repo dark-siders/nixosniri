@@ -123,3 +123,8 @@ window-rule {
     open-maximized true
 }
 
+window-rule {
+    match app-id="org.remmina.Remmina"
+    open-floating true
+    default-column-width { proportion 2.0; } // Пытаемся задать двойную ширину
+}
