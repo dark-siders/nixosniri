@@ -21,10 +21,12 @@
     enable = true;
     
     theme = {
-      # name = "Gruvbox-Dark"; # Темная версия Gruvbox
-      name = "adw-gtk3-dark"; # Темная версия Gruvbox
+      name = "Gruvbox-Dark"; # Темная версия Gruvbox
+      # name = "adw-gtk3-dark"; # Темная версия Gruvbox
       package = pkgs.gruvbox-gtk-theme;
     };
+
+
 
     iconTheme = {
       name = "Gruvbox-Plus-Dark";
