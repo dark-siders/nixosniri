@@ -137,8 +137,9 @@
     #--- Софт для системных приложений ---
     xdg-desktop-portal
     xdg-desktop-portal-gtk
-    xdg-desktop-portal-hyprland
+    xdg-desktop-portal-gnome
     xdg-desktop-portal-wlr
+
     xorg.setxkbmap
     xdg-utils
     nwg-look # Для установки тем и иконок
