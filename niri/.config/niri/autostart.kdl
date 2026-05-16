@@ -25,5 +25,5 @@ spawn-at-startup "swayidle" "-w" \
     // "timeout" "40" "niri msg action power-off-monitors" \
     // "before-sleep" "hyprlock"
 environment {
-    DISPLAY ":0"
+    // DISPLAY ":0"
 }
