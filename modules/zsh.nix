@@ -20,6 +20,7 @@
     gs = "git status";
     obsidian_pull =  "cd /media/DataLinux/Obsidian && git pull";
     obsidian_push =  "cd ~ && ./ObsidianBase.sh";
+    gemini =  "npx @google/gemini-cli";
     };
     
 

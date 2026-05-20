@@ -85,7 +85,7 @@
     vlc # Медиа плеер
     anydesk # клиент andesk
 #    spotify # клиент спотифай
-    syncthing # Синхронизатор файлов
+    # syncthing # Синхронизатор файлов
     qbittorrent # Торрент клиент
 
     #--- Доп софт  ---
@@ -98,13 +98,8 @@
     libxcursor
     libxcb
     libxcb-cursor
-
-    # libxcb-cursor
-    # qt6.qtwayland
-    # qt5.qtwayland
-    # libsForQt5.qtstyleplugin-kvantum
-    # xcbutilxrm
-
+    # gemini-cli # Нейронка гугл гемини
+    nodejs
     virt-manager # Менеджер виртуальных машин
     libvirt # Компонент для гипервизора
     qemu_full # Гипервизор
