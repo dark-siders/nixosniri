@@ -1,6 +1,7 @@
 <p align="center">
   <img src="screens/nb.png" width="100%" alt="Laptop Station"> 
   <!-- <img src="screens/pc.jpg" width="45%" alt="Desktop Station"> -->
+  <!-- <img src="screens/Rofi.png" width="45%" alt="Applications"> -->
  </p>
 
 <h1 align="center">❄️ NixOS + Niri Config ❄️</h1>
@@ -14,7 +15,7 @@
 ---
 
 ## 🖥️ Описание системы
-Чистая установка **NixOS** (Minimal ISO). Система собрана вручную «по кирпичикам» без предустановленных DE. Весь софт и настройки управляются декларативно через конфиги.
+Чистая установка **NixOS** (Minimal ISO). Система собрана вручную «по кирпичикам», без предустановленных DE. Весь софт и настройки управляются декларативно через конфиги.
 
 * **WM:** Niri (Scrollable tiling window manager)
 * **Theme:** Gruvbox Dark
@@ -22,6 +23,7 @@
 * **BAR:** Noctalia
 * **AppsLauncher:** Noctalia/Rofi
 * **Terminal:** Ghostty
+* **Цвета бара и терминала берутся из обоев**
 
 ## ⚙️ Управление системой
 Все настройки логин-менеджера и сессий прописаны в основном конфиге. 
