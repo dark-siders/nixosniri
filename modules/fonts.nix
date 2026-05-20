@@ -7,10 +7,10 @@
 	powerline-fonts
    	powerline-symbols
 	jetbrains-mono
+    nerd-fonts.jetbrains-mono
     iosevka
     noto-fonts
     noto-fonts-color-emoji
-    jetbrains-mono
     nerd-fonts.symbols-only
 	];
 
