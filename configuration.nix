@@ -31,7 +31,6 @@
        ./modules/winbox.nix
        ./modules/swap.nix
        ./modules/printers.nix
-       ./modules/system_fix.nix
     ];
 
 
@@ -100,6 +99,8 @@ nix.settings.experimental-features = ["nix-command" "flakes"];
 
 
 
+home-manager.backupFileExtension = ".bak";
+
 home-manager.users.darkside = {
 
     disabledModules = [
@@ -114,18 +115,11 @@ home-manager.users.darkside = {
     ./modules/apps_setting/git.nix
     ./modules/zsh.nix
     ./modules/theme_icons.nix
+    ./modules/apps_setting/yazi.nix
     ];
 
     home.stateVersion =  "25.05";
 };
-
-#--- СОФТ И ШРИФТЫ --- 
-
-
-
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
 
 ## Переменные окружения
 environment.sessionVariables = {
