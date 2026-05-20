@@ -31,6 +31,7 @@
        ./modules/winbox.nix
        ./modules/swap.nix
        ./modules/printers.nix
+       ./modules/system_fix.nix
     ];
 
 
@@ -110,9 +111,9 @@ home-manager.users.darkside = {
     ./modules/apps_setting/ghostty.nix
     ./modules/apps_setting/fastfetch.nix
     ./modules/apps_setting/tmux.nix
-   ./modules/apps_setting/git.nix
-   ./modules/zsh.nix
-   ./modules/theme_icons.nix
+    ./modules/apps_setting/git.nix
+    ./modules/zsh.nix
+    ./modules/theme_icons.nix
     ];
 
     home.stateVersion =  "25.05";
