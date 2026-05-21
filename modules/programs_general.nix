@@ -151,9 +151,9 @@
     networkmanager-l2tp # Сетевой клиент L2
     xl2tpd # Компанент для сетевого клиента L2
     libreswan # Компанент для сетевого клиента L2
+    networkmanager-sstp
+    sstp
     strongswan
-    networkmanager-sstp # Сетевой клиент SSTP
-    sstp # Сетевой клиент SSTP
     udisks2 # Для управления и подключения дисков
     polkit_gnome # Менеджер доступа
     gsettings-desktop-schemas # настройки цветовой схемы
