@@ -737,10 +737,6 @@
             {
                 "enabled": true,
                 "id": "yazi"
-            },
-            {
-                "enabled": true,
-                "id": "starship"
             }
         ],
         "enableUserTheming": false

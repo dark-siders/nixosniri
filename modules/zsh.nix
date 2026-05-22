@@ -33,7 +33,7 @@
     # # source ~/powerlevel10k/powerlevel10k.zsh-theme
     # [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
     eval "$(starship init zsh)"
-    export STARSHIP_CONFIG=~/.config/starship/starship.toml
+    export STARSHIP_CONFIG=~/.config/starship/gruvbox.toml
 '';
 
     # Oh My Zsh
