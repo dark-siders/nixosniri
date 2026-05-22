@@ -1,2 +1,2 @@
 
-stow alacritty hypridle niri nvim rofi swaylock  p10k noctalia yazi
+stow alacritty hypridle niri nvim rofi swaylock  starship noctalia yazi

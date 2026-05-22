@@ -17,6 +17,7 @@
     git
     curl 
     zsh
+    starship
     fastfetch #Фетч
     ripgrep # Продвинутый Grep
     pyright #Linter Сервер для python
