@@ -116,6 +116,7 @@ home-manager.users.darkside = {
     ./modules/zsh.nix
     ./modules/theme_icons.nix
     ./modules/apps_setting/yazi.nix
+    # ./modules/nvim.nix
     ];
 
     home.stateVersion =  "25.05";

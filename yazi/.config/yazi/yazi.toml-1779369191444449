@@ -1,0 +1,24 @@
+# Main configuration
+[manager]
+show_hidden = true
+sort_by = "natural"
+sort_sensitive = false
+sort_reverse = false
+linemode = "size"
+
+[preview]
+tab_size = 2
+max_width = 600
+
+[opener]
+edit = [
+  { run = '/nix/store/76w189d0yk0q5dpwk7vkmi2wlc2flwgi-neovim-0.11.7/bin/nvim "$@"', block = true, desc = "Edit" },
+]
+open = [
+  { run = 'xdg-open "$@"', block = false, desc = "Open" },
+]
+
+[open]
+text = "edit"
+pdf = "open"
+image = "open"

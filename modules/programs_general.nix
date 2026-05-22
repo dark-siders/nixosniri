@@ -23,7 +23,7 @@
     python312 #Pyton
     python312Packages.python-lsp-server # Python LSP Сервер
     uv # Менеджер для Python
-    neovim # Текстовый редактор
+   neovim # Текстовый редактор
     kitty # Терминал
     ghostty # Терминал
     htop # Системный монитор ресурсов
@@ -161,6 +161,5 @@
     gtk4 # Поддержка GTK-4 тем
     catppuccin-gtk # GTK тема капучин
     dconf-editor # Редактор настроек GTK
-
   ];
 }
