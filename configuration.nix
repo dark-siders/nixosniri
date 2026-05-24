@@ -31,6 +31,7 @@
        ./modules/winbox.nix
        ./modules/swap.nix
        ./modules/printers.nix
+        ./modules/xbox.nix
     ];
 
 
