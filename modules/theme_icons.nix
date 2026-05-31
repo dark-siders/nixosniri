@@ -11,7 +11,7 @@
 
   home.sessionVariables = {
       ## Flatpak theme
-  GTK_THEME = "Gruvbox-Dark";
+# GTK_THEME = "Gruvbox-Dark";
   XCURSOR_THEME = "capitaine-cursors";
 # QT_QPA_PLATFORMTHEME = "gtk3";
 

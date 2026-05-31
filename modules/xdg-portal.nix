@@ -22,7 +22,7 @@ environment.sessionVariables = {
     };
 
     # Явное указание для сессии Niri
-    config.niri.default = ["gtk" "gnome"  ]; 
+    config.niri.default = ["gtk"]; 
 
     extraPortals = with pkgs; [
       # xdg-desktop-portal-gnome
