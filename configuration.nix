@@ -34,15 +34,6 @@
         ./modules/xbox.nix
     ];
 
-
-
-
-
-###Отключаем проблемы со Stylix
-
-disabledModules = [
-    "${inputs.stylix}/modules/gnome/nixos.nix"
-  ];
 #--- Загрузчик ---
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true; 
