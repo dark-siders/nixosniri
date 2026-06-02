@@ -6,6 +6,6 @@
   ];
   nix.settings = {
   substituters = [ "https://noctalia.cachix.org" ];
-  trusted-public-keys = [ "noctalia.cachix.org-1:9E54nizD29pXvSAnR5I2O/49TIdmI9LpLpWzXyI0S9U=" ];
+  trusted-public-keys = [ "noctalia.cachix.org-1:IE54nizD29pXvSAnR5I2O/49TIdmI9LpLpWzXyI0S9U=" ];
 };
 }

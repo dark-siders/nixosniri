@@ -21,8 +21,8 @@
     fastfetch #Фетч
     ripgrep # Продвинутый Grep
     pyright #Linter Сервер для python
-    python312 #Pyton
-    python312Packages.python-lsp-server # Python LSP Сервер
+    python313 #Pyton
+    python313Packages.lsprotocol # Python LSP Сервер
     uv # Менеджер для Python
    neovim # Текстовый редактор
     kitty # Терминал
@@ -56,6 +56,7 @@
     ### --- Софт Графический ---
 
     niri # Scroll Window Manager
+    noctalia-shell
     rofi
     firefox # Браузер
     chromium
@@ -136,7 +137,7 @@
     xdg-desktop-portal-gnome
     xdg-desktop-portal-wlr
 
-    xorg.setxkbmap
+    setxkbmap
     xdg-utils
     nwg-look # Для установки тем и иконок
     power-profiles-daemon # Меню управление питанием
@@ -145,7 +146,7 @@
     cinnamon-translations # Локализация NEMO
     wireplumber # Для управления звуком
     pipewire # Для управления звуком
-    swww # Установщик обоев
+    awww # Установщик обоев
     pavucontrol # Для управления звуком
     tldr # Продвинутый MAN
     wev # Для определения нажатых клавиш

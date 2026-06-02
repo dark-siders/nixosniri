@@ -9,7 +9,7 @@ spawn-sh-at-startup "kdeconnect-indicator"
 spawn-sh-at-startup "xwayland-satellite"
 
 spawn-at-startup "dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
-spawn-at-startup "dbus-update-activation-environment" "--systemd" "DISPLAY" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=niri" "XDG_SESSION_TYPE"
+// spawn-at-startup "dbus-update-activation-environment" "--systemd" "DISPLAY" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=niri" "XDG_SESSION_TYPE"
 spawn-at-startup "systemctl" "--user" "stop" "xdg-desktop-portal" "xdg-desktop-portal-gnome" "xdg-desktop-portal-gtk" "xdg-desktop-portal-wlr"
 spawn-at-startup "systemctl" "--user" "start" "xdg-desktop-portal"
 

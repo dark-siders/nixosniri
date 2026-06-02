@@ -1,0 +1,162 @@
+{ pkgs, ... }:
+
+{
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+
+    plugins = [
+      pkgs.vimPlugins.plenary-nvim
+      pkgs.vimPlugins.nvim-lspconfig
+      pkgs.vimPlugins.nvim-cmp
+      pkgs.vimPlugins.cmp-nvim-lsp
+      pkgs.vimPlugins.cmp-buffer
+      pkgs.vimPlugins.cmp-path
+      pkgs.vimPlugins.cmp-git
+      pkgs.vimPlugins.cmp_luasnip
+      pkgs.vimPlugins.luasnip
+      pkgs.vimPlugins.nvim-treesitter
+      pkgs.vimPlugins.gruvbox-nvim
+      pkgs.vimPlugins.catppuccin-nvim
+      pkgs.vimPlugins.lualine-nvim
+      pkgs.vimPlugins.bufferline-nvim
+      pkgs.vimPlugins.nvim-web-devicons
+      pkgs.vimPlugins.telescope-nvim
+      pkgs.vimPlugins.telescope-fzf-native-nvim
+      pkgs.vimPlugins.neo-tree-nvim
+      pkgs.vimPlugins.nui-nvim
+      pkgs.vimPlugins.fzf-lua
+      pkgs.vimPlugins.nvim-autopairs
+      pkgs.vimPlugins.nvim-comment
+      pkgs.vimPlugins.toggleterm-nvim
+      pkgs.vimPlugins.auto-save-nvim
+      pkgs.vimPlugins.null-ls-nvim
+      pkgs.vimPlugins.markdown-preview-nvim
+      pkgs.vimPlugins.mason-nvim
+      pkgs.vimPlugins.lsp-progress-nvim
+    ];
+
+    initLua = ''
+      -- 1. Базовые настройки
+      vim.opt.mouse = "a"
+      vim.opt.encoding = "utf-8"
+      vim.opt.fileencoding = "utf-8"
+      vim.opt.number = true
+      vim.opt.cursorline = false
+      vim.opt.swapfile = false
+      vim.opt.scrolloff = 7
+      vim.opt.tabstop = 4
+      vim.opt.softtabstop = 4
+      vim.opt.shiftwidth = 4
+      vim.opt.expandtab = true
+      vim.opt.autoindent = true
+      vim.opt.fileformat = "unix"
+      vim.opt.smartindent = true
+      vim.opt.splitbelow = true
+      vim.opt.splitright = true
+      vim.opt.termguicolors = true
+      vim.opt.clipboard = "unnamedplus"
+      
+      vim.cmd("colorscheme gruvbox")
+
+      -- 2. Горячие клавиши
+      vim.g.mapleader = " "
+      vim.keymap.set("n", "<leader>n", ":Neotree<CR>", { noremap = true })
+      vim.keymap.set("i", "jk", "<Esc>", { noremap = true })
+      vim.keymap.set("n", ",<Space>", ":nohlsearch<CR>", { noremap = true })
+      vim.keymap.set("n", "<leader>f", ":Telescope find_files<CR>", { noremap = true })
+      vim.keymap.set("n", "<leader>fg", ":Telescope live_grep<CR>", { noremap = true })
+      vim.keymap.set("n", "<leader>e", ":bn<CR>")
+      vim.keymap.set("n", "<leader>w", ":bp<CR>")
+      vim.keymap.set("n", "<leader>x", ":bd<CR>")
+      vim.keymap.set("n", "<leader>wh", ":wincmd h<CR>")
+      vim.keymap.set("n", "<leader>wj", ":wincmd j<CR>")
+      vim.keymap.set("n", "<leader>wk", ":wincmd k<CR>")
+      vim.keymap.set("n", "<leader>wl", ":wincmd l<CR>")
+      vim.keymap.set("n", "<leader>mp", ":MarkdownPreviewToggle<CR>")
+
+      -- 3. Настройка плагинов (Автопары, Буферы)
+      require("nvim-autopairs").setup({})
+      require("bufferline").setup({
+        options = {
+          buffer_close_icon = "",
+          mode = "buffers",
+          offsets = {{ filetype = "neo-tree", text = "File Explorer", separator = true, padding = 1 }},
+          diagnostics = "nvim_lsp",
+          indicator = { icon = "  ", style = "icon" },
+        }
+      })
+
+      -- 4. Автодополнение (CMP)
+      local cmp = require("cmp")
+      cmp.setup({
+        snippet = { expand = function(args) require("luasnip").lsp_expand(args.body) end },
+        window = { completion = cmp.config.window.bordered(), documentation = cmp.config.window.bordered() },
+        mapping = cmp.mapping.preset.insert({
+          ["<C-b>"] = cmp.mapping.scroll_docs(-4),
+          ["<C-f>"] = cmp.mapping.scroll_docs(4),
+          ["<C-Space>"] = cmp.mapping.complete(),
+          ["<C-e>"] = cmp.mapping.abort(),
+          ["<CR>"] = cmp.mapping.confirm({ select = true }),
+          ["<Tab>"] = cmp.mapping(function(fallback)
+            if cmp.visible() then cmp.select_next_item() else fallback() end
+          end, { "i", "s" }),
+        }),
+        sources = cmp.config.sources({ { name = "nvim_lsp" }, { name = "luasnip" } }, { { name = "buffer" } })
+      })
+
+      require("nvim_comment").setup({ line_mapping = "<leader>cl", operator_mapping = "<leader>c" })
+
+      -- 5. LSP Настройка
+      local capabilities = require("cmp_nvim_lsp").default_capabilities()
+      local on_attach = function(client, bufnr)
+        local opts = { buffer = bufnr, noremap = true, silent = true }
+        vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+        vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+        vim.keymap.set("n", "<space>rn", vim.lsp.buf.rename, opts)
+        vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+      end
+
+      -- ХАК: Глушим предупреждение об устаревании lspconfig
+      local original_notify = vim.notify
+      vim.notify = function(msg, ...)
+        if msg:find("deprecated") or msg:find("lspconfig") then return end
+        original_notify(msg, ...)
+      end
+
+      -- Используем стандартный способ, так как vim.lsp.config.setup еще сырой
+      local lspconfig = require("lspconfig")
+      lspconfig.pyright.setup({ capabilities = capabilities, on_attach = on_attach })
+      lspconfig.ts_ls.setup({ capabilities = capabilities, on_attach = on_attach })
+
+      -- Возвращаем уведомления обратно
+      vim.notify = original_notify
+
+      -- 6. Оформление (Lualine)
+      require("lualine").setup({
+        options = { theme = "gruvbox", section_separators = { left = "", right = "" } },
+        sections = {
+          lualine_a = { "mode" },
+          lualine_b = { "branch", "diff" },
+          lualine_z = { "location" }
+        }
+      })
+
+      -- 7. Терминал и Treesitter
+      require("toggleterm").setup({ open_mapping = [[<c-\>]] })
+      
+      function _G.set_terminal_keymaps()
+        local opts = {buffer = 0}
+        vim.keymap.set('t', '<esc>', [[<C-\><C-n>]], opts)
+        vim.keymap.set('t', 'jk', [[<C-\><C-n>]], opts)
+      end
+      vim.cmd('autocmd! TermOpen term://* lua set_terminal_keymaps()')
+
+      require("nvim-treesitter.configs").setup({
+        highlight = { enable = true },
+      })
+      
+      require("neo-tree").setup({})
+    '';
+  };
+}

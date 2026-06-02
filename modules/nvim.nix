@@ -16,6 +16,7 @@
       pkgs.vimPlugins.cmp_luasnip
       pkgs.vimPlugins.luasnip
       pkgs.vimPlugins.nvim-treesitter
+
       pkgs.vimPlugins.gruvbox-nvim
       pkgs.vimPlugins.catppuccin-nvim
       pkgs.vimPlugins.lualine-nvim
@@ -36,7 +37,7 @@
       pkgs.vimPlugins.lsp-progress-nvim
     ];
 
-    extraLuaConfig = ''
+    initLua = ''
       -- 1. Базовые настройки
       vim.opt.mouse = "a"
       vim.opt.encoding = "utf-8"
@@ -124,7 +125,6 @@
         original_notify(msg, ...)
       end
 
-      -- Используем стандартный способ, так как vim.lsp.config.setup еще сырой
       local lspconfig = require("lspconfig")
       lspconfig.pyright.setup({ capabilities = capabilities, on_attach = on_attach })
       lspconfig.ts_ls.setup({ capabilities = capabilities, on_attach = on_attach })

@@ -14,13 +14,13 @@ let
       qt6.qtbase
       
       # X11 и XCB
-      xorg.libX11
-      xorg.libxcb
-      xorg.libXfixes
-      xorg.xcbutilwm
-      xorg.xcbutilimage
-      xorg.xcbutilkeysyms
-      xorg.xcbutilrenderutil
+      libx11
+      libxcb
+      libxfixes
+      libxcb-wm
+      libxcb-image
+      libxcb-keysyms
+      libxcb-render-util
       
       # Системные зависимости
       fontconfig

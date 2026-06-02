@@ -25,7 +25,7 @@
        ./modules/apps_setting/firefox.nix
        ./modules/flatpak.nix
        ./modules/polkit-gnome.nix
-       ./modules/noctalia.nix
+ #      ./modules/noctalia.nix
        ./modules/L2TP.nix
        # ./modules/stylix.nix
        ./modules/winbox.nix
@@ -120,7 +120,7 @@ home-manager.users.darkside = {
     ./modules/nvim.nix
     ];
 
-    home.stateVersion =  "25.05";
+    home.stateVersion =  "26.05";
 };
 
 ## Переменные окружения
@@ -150,7 +150,7 @@ services.xserver.displayManager.sessionCommands = ''
 programs.dconf.enable = true;
 services.dbus.packages = [ pkgs.gcr ];
 environment.variables = {
-  GTK_THEME = "Gruvbox-Dark-B";
+  GTK_THEME = "Gruvbox-Dark";
 };
 
 environment.systemPackages = with pkgs; [

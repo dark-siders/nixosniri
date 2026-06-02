@@ -14,7 +14,7 @@ environment.sessionVariables = {
     # Настройки приоритетов для разных интерфейсов
     config = {
       common = {
-        default = [ "gtk" ];
+        default = [ "gnome" "gtk" ];
       };
       # Для настроек и выбора файлов в Niri/GNOME окружении лучше всего подходит GTK
       "org.freedesktop.impl.portal.Settings" = { default = [ "gtk" ]; };
@@ -22,10 +22,10 @@ environment.sessionVariables = {
     };
 
     # Явное указание для сессии Niri
-    config.niri.default = ["gtk"]; 
+    # config.niri.default = ["gtk"]; 
 
     extraPortals = with pkgs; [
-      # xdg-desktop-portal-gnome
+     # xdg-desktop-portal-gnome
       xdg-desktop-portal-gtk
       xdg-desktop-portal-wlr 
 #лучше убрать, если используешь GNOME портал,

@@ -1,7 +1,7 @@
 {
   description = "Nixos Darkside Niri Flake";
 inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 ###Noctalia
 noctalia = {
@@ -17,7 +17,7 @@ stylix.url = "github:nix-community/stylix/release-25.11";
 ##  Добавляем Flatpak
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 ## Для подключения Home-Manager, или использовать ветку master (26.05) или указать релиз нужной ветки
-    home-manager.url = "github:nix-community/home-manager/release-25.05"; 
+    home-manager.url = "github:nix-community/home-manager/release-26.05"; 
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
   };
