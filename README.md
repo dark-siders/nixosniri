@@ -7,7 +7,7 @@
 <h1 align="center">❄️ NixOS + Niri Config ❄️</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/OS-NixOS_25.11-blue?logo=nixos&logoColor=white&style=flat-square" alt="NixOS Version">
+  <img src="https://img.shields.io/badge/OS-NixOS_26.05-blue?logo=nixos&logoColor=white&style=flat-square" alt="NixOS Version">
   <img src="https://img.shields.io/badge/WM-Niri-orange?style=flat-square" alt="Niri">
   <img src="https://img.shields.io/badge/Theme-Gruvbox-red?style=flat-square" alt="Theme">
 </p>
