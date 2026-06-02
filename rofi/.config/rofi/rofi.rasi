@@ -45,7 +45,7 @@ dummywall {
     orientation:                 horizontal;
     children:                    [ "mode-switcher" ];
     background-color:            transparent;
-    background-image:            url("~/darkside_wallpapers/wallhaven-je5pxy.png",height );
+    background-image:            url("~/darkside_wallpapers/wallhaven_4lxd7l.jpg",height );
 }
 
 
