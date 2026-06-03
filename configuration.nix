@@ -22,12 +22,10 @@
        ./modules/mirrors.nix
        ./modules/fonts.nix
        ./modules/autoclean.nix
-       ./modules/apps_setting/firefox.nix
+       ./modules/home/firefox.nix
        ./modules/flatpak.nix
        ./modules/polkit-gnome.nix
- #      ./modules/noctalia.nix
        ./modules/L2TP.nix
-       # ./modules/stylix.nix
        ./modules/winbox.nix
        ./modules/swap.nix
        ./modules/printers.nix
@@ -38,7 +36,6 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true; 
   boot.kernelPackages = pkgs.linuxPackages_zen;
-  # boot.kernelPackages = pkgs.linuxKernel.packages.linux_zen;
 
  ## Настройка вывода звука на HDMI
 
@@ -101,13 +98,13 @@ home-manager.users.darkside = {
 
 
     imports = [
-    ./modules/apps_setting/ghostty.nix
-    ./modules/apps_setting/fastfetch.nix
-    ./modules/apps_setting/tmux.nix
-    ./modules/apps_setting/git.nix
+    ./modules/home/ghostty.nix
+    ./modules/home/fastfetch.nix
+    ./modules/home/tmux.nix
+    ./modules/home/git.nix
     ./modules/zsh.nix
     ./modules/theme_icons.nix
-    ./modules/apps_setting/yazi.nix
+    ./modules/home/yazi.nix
      ./modules/nvim.nix
     ];
 
