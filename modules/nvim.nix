@@ -4,7 +4,6 @@
   programs.neovim = {
     enable = true;
     defaultEditor = true;
-
     plugins = [
       pkgs.vimPlugins.plenary-nvim
       pkgs.vimPlugins.nvim-lspconfig
@@ -23,6 +22,7 @@
       pkgs.vimPlugins.bufferline-nvim
       pkgs.vimPlugins.nvim-web-devicons
       pkgs.vimPlugins.telescope-nvim
+  
       pkgs.vimPlugins.telescope-fzf-native-nvim
       pkgs.vimPlugins.neo-tree-nvim
       pkgs.vimPlugins.nui-nvim
@@ -36,7 +36,6 @@
       pkgs.vimPlugins.mason-nvim
       pkgs.vimPlugins.lsp-progress-nvim
     ];
-
     initLua = ''
       -- 1. Базовые настройки
       vim.opt.mouse = "a"
@@ -50,6 +49,7 @@
       vim.opt.softtabstop = 4
       vim.opt.shiftwidth = 4
       vim.opt.expandtab = true
+ 
       vim.opt.autoindent = true
       vim.opt.fileformat = "unix"
       vim.opt.smartindent = true
@@ -63,6 +63,7 @@
       -- 2. Горячие клавиши
       vim.g.mapleader = " "
       vim.keymap.set("n", "<leader>n", ":Neotree<CR>", { noremap = true })
+ 
       vim.keymap.set("i", "jk", "<Esc>", { noremap = true })
       vim.keymap.set("n", ",<Space>", ":nohlsearch<CR>", { noremap = true })
       vim.keymap.set("n", "<leader>f", ":Telescope find_files<CR>", { noremap = true })
@@ -72,6 +73,7 @@
       vim.keymap.set("n", "<leader>x", ":bd<CR>")
       vim.keymap.set("n", "<leader>wh", ":wincmd h<CR>")
       vim.keymap.set("n", "<leader>wj", ":wincmd j<CR>")
+     
       vim.keymap.set("n", "<leader>wk", ":wincmd k<CR>")
       vim.keymap.set("n", "<leader>wl", ":wincmd l<CR>")
       vim.keymap.set("n", "<leader>mp", ":MarkdownPreviewToggle<CR>")
@@ -108,29 +110,29 @@
 
       require("nvim_comment").setup({ line_mapping = "<leader>cl", operator_mapping = "<leader>c" })
 
-      -- 5. LSP Настройка
+      -- 5. LSP Настройка (Новое Native API для Neovim 0.12+)
+      
+      -- Назначаем глобальные бинды для LSP через стандартное событие LspAttach ядра
+      vim.api.nvim_create_autocmd("LspAttach", {
+        callback = function(args)
+          local bufnr = args.buf
+          local opts = { buffer = bufnr, noremap = true, silent = true }
+          vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+          vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+          vim.keymap.set("n", "<space>rn", vim.lsp.buf.rename, opts)
+          vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+        end,
+      })
+
+      -- Получаем дефолтные реквесты от cmp_nvim_lsp
       local capabilities = require("cmp_nvim_lsp").default_capabilities()
-      local on_attach = function(client, bufnr)
-        local opts = { buffer = bufnr, noremap = true, silent = true }
-        vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
-        vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
-        vim.keymap.set("n", "<space>rn", vim.lsp.buf.rename, opts)
-        vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
-      end
+ 
+      -- Прописываем общие capabilities для абсолютно ВСЕХ серверов одной строкой
+      vim.lsp.config("*", { capabilities = capabilities })
 
-      -- ХАК: Глушим предупреждение об устаревании lspconfig
-      local original_notify = vim.notify
-      vim.notify = function(msg, ...)
-        if msg:find("deprecated") or msg:find("lspconfig") then return end
-        original_notify(msg, ...)
-      end
-
-      local lspconfig = require("lspconfig")
-      lspconfig.pyright.setup({ capabilities = capabilities, on_attach = on_attach })
-      lspconfig.ts_ls.setup({ capabilities = capabilities, on_attach = on_attach })
-
-      -- Возвращаем уведомления обратно
-      vim.notify = original_notify
+      -- Передаем настройки и активируем нужные серверы через нативное API Neovim
+      vim.lsp.enable("pyright")
+      vim.lsp.enable("ts_ls")
 
       -- 6. Оформление (Lualine)
       require("lualine").setup({
@@ -142,7 +144,7 @@
         }
       })
 
-      -- 7. Терминал и Treesitter
+      -- 7. Терминал и Настройки окружения
       require("toggleterm").setup({ open_mapping = [[<c-\>]] })
       
       function _G.set_terminal_keymaps()
@@ -151,10 +153,6 @@
         vim.keymap.set('t', 'jk', [[<C-\><C-n>]], opts)
       end
       vim.cmd('autocmd! TermOpen term://* lua set_terminal_keymaps()')
-
-      require("nvim-treesitter.configs").setup({
-        highlight = { enable = true },
-      })
       
       require("neo-tree").setup({})
     '';

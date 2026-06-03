@@ -57,7 +57,7 @@ hardware.firmware = [ pkgs.sof-firmware ];
 # Явно указываем использование драйвера i915 для встроенной графики
 boot.initrd.kernelModules = [ "i915" ];
 
-
+ ###
 
   networking.hostName = "nixos"; # Define your hostname.
 
@@ -108,7 +108,7 @@ home-manager.users.darkside = {
     ./modules/zsh.nix
     ./modules/theme_icons.nix
     ./modules/apps_setting/yazi.nix
-    ./modules/nvim.nix
+     ./modules/nvim.nix
     ];
 
     home.stateVersion =  "26.05";
