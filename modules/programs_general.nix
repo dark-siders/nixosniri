@@ -89,6 +89,7 @@
 #    spotify # клиент спотифай
     # syncthing # Синхронизатор файлов
     qbittorrent # Торрент клиент
+    v2rayn
 
     #--- Доп софт  ---
     kdePackages.kdeconnect-kde
