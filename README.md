@@ -18,7 +18,7 @@
 Чистая установка **NixOS** (Minimal ISO). Система собрана вручную «по кирпичикам», без предустановленных DE. Весь софт и настройки управляются декларативно через конфиги.
 
 * **WM:** Niri (Scrollable tiling window manager)
-* **Theme:** Gruvbox Dark
+* **Theme:** Gruvbox Dark via Stylix
 * **Init:** Systemd / Nix
 * **BAR:** Noctalia
 * **AppsLauncher:** Noctalia/Rofi

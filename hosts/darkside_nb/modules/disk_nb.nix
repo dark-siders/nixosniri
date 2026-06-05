@@ -10,7 +10,7 @@ fileSystems."/home/darkside/Synology" = {
    device = "//192.168.88.73/darkside";
    fsType = "cifs";
    options = [ "credentials=/etc/nixos/smb-sec"
-   "noauto"
+   # "noauto"
    "nofail"
    "x-system.automount"
    "x-system.device-timeout=5s"
