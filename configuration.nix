@@ -4,7 +4,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, lib, inputs, ... }:
 
 {
   imports =
@@ -30,6 +30,7 @@
        ./modules/swap.nix
        ./modules/printers.nix
         ./modules/xbox.nix
+        ./modules/stylix.nix
     ];
 
 #--- Загрузчик ---
@@ -96,6 +97,9 @@ home-manager.users.darkside = {
      "modules/anki/hm.nix"
   ];
 
+    stylix.targets = {
+      gnome.enable = lib.mkForce false;
+    };
 
     imports = [
     ./modules/home/ghostty.nix
@@ -129,21 +133,7 @@ environment.sessionVariables = {
     package = pkgs.niri;
  };
 
-    ### --- Настройка Темы Оформления ---
-
-# черная по всей системе
-services.xserver.displayManager.sessionCommands = ''
-  ${pkgs.dconf}/bin/dconf write /org/gnome/desktop/interface/color-scheme "prefer-dark"
-'';
 programs.dconf.enable = true;
 services.dbus.packages = [ pkgs.gcr ];
-environment.variables = {
-  GTK_THEME = "Gruvbox-Dark";
-};
-
-environment.systemPackages = with pkgs; [
-  gruvbox-gtk-theme
-  gruvbox-plus-icons
-];
 
 }

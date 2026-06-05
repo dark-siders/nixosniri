@@ -10,7 +10,7 @@ noctalia = {
  inputs.nixpkgs.follows = "nixpkgs";
 };
 
-stylix.url = "github:nix-community/stylix/release-25.11"; 
+stylix.url = "github:nix-community/stylix/release-26.05"; 
 
 
 
@@ -36,8 +36,7 @@ stylix.url = "github:nix-community/stylix/release-25.11";
       ./hosts/darkside_nb/modules/disk_nb.nix
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
-        # stylix.nixosModules.stylix
-
+        stylix.nixosModules.stylix
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
@@ -60,7 +59,7 @@ stylix.url = "github:nix-community/stylix/release-25.11";
         ./modules/amd_graphics.nix
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
-        # stylix.nixosModules.stylix
+        stylix.nixosModules.stylix
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
