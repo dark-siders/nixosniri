@@ -40,7 +40,7 @@ stylix.url = "github:nix-community/stylix/release-26.05";
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          # Тут НЕ должно быть лишних ';' перед закрытием скобок
+
         }
       ];
     };
@@ -63,7 +63,6 @@ stylix.url = "github:nix-community/stylix/release-26.05";
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          # Тут НЕ должно быть лишних ';' перед закрытием скобок
         }
       ];
     };

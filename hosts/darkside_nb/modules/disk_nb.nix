@@ -10,6 +10,10 @@ fileSystems."/home/darkside/Synology" = {
    device = "//192.168.88.73/darkside";
    fsType = "cifs";
    options = [ "credentials=/etc/nixos/smb-sec"
+   "noauto"
+   "nofail"
+   "x-system.automount"
+   "x-system.device-timeout=5s"
    "rw" 
    "uid=1000"        # Укажите UID нужного пользователя
    "gid=1000"        # Укажите GID нужной группы
