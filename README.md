@@ -11,7 +11,8 @@
   <img src="https://img.shields.io/badge/WM-Niri-orange?style=flat-square" alt="Niri">
   <img src="https://img.shields.io/badge/Theme-Gruvbox-red?style=flat-square" alt="Theme">
  <img src="https://img.shields.io/gitlab/last-commit/dark_siders/nixosniri?style=flat-square&color=fabd2f&logo=git&logoColor=white" alt="Last Commit">
-  <img src="https://img.shields.io/gitlab/repo-size/dark_siders/nixosniri?style=flat-square&color=b16286" alt="Repo Size"></p>
+  <img src="https://img.shields.io/gitlab/repo-size/dark_siders/nixosniri?style=flat-square&color=b16286" alt="Repo Size">
+  </p>
 
 ---
 
