@@ -10,9 +10,8 @@
   <img src="https://img.shields.io/badge/OS-NixOS_26.05-blue?logo=nixos&logoColor=white&style=flat-square" alt="NixOS Version">
   <img src="https://img.shields.io/badge/WM-Niri-orange?style=flat-square" alt="Niri">
   <img src="https://img.shields.io/badge/Theme-Gruvbox-red?style=flat-square" alt="Theme">
-  ![Latest Commit](https://img.shields.io/gitlab/last-commit/dark_siders/nixosniri?style=flat-square&color=yellow&logo=git&logoColor=white)
-![repo_size](https://img.shields.io/gitlab/repo-size/dark_siders/nixosniri?color=bbbbbb&label=Размер%20проекта&logo=protondrive&style=for-the-badge&logoColor=D9E0EE&labelColor=1E202B)
-</p>
+ <img src="https://img.shields.io/github/last-commit/dark_siders/nixosniri?style=flat-square&color=fabd2f&logo=git&logoColor=white" alt="Last Commit">
+  <img src="https://img.shields.io/github/repo-size/dark_siders/nixosniri?style=flat-square&color=b16286" alt="Repo Size"></p>
 
 ---
 
