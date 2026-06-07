@@ -97,9 +97,6 @@ home-manager.users.darkside = {
      "modules/anki/hm.nix"
   ];
 
-    stylix.targets = {
-      gnome.enable = lib.mkForce false;
-    };
 
     imports = [
     ./modules/home/ghostty.nix
