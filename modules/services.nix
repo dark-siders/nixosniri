@@ -40,6 +40,10 @@ services.xserver.desktopManager.xterm.enable = false;
 
 programs.xwayland.enable = true;
 programs.nix-ld.enable = true;
+programs.nix-ld.libraries = with pkgs; [
+libGL
+libGLU
+];
 
 }
 
