@@ -31,6 +31,7 @@
        ./modules/printers.nix
         ./modules/xbox.nix
         ./modules/stylix.nix
+        ./modules/dbi.nix
     ];
 
 #--- Загрузчик ---
@@ -133,5 +134,12 @@ environment.sessionVariables = {
 
 programs.dconf.enable = true;
 services.dbus.packages = [ pkgs.gcr ];
+
+
+services.udev.extraRules = ''
+  SUBSYSTEM=="usb", ATTRS{idVendor}=="057e", ATTRS{idProduct}=="3000", MODE="0666"
+'';
+
+
 
 }
