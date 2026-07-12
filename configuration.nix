@@ -30,7 +30,7 @@
        ./modules/swap.nix
        ./modules/printers.nix
         ./modules/xbox.nix
-        # ./modules/stylix.nix
+        ./modules/stylix.nix
         ./modules/dbi.nix
     ];
 
