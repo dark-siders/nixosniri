@@ -62,7 +62,8 @@ git clone [https://gitlab.com/dark_siders/nixosniri](https://gitlab.com/dark_sid
 2.Сборка через Flakes (Recommended)
 
 Для активации конкретной конфигурации (например, для ноутбука):
-
+1.Закомментировать в `configuration.nix` модули с дисками
+2.Собрать систему
 ```
 sudo nixos-rebuild switch --flake .#darkside_nb
 
