@@ -1,6 +1,6 @@
 <p align="center">
-  <img src="screens/nb.png" width="100%" alt="Laptop Station"> 
   <img src="screens/PC.png" width="45%" alt="Desktop Station">
+  <img src="screens/nb.png" width="100%" alt="Laptop Station"> 
   <img src="screens/Rofi.png" width="45%" alt="Applications">
  </p>
 
