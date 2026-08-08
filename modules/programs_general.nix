@@ -10,7 +10,6 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [ # ТУТ прописывается  софт и шрифты
 
-	
 
     ##---СОФТ Консольный
     wget 
