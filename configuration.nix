@@ -108,6 +108,7 @@ home-manager.users.darkside = {
     ./modules/theme_icons.nix
     ./modules/home/yazi.nix
      ./modules/nvim.nix
+     ./modules/file_assoc.nix
 
     ];
 
