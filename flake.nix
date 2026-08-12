@@ -12,6 +12,10 @@ noctalia = {
 
 stylix.url = "github:nix-community/stylix/release-26.05"; 
 
+base16-schemes = {
+      url = "github:tinted-theming/schemes";
+      flake = false;
+    };
 
 
 ##  Добавляем Flatpak
@@ -22,7 +26,7 @@ stylix.url = "github:nix-community/stylix/release-26.05";
 
   };
 
-  outputs = { self, nixpkgs, home-manager, nix-flatpak, stylix,  ... } @ inputs: {
+  outputs = { self, nixpkgs, home-manager, nix-flatpak, stylix, base16-schemes, nixos-hardware, ... } @ inputs: {
     nixosConfigurations = {
     #LAPTOPS CONFUGURATIONS
 
@@ -34,6 +38,7 @@ stylix.url = "github:nix-community/stylix/release-26.05";
         ./hosts/darkside_nb/hardware-configuration.nix
         ./configuration.nix
       ./hosts/darkside_nb/modules/disk_nb.nix
+        nixos-hardware.nixosModules.dell-latitude-7410
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
         stylix.nixosModules.stylix

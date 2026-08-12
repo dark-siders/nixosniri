@@ -1,9 +1,13 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, inputs, ... }:
+
 {
   stylix = {
     enable = true;
-    image = null; # Set this to a path to an image file for the wallpaper
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark.yaml";
+    image = null;
+    
+    # Берутся готовые файлы без фазы компиляции и IFD:
+    base16Scheme = "${inputs.base16-schemes}/base16/gruvbox-dark.yaml";
+
     polarity = "dark";
 
     targets = {
@@ -13,3 +17,4 @@
     };
   };
 }
+
