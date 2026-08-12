@@ -38,7 +38,7 @@ base16-schemes = {
         ./hosts/darkside_nb/hardware-configuration.nix
         ./configuration.nix
       ./hosts/darkside_nb/modules/disk_nb.nix
-        nixos-hardware.nixosModules.dell-latitude-7410
+        # nixos-hardware.nixosModules.dell-latitude-7410 # Специфичные настройки под ноут
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
         stylix.nixosModules.stylix
