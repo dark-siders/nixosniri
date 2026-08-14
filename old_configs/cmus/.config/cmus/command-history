@@ -1,8 +1,0 @@
-q!
-add Music/Lofy/
-clear
-colorscheme gruvbox
-colorscheme spotify
-remove 
-save
-pl-create Lofy

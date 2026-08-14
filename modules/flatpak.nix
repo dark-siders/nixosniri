@@ -16,7 +16,7 @@
       "net.armatik.Kitsune"
       "ru.linux_gaming.PortProton"
       "runtime/org.freedesktop.Platform.VulkanLayer.gamescope/x86_64/25.08"
-      
+      "com.mikrotik.WinBox"
          ];
 
     overrides = {

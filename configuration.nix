@@ -26,7 +26,7 @@
        ./modules/flatpak.nix
        ./modules/polkit-gnome.nix
        ./modules/L2TP.nix
-       ./modules/winbox.nix
+       # ./modules/winbox.nix
        ./modules/swap.nix
        ./modules/printers.nix
         ./modules/xbox.nix
