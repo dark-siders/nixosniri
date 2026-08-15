@@ -43,6 +43,8 @@ in
         ./hosts/darkside_nb/hardware-configuration.nix
         ./configuration.nix
       ./hosts/darkside_nb/modules/disk_nb.nix
+      ./hosts/darkside_nb/modules/intel_graphics.nix
+
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
         stylix.nixosModules.stylix
