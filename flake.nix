@@ -26,25 +26,30 @@ base16-schemes = {
 
   };
 
-  outputs = { self, nixpkgs, home-manager, nix-flatpak, stylix, base16-schemes, nixos-hardware, ... } @ inputs: {
+  outputs = { self, nixpkgs, home-manager, nix-flatpak, stylix, base16-schemes, ... } @ inputs:
+let
+    username = "darkside"; # Сменить на свое
+in 
+  {
+    
     nixosConfigurations = {
     #LAPTOPS CONFUGURATIONS
 
 
     darkside_nb = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
+      specialArgs = { inherit inputs username; };
       modules = [
         ./hosts/darkside_nb/hardware-configuration.nix
         ./configuration.nix
       ./hosts/darkside_nb/modules/disk_nb.nix
-        # nixos-hardware.nixosModules.dell-latitude-7410 # Специфичные настройки под ноут
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
         stylix.nixosModules.stylix
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = { inherit username inputs; };
 
         }
       ];
@@ -54,20 +59,22 @@ base16-schemes = {
 
     darkside_pc = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
+      specialArgs = { inherit inputs username; };
       modules = [
-         ./hosts/darkside_pc/hardware-configuration.nix
+        ./hosts/darkside_pc/hardware-configuration.nix
+        ./hosts/darkside_pc/amd_graphics.nix
         ./configuration.nix
-        ./hosts/darkside_pc/pc.nix
-        ./modules/disk_pc.nix
-        ./modules/gaming.nix
-        ./modules/amd_graphics.nix
+        ./hosts/darkside_pc/pc_soft.nix
+        ./hosts/darkside_pc/disk_pc.nix
+        ./hosts/darkside_pc/gaming.nix
+      
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
         stylix.nixosModules.stylix
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = { inherit username inputs; };
         }
       ];
     };

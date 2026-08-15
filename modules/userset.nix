@@ -1,4 +1,4 @@
-{config, pkgs, ...}:
+{config, pkgs, username, ...}:
 
 {
     
@@ -7,9 +7,9 @@
     enable = true;
 };
 
-  users.users.darkside = {
+  users.users.${username} = {
     isNormalUser = true;
-    description = "darkside";
+    description = "username";
     extraGroups = [ "networkmanager" "wheel" "storage" "disk" "plugdev" "libvirtd" "kvm" "video" ];
     packages = with pkgs; [];
     shell = pkgs.zsh;  #Включение ZSH По умолчанию
@@ -30,7 +30,7 @@ services.displayManager.sddm = {
 #Автологин без Юзер манагера
 services.displayManager.autoLogin = {
   enable = true;
-  user = "darkside";
+  user = "username";
 };
 
  users.groups.video = {};

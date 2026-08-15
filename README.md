@@ -30,23 +30,11 @@
 ## ⚙️ Управление системой
 Все настройки логин-менеджера и сессий прописаны в основном конфиге. 
 
-### Display Manager (SDDM)
-Используется SDDM с поддержкой Wayland и настроенным автологином:
 
-```nix
-services.displayManager = {
-  sddm = {
-    enable = true;
-    wayland.enable = true;
-  };
-  defaultSession = "niri";
-  autoLogin = {
-    enable = true;
-    user = "darkside"; # Замените на свой username
-  };
-};
+Используется автологин в систему (modules/userset.nix)
 
-```
+
+
 
 
 🚀 Быстрый старт (UEFI)
@@ -62,8 +50,11 @@ git clone [https://gitlab.com/dark_siders/nixosniri](https://gitlab.com/dark_sid
 2.Сборка через Flakes (Recommended)
 
 Для активации конкретной конфигурации (например, для ноутбука):
-1.Закомментировать в `flake.nix` модули с дисками
-2.Собрать систему
+1.Закомментировать в `flake.nix` строчку с модулями дисков - `./hosts/darkside_nb/modules/disk_nb.nix`, а также в `flake.nix`  в разделе `outputs` сменить username на свой
+
+2.Добавить свой hardware-configuration
+`cd hosts/darkside_nb && sudo cp /etc/nixos/hardware-configuration.nix .`
+3.Собрать систему
 ```
 sudo nixos-rebuild switch --flake .#darkside_nb
 

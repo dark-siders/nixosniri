@@ -4,7 +4,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, lib, inputs, ... }:
+{ config, pkgs, lib, inputs, username, ... }:
 
 {
   imports =
@@ -38,23 +38,6 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true; 
   boot.kernelPackages = pkgs.linuxPackages_zen;
-
- ## Настройка вывода звука на HDMI
-
-boot.kernelParams = [
-  # Принудительно включаем драйвер SOF (Sound Open Firmware) вместо старого hda_intel
-  "snd_intel_dspcfg.dsp_driver=3"
-  # Заставляем аудио-драйвер кооперироваться с видеокартой i915 для HDMI
-  "snd_hda_codec_hdmi.enable_silent_stream=1"
-  # Оставляем отключение энергосбережения, чтобы порты не засыпали
-  "snd_hda_intel.power_save=0"
-];
-# Включаем несвободные прошивки (необходимы для встроенной графики Intel)
-hardware.enableAllFirmware = true;
-hardware.firmware = [ pkgs.sof-firmware ];
-
-# Явно указываем использование драйвера i915 для встроенной графики
-boot.initrd.kernelModules = [ "i915" ];
 
  ###
 
@@ -92,12 +75,7 @@ nix.settings.experimental-features = ["nix-command" "flakes"];
 
 home-manager.backupFileExtension = ".bak";
 
-home-manager.users.darkside = {
-
-    disabledModules = [
-     "modules/anki/hm.nix"
-  ];
-
+home-manager.users.${username} = {
 
     imports = [
     ./modules/home/ghostty.nix
@@ -117,7 +95,6 @@ home-manager.users.darkside = {
 
 ## Переменные окружения
 environment.sessionVariables = {
-     DISPLAY = ":0";
   # Для Wayland
   XDG_SESSION_TYPE = "wayland";
   XDG_CURRENT_DESKTOP = "niri";
