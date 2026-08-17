@@ -9,7 +9,7 @@
 
   users.users.${username} = {
     isNormalUser = true;
-    description = "username";
+    description = username;
     extraGroups = [ "networkmanager" "wheel" "storage" "disk" "plugdev" "libvirtd" "kvm" "video" ];
     packages = with pkgs; [];
     shell = pkgs.zsh;  #Включение ZSH По умолчанию
@@ -30,7 +30,7 @@ services.displayManager.sddm = {
 #Автологин без Юзер манагера
 services.displayManager.autoLogin = {
   enable = true;
-  user = "username";
+  user = username;
 };
 
  users.groups.video = {};
