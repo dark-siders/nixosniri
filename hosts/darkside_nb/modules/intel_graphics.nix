@@ -1,35 +1,39 @@
 { config, pkgs, ... }:
 
 {
-  # --- Intel-специфичные настройки (только для ноутбука) ---
-
-  # Kernel parameters для SOF + HDMI audio на Intel
+  # Kernel parameters для корректной работы Intel Audio / HDMI
   boot.kernelParams = [
-    # Принудительно включаем драйвер SOF вместо старого hda_intel
-    "snd_intel_dspcfg.dsp_driver=3"
-    # Кооперация аудио-драйвера с i915 для HDMI
+    # Возвращаем стандартный HDA драйвер, который корректно видит HDMI на Comet Lake
+    "snd_intel_dspcfg.dsp_driver=1"
+    
+    # Включаем Silent Stream, чтобы HDMI-аудио не "засыпало" и не заикалось при старте
     "snd_hda_codec_hdmi.enable_silent_stream=1"
-    # Отключаем энергосбережение, чтобы порты не засыпали
+    
+    # Отключаем агрессивное энергосбережение аудиочипа
     "snd_hda_intel.power_save=0"
   ];
 
-  # Прошивки (нужны для встроенной Intel-графики и SOF)
+  # Включаем закрытые прошивки (необходимы для i915 и аудио-кодеков)
   hardware.enableAllFirmware = true;
-  hardware.firmware = [ pkgs.sof-firmware ];
 
-  # Явно грузим i915 в initrd
+  # Ранняя загрузка видеодрайвера
   boot.initrd.kernelModules = [ "i915" ];
 
-  # Графика + VA-API / media drivers
+  # Настройка графики и аппаратного декодирования (VA-API)
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
     extraPackages = with pkgs; [
-      intel-media-driver
-      intel-vaapi-driver
-      # при желании можно добавить:
-      # intel-compute-runtime
-      # vpl-gpu-rt
+      intel-media-driver   # Современный драйвер для Broadwell+ (iHD)
+      libvdpau-va-gl
     ];
+  };
+
+  # Опционально: убедитесь, что включен Sound Server (PipeWire)
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
   };
 }
