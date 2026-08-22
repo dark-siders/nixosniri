@@ -1,39 +1,45 @@
 { config, pkgs, ... }:
 
 {
-  # Kernel parameters для корректной работы Intel Audio / HDMI
+  # Передаем параметры модулям через корректный синтаксис boot.kernelParams
   boot.kernelParams = [
-    # Возвращаем стандартный HDA драйвер, который корректно видит HDMI на Comet Lake
-    "snd_intel_dspcfg.dsp_driver=1"
+    # Включаем HDMI-аудио в видеодрайвере Intel
+    "i915.enable_audio=1"
     
-    # Включаем Silent Stream, чтобы HDMI-аудио не "засыпало" и не заикалось при старте
+    # Использование SOF DSP для Dell 10th Gen
+    "snd_intel_dspcfg.dsp_driver=3"
+    
+    # Включаем Silent Stream для HDMI
     "snd_hda_codec_hdmi.enable_silent_stream=1"
-    
-    # Отключаем агрессивное энергосбережение аудиочипа
-    "snd_hda_intel.power_save=0"
   ];
 
-  # Включаем закрытые прошивки (необходимы для i915 и аудио-кодеков)
+  # Обязательные прошивки для GPU и SOF DSP
   hardware.enableAllFirmware = true;
+  hardware.firmware = [ pkgs.sof-firmware ];
 
-  # Ранняя загрузка видеодрайвера
+  # Ранняя загрузка i915
   boot.initrd.kernelModules = [ "i915" ];
 
-  # Настройка графики и аппаратного декодирования (VA-API)
+  # Графика + аппаратное ускорение
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
     extraPackages = with pkgs; [
-      intel-media-driver   # Современный драйвер для Broadwell+ (iHD)
-      libvdpau-va-gl
+      intel-media-driver
     ];
   };
 
-  # Опционально: убедитесь, что включен Sound Server (PipeWire)
+  # PipeWire с поддержкой WirePlumber
   services.pipewire = {
     enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+    wireplumber.enable = true;
   };
+
+  environment.systemPackages = with pkgs; [
+    alsa-ucm-conf
+    pavucontrol
+  ];
 }
