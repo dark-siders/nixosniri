@@ -16,5 +16,11 @@
       gnome.enable = lib.mkForce false;
     };
   };
+
+
+  nix.settings = {
+  substituters = [ "https://stylix.cachix.org" ];
+  trusted-public-keys = [ "stylix.cachix.org-1:1AALA3Xv9/qL9E9S2O8S9S8S9S8=" ];
+};
 }
 
