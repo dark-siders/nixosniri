@@ -84,9 +84,8 @@ home-manager.users.${username} = {
     ./modules/home/git.nix
     ./modules/zsh.nix
     ./modules/theme_icons.nix
-    ./modules/home/yazi.nix
      ./modules/nvim.nix
-     ./modules/file_assoc.nix
+     ./modules/mimeApps.nix
 
     ];
 

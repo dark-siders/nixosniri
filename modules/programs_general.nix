@@ -78,6 +78,7 @@
     slurp # Для скриншотов
     scrot # Для скриншотов
     wl-clipboard # Буфер обмена
+    cliphist
     zoxide # продвинутый cd
     fzf # Утилита нечеткого поиска
     cmus # Музыкальный проигрыватель
@@ -102,7 +103,6 @@
     libxcursor
     libxcb
     libxcb-cursor
-    # gemini-cli # Нейронка гугл гемини
     nodejs
     virt-manager # Менеджер виртуальных машин
     libvirt # Компонент для гипервизора
@@ -148,7 +148,6 @@
     cinnamon-translations # Локализация NEMO
     wireplumber # Для управления звуком
     pipewire # Для управления звуком
-    awww # Установщик обоев
     pavucontrol # Для управления звуком
     tldr # Продвинутый MAN
     wev # Для определения нажатых клавиш
@@ -163,7 +162,6 @@
     gsettings-desktop-schemas # настройки цветовой схемы
     gnome-themes-extra # настройки цветовой схемы
     gtk4 # Поддержка GTK-4 тем
-    catppuccin-gtk # GTK тема капучин
     dconf-editor # Редактор настроек GTK
   ];
 }

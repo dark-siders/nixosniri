@@ -9,21 +9,21 @@ spawn-sh-at-startup "kdeconnect-indicator"
 spawn-sh-at-startup "xwayland-satellite"
 
 spawn-at-startup "dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
-// spawn-at-startup "dbus-update-activation-environment" "--systemd" "DISPLAY" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=niri" "XDG_SESSION_TYPE"
+
 spawn-at-startup "systemctl" "--user" "stop" "xdg-desktop-portal" "xdg-desktop-portal-gnome" "xdg-desktop-portal-gtk" "xdg-desktop-portal-wlr"
 spawn-at-startup "systemctl" "--user" "start" "xdg-desktop-portal"
 
-// spawn-at-startup "dbus-update-activation-environment --all"
+
 spawn-at-startup "hypridle"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "caffeine"
 spawn-at-startup "swayidle" "-w" \
     "timeout" "300" "niri msg action power-off-monitors && noctalia-shell ipc call lockScreen lock"
 
-    // "timeout" "300" "niri msg action power-off-monitors && hyprlock"
-    // "timeout" "40" "hyprlock" \
-    // "timeout" "40" "niri msg action power-off-monitors" \
-    // "before-sleep" "hyprlock"
+spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
+spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
+
+
 environment {
     // DISPLAY ":0"
 }
