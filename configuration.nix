@@ -76,7 +76,7 @@ nix.settings.experimental-features = ["nix-command" "flakes"];
 home-manager.backupFileExtension = ".bak";
 
 home-manager.users.${username} = {
-
+stylix.targets.neovim.enable = false;
     imports = [
     ./modules/home/ghostty.nix
     ./modules/home/fastfetch.nix
@@ -86,10 +86,14 @@ home-manager.users.${username} = {
     ./modules/theme_icons.nix
      ./modules/nvim.nix
      ./modules/mimeApps.nix
+     # ./modules/material.sync.nix
 
     ];
 
+
     home.stateVersion =  "26.05";
+
+   
 };
 
 ## Переменные окружения
@@ -99,7 +103,6 @@ environment.sessionVariables = {
   XDG_CURRENT_DESKTOP = "niri";
   XDG_SESSION_DESKTOP = "niri";
 };
-
 
 
 

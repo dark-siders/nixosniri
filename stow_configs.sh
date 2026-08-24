@@ -1,2 +1,2 @@
 
-stow alacritty hypridle niri  rofi swaylock  starship noctalia
+stow matugen hypridle niri  rofi swaylock  starship noctalia

@@ -163,5 +163,6 @@
     gnome-themes-extra # настройки цветовой схемы
     gtk4 # Поддержка GTK-4 тем
     dconf-editor # Редактор настроек GTK
+    matugen
   ];
 }

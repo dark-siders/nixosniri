@@ -17,9 +17,27 @@
       "ru.linux_gaming.PortProton"
       "runtime/org.freedesktop.Platform.VulkanLayer.gamescope/x86_64/25.08"
       "com.mikrotik.WinBox"
-         ];
+      "org.qbittorrent.qBittorrent"
+    ];
 
     overrides = {
+      # Глобальные настройки для ВСЕХ Flatpak
+      global = {
+        Context = {
+          filesystems = [
+            "xdg-config/gtk-4.0:ro" # Даем доступ к динамо-CSS от Matugen
+            "xdg-config/gtk-3.0:ro"
+            "~/.icons:ro"
+            "xdg-config/fontconfig:ro"
+          ];
+        };
+        Environment = {
+          # Заставляем GTK внутри Flatpak брать стандартный движок Adwaita, 
+          # чтобы он читал наш gtk.css, а не искал несуществующую тему Stylix
+          "GTK_THEME" = "Adwaita:dark"; 
+        };
+      };
+
       # Настройки для Thincast
       "com.thincast.client" = {
         Context = {
@@ -31,27 +49,6 @@
           "XDG_ACTIVATION_TOKEN"= "1";
         };
       };
-
-      # Настройки для WinBox
-# "com.mikrotik.WinBox" = {
-#   Context = {
-#     sockets = [ "x11" "fallback-x11" "wayland" ];
-#     # Добавляем доступ к системным либам, где лежит xcb-cursor
-#     filesystems = [ 
-#       "/run/opengl-driver:ro" 
-#       "xdg-run/flatpak-info:ro" 
-#       "xdg-config/fontconfig:ro"
-#       "/run/current-system/sw/lib:ro" # ВАЖНО: проброс системных либ
-#     ];
-#     device = [ "dri" ];
-#   };
-#   Environment = {
-#     "QT_QPA_PLATFORM" = "xcb"; 
-#     # Указываем, где искать плагины и либы внутри
-#     "LD_LIBRARY_PATH" = "/run/opengl-driver/lib:/run/current-system/sw/lib";
-#     "QT_XCB_GL_INTEGRATION" = "none"; # Убирает ошибки GLX, если они будут
-#   };
-# };
     };
   };
 
@@ -65,5 +62,4 @@
   };
 
   fonts.fontDir.enable = true;
-
-  }
+}

@@ -716,11 +716,15 @@
         "activeTemplates": [
             {
                 "enabled": true,
-                "id": "telegram"
+                "id": "ghostty"
             },
             {
                 "enabled": true,
-                "id": "yazi"
+                "id": "gtk"
+            },
+            {
+                "enabled": true,
+                "id": "qt"
             }
         ],
         "enableUserTheming": false
