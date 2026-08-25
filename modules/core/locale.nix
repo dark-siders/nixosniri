@@ -1,5 +1,9 @@
 { config, pkgs, ... }:
 {
+
+#--- Часовой пояс ---
+time.timeZone = "Europe/Moscow";
+
 #--- Локализация ---
   i18n.defaultLocale = "ru_RU.UTF-8";
   i18n.extraLocaleSettings = {

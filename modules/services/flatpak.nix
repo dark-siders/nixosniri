@@ -17,7 +17,7 @@
       "ru.linux_gaming.PortProton"
       "runtime/org.freedesktop.Platform.VulkanLayer.gamescope/x86_64/25.08"
       "com.mikrotik.WinBox"
-      "org.qbittorrent.qBittorrent"
+      # "org.qbittorrent.qBittorrent"
     ];
 
     overrides = {
@@ -25,10 +25,10 @@
       global = {
         Context = {
           filesystems = [
-            "xdg-config/gtk-4.0:ro" # Даем доступ к динамо-CSS от Matugen
-            "xdg-config/gtk-3.0:ro"
-            "~/.icons:ro"
-            "xdg-config/fontconfig:ro"
+            # "xdg-config/gtk-4.0:ro" # Даем доступ к динамо-CSS от Matugen
+            # "xdg-config/gtk-3.0:ro"
+            # "~/.icons:ro"
+            # "xdg-config/fontconfig:ro"
           ];
         };
         Environment = {

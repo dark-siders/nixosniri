@@ -1,6 +1,15 @@
 {config, pkgs, ...}:
 {
 
+ #--- Сетевые настройки ---
+#  networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+# ПРОКСЯ
+
+  # Configure network proxy if necessary
+  # networking.proxy.default = "http://user:password@proxy:port/";
+  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+
+
 
 # Всякая системная шваль
 
@@ -35,7 +44,6 @@ services.openssh.settings = {
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "26.05"; # Did you read the comment?
 
 
 }

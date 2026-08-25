@@ -5,7 +5,6 @@
     
  #### СЕРВИСЫ ДЛЯ РАБОТЫ СИСТЕМЫ И СОФТА ###
 ### Polkit Settings 
-  security.polkit.enable = true; #Polikit для авторизации
   security.pam.services.swaylock = {};
 
  security.polkit.extraConfig = ''
@@ -30,6 +29,8 @@ services.gvfs.enable = true;
   };
 
 # programs.brightnessctl.enable = true; # Активация сервиса регулировки яркости
+
+networking.networkmanager.enable = true;
 programs.niri.enable =  true;
 services.power-profiles-daemon.enable =  true;
 programs.kdeconnect.enable = true;
@@ -44,6 +45,15 @@ programs.nix-ld.libraries = with pkgs; [
 libGL
 libGLU
 ];
+
+
+programs.dconf.enable = true;
+services.dbus.packages = [ pkgs.gcr ];
+
+
+services.udev.extraRules = ''
+  SUBSYSTEM=="usb", ATTRS{idVendor}=="057e", ATTRS{idProduct}=="3000", MODE="0666"
+'';
 
 }
 

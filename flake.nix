@@ -55,7 +55,7 @@ in
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.extraSpecialArgs = { inherit username inputs; };
-
+          home-manager.users.${username} = import ./home.nix;
         }
       ];
     };
@@ -80,6 +80,7 @@ in
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.extraSpecialArgs = { inherit username inputs; };
+          home-manager.users.${username} = import ./home.nix;
         }
       ];
     };

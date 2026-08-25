@@ -3,10 +3,10 @@
 {
   stylix = {
     enable = true;
-    image = ../pic/Bowser.jpg; # Заглушка для первой сборки 
+    #image = ../pic/Bowser.jpg; # Заглушка для первой сборки 
     
     # Берутся готовые файлы без фазы компиляции и IFD:
-    # base16Scheme = "${inputs.base16-schemes}/base16/gruvbox-dark.yaml";
+    base16Scheme = "${inputs.base16-schemes}/base16/gruvbox-dark.yaml";
 
     polarity = "dark";
 
