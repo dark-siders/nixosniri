@@ -1,9 +1,0 @@
-.git
-.gitignore
-screens/*
-README.md
-confiruration.nix
-
-.cache
-old_configs/*
-

@@ -1,8 +1,9 @@
-{ config, pkgs, ... }:
+{ config, pkgs,lib, ... }:
 
 {
 
-
+options.my.disk.enable = lib.mkEnableOption "Use custom disk layout from this repo";
+config = lib.mkIf config.my.disk.enable {
 ########## --- Подключение Дисков ---
 
 #NASS
@@ -36,4 +37,8 @@ fileSystems."/media/1TB" = {
    d /media/1TB 0770 darkside users -
    d /media/Synology 0770 darkside users -
    '';
+
+  };
+
+
 }

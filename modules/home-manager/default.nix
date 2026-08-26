@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./dotfiles.nix
     ./ghostty.nix
     ./fastfetch.nix
     ./firefox.nix

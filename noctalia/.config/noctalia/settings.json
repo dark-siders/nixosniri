@@ -716,10 +716,6 @@
         "activeTemplates": [
             {
                 "enabled": true,
-                "id": "ghostty"
-            },
-            {
-                "enabled": true,
                 "id": "gtk"
             },
             {

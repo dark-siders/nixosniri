@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="screens/PC.png" width="100%" alt="Desktop Station">
-  <img src="screens/nb.png" width="45%" alt="Laptop Station"> 
-  <img src="screens/Rofi.png" width="45%" alt="Applications">
- </p>
+  <img src="assets/screens/PC.png" width="100%" alt="Desktop Station">
+  <img src="assets/screens/nb.png" width="45%" alt="Laptop Station">
+  <img src="assets/screens/Rofi.png" width="45%" alt="Applications">
+</p>
 
 <h1 align="center">❄️ NixOS + Niri Config ❄️</h1>
 
@@ -10,62 +10,71 @@
   <img src="https://img.shields.io/badge/OS-NixOS_26.05-blue?logo=nixos&logoColor=white&style=flat-square" alt="NixOS Version">
   <img src="https://img.shields.io/badge/WM-Niri-orange?style=flat-square" alt="Niri">
   <img src="https://img.shields.io/badge/Theme-Gruvbox-red?style=flat-square" alt="Theme">
- <img src="https://img.shields.io/gitlab/last-commit/dark_siders/nixosniri?style=flat-square&color=fabd2f&logo=git&logoColor=white" alt="Last Commit">
-  <!-- <img src="https://img.shields.io/gitlab/repo-size/dark_siders/nixosniri?style=flat-square&color=b16286" alt="Repo Size"> -->
-  </p>
+  <img src="https://img.shields.io/gitlab/last-commit/dark_siders/nixosniri?style=flat-square&color=fabd2f&logo=git&logoColor=white" alt="Last Commit">
+</p>
 
 ---
 
-## 🖥️ Описание системы
-Чистая установка **NixOS** (Minimal ISO). Система собрана вручную «по кирпичикам», без предустановленных DE. Весь софт и настройки управляются декларативно через конфиги.
+## Описание
 
-* **WM:** Niri (Scrollable tiling window manager)
-* **Theme:** Gruvbox Dark via Stylix
-* **Init:** Systemd / Nix
-* **BAR:** Noctalia
-* **AppsLauncher:** Noctalia/Rofi
-* **Terminal:** Ghostty
-* **Цвета бара и терминала берутся из обоев**
+Чистая установка **NixOS** (Minimal ISO). Система собрана вручную «по кирпичикам», без готового DE. Софт и настройки — декларативно через Nix / Home-Manager.
 
-## ⚙️ Управление системой
-Все настройки логин-менеджера и сессий прописаны в основном конфиге. 
+| | |
+|---|---|
+| **WM** | Niri (scrollable tiling) |
+| **Theme** | Gruvbox Dark (Stylix) |
+| **Bar / shell** | Noctalia |
+| **Launcher** | Noctalia / Rofi |
+| **Terminal** | Ghostty |
+| **Init** | systemd + Nix |
 
+ * Цвета бара берутся из обоев.
 
-Используется автологин в систему (modules/userset.nix)
+Автологин: `modules/core/userset.nix` 
+> Ориентир: **UEFI**. Профиль ПК заточен под **AMD**; ноутбук — отдельный хост с Intel.
 
+---
 
+## Быстрый старт
 
+### 1. Клон
 
-
-🚀 Быстрый старт (UEFI)
-
-> Конфиг оптимизирован для систем с UEFI. Перед установкой убедитесь, что разделы размечены соответствующим образом.
-
-1. Клонирование репозитория
-
-
-git clone [https://gitlab.com/dark_siders/nixosniri](https://gitlab.com/dark_siders/nixosniri) && cd nixosniri
-
-
-2.Сборка через Flakes (Recommended)
-
-Для активации конкретной конфигурации (например, для ноутбука):
-1.Закомментировать в `flake.nix` строчку с модулями дисков - `./hosts/darkside_nb/modules/disk_nb.nix`, а также в `flake.nix`  в разделе `outputs` сменить username на свой
-
-2.Добавить свой hardware-configuration
-`cd hosts/darkside_nb && sudo cp /etc/nixos/hardware-configuration.nix .`
-3.Собрать систему
-```
-sudo nixos-rebuild switch --flake .#darkside_nb
+```bash
+git clone https://gitlab.com/dark_siders/nixosniri && cd nixosniri
 
 ```
-3. Применение конфигов
-Для применения конфигов используйте скрипт stow_configs.sh
+2. Username
+
+В flake.nix (раздел outputs):
+```
+username = "darkside";  # Имя пользователя меняется только тут
+```
+* При необходимости сменить hostname устройства на свой (по умолчанию - darkside-pc - PC / darkside-nb - Ноутбук)
+
+3. Hardware
+
+# ноутбук
+cd hosts/darkside_nb && sudo cp /etc/nixos/hardware-configuration.nix . && cd ../..
+
+# ПК
+cd hosts/darkside_pc && sudo cp /etc/nixos/hardware-configuration.nix . && cd ../..
+
+Кастомные диски из репы включены по умолчанию. На своей разметке в flake.nix у хоста укажи diskEnable = false.
+
+4. Сборка
+
+sudo nixos-rebuild switch --flake .#darkside_nb   # ноутбук
+sudo nixos-rebuild switch --flake .#darkside_pc   # ПК
+
+5. Конфиги (dotfiles)
+
+Symlink’и на репозиторий задаются в modules/home-manager/dotfiles.nix и появляются после switch.
+Проверка :
 
 ```
-./stow_configs.sh
-
+ls -la ~/.config/niri ~/.config/rofi ~/.config/noctalia
 ```
 
-<p align="right"><i>Maintained by darkside 🐾</i></p>
+Подробнее о дереве модулей: docs/structure.md [blocked] 
 
+Maintained by darkside 🐾
