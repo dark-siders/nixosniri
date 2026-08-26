@@ -43,7 +43,7 @@
 git clone https://gitlab.com/dark_siders/nixosniri && cd nixosniri
 
 ```
-2. Username
+### 2. Username
 
 В flake.nix (раздел outputs):
 ```
@@ -51,22 +51,27 @@ username = "darkside";  # Имя пользователя меняется то�
 ```
 * При необходимости сменить hostname устройства на свой (по умолчанию - darkside-pc - PC / darkside-nb - Ноутбук)
 
-3. Hardware
+### 3. Hardware
 
-# ноутбук
+# Ноутбук
+```
 cd hosts/darkside_nb && sudo cp /etc/nixos/hardware-configuration.nix . && cd ../..
+```
+
 
 # ПК
+```
 cd hosts/darkside_pc && sudo cp /etc/nixos/hardware-configuration.nix . && cd ../..
+```
 
-Кастомные диски из репы включены по умолчанию. На своей разметке в flake.nix у хоста укажи diskEnable = false.
+Кастомные диски из репы включены по умолчанию. На своей разметке в flake.nix у хоста укажи `diskEnable = false`.
 
-4. Сборка
+### 4. Сборка
 
-sudo nixos-rebuild switch --flake .#darkside_nb   # ноутбук
-sudo nixos-rebuild switch --flake .#darkside_pc   # ПК
+`sudo nixos-rebuild switch --flake .#darkside_nb`   # ноутбук
+`sudo nixos-rebuild switch --flake .#darkside_pc`   # ПК
 
-5. Конфиги (dotfiles)
+### 5. Конфиги (dotfiles)
 
 Symlink’и на репозиторий задаются в modules/home-manager/dotfiles.nix и появляются после switch.
 Проверка :
@@ -75,6 +80,6 @@ Symlink’и на репозиторий задаются в modules/home-manage
 ls -la ~/.config/niri ~/.config/rofi ~/.config/noctalia
 ```
 
-Подробнее о дереве модулей: docs/structure.md [blocked] 
+Подробнее о дереве модулей: [docs/structure.md](docs/structure.md)
 
 Maintained by darkside 🐾
