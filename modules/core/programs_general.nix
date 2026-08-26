@@ -49,7 +49,6 @@
     wireguard-tools # WG-Tools
     yt-dlp # Загрузка с ютаба
     ffmpeg #  Кодировщик, обычно для yt-dlp
-    stow # Симлинкер для управления дотами
     nh # Nix-Helper
     libmtp
     mtpfs

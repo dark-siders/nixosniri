@@ -92,7 +92,10 @@
           ./hosts/darkside_pc/modules/pc_soft.nix
           ./hosts/darkside_pc/modules/gaming.nix
         ];
+        # diskEnable = false;  # раскомментируй, если ставишь на чужой hardware
+
       };
+
 
       # Пример третьей машины (раскомментируй при необходимости):
       # work = mkHost {

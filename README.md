@@ -66,10 +66,10 @@ cd hosts/darkside_pc && sudo cp /etc/nixos/hardware-configuration.nix . && cd ..
 
 Кастомные диски из репы включены по умолчанию. На своей разметке в flake.nix у хоста укажи `diskEnable = false`.
 
-### 4. Сборка
+### 4. Сборка ( Временно потребуется git, хотя бы через nix-shell)
 
-`sudo nixos-rebuild switch --flake .#darkside_nb`   # ноутбук
-`sudo nixos-rebuild switch --flake .#darkside_pc`   # ПК
+`git add . && sudo nixos-rebuild switch --flake .#darkside_nb`   # ноутбук
+`git add . && sudo nixos-rebuild switch --flake .#darkside_pc`   # ПК
 
 ### 5. Конфиги (dotfiles)
 
