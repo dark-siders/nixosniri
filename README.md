@@ -80,6 +80,8 @@ Symlink’и на репозиторий задаются в modules/home-manage
 ls -la ~/.config/niri ~/.config/rofi ~/.config/noctalia
 ```
 
+Перед первой установкой ознакомьтесь с разделом [Troubleshoting](docs/troubleshoting.md)
+
 Подробнее о дереве модулей: [docs/structure.md](docs/structure.md)
 
 Maintained by darkside 🐾
