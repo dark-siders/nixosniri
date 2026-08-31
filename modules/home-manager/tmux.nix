@@ -20,7 +20,7 @@
     plugins = with pkgs.tmuxPlugins; [
       sensible
       {
-        # Используем catppuccin из стандартных пакетов nixpkgs
+        # Используем gruvbox из стандартных пакетов nixpkgs
         plugin = gruvbox;
         extraConfig = ''
           set -g @catppuccin_flavor 'frappe'

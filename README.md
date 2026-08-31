@@ -1,3 +1,9 @@
+
+---
+
+## `README.md`
+
+```markdown
 <p align="center">
   <img src="assets/screens/PC.png" width="100%" alt="Desktop Station">
   <img src="assets/screens/nb.png" width="45%" alt="Laptop Station">
@@ -19,6 +25,14 @@
 
 Чистая установка **NixOS** (Minimal ISO). Система собрана вручную «по кирпичикам», без готового DE. Софт и настройки — декларативно через Nix / Home-Manager.
 
+Конфиг **переносимый**: хосты описываются через `meta.nix`, подхватываются автоматически, GPU и диски включаются флагами — без правок `flake.nix` под каждую машину.
+
+**Что упрощает перенос на другое железо:**
+- новый хост = папка + `meta.nix` (flake править не нужно)
+- `gpuType` — intel / amd / nvidia / vm
+- `diskEnable` — свои диски или чужая разметка
+- username / hostname / timezone / locale — в одном файле на хост
+
 | | |
 |---|---|
 | **WM** | Niri (scrollable tiling) |
@@ -28,10 +42,12 @@
 | **Terminal** | Ghostty |
 | **Init** | systemd + Nix |
 
- * Цвета бара берутся из обоев.
+Цвета бара берутся из обоев.
 
-Автологин: `modules/core/userset.nix` 
-> Ориентир: **UEFI**. Профиль ПК заточен под **AMD**; ноутбук — отдельный хост с Intel.
+Автологин: `modules/core/userset.nix`  
+Ориентир: **UEFI**. GPU выбирается через `gpuType` в `meta.nix` (intel / amd / nvidia / vm).
+
+Хосты определяются **автоматически** по папкам в `hosts/` с файлом `meta.nix`.
 
 ---
 
@@ -41,47 +57,52 @@
 
 ```bash
 git clone https://gitlab.com/dark_siders/nixosniri && cd nixosniri
+```
 
+### 2. Username / hostname / GPU
+-  Всё задаётся в `hosts/<name>/meta.nix`:
+```nix
+{
+  hostName = "darkside-nb";    #hostname
+  userName = "darkside";       # имя пользователя
+  gpuType = "intel";           # intel | amd | nvidia | vm
+  role = "desktop";
+  timeZone = "Europe/Moscow";
+  defaultLocale = "ru_RU.UTF-8";
+  diskEnable = true;           # false — своя разметка / чужой hardware
+  system = "x86_64-linux";
+}
 ```
-### 2. Username
-
-В flake.nix (раздел outputs):
-```
-username = "darkside";  # Имя пользователя меняется только тут
-```
-* При необходимости сменить hostname устройства на свой (по умолчанию - darkside-pc - PC / darkside-nb - Ноутбук)
 
 ### 3. Hardware
 
+```
 # Ноутбук
-```
 cd hosts/darkside_nb && sudo cp /etc/nixos/hardware-configuration.nix . && cd ../..
-```
-
-
-# ПК
-```
+# Пк
 cd hosts/darkside_pc && sudo cp /etc/nixos/hardware-configuration.nix . && cd ../..
 ```
+- Кастомные диски из репы включаются через diskEnable в meta.nix (по умолчанию true)
+- На своей разметке поставь `diskEnable = false`
+ 
+### 4. Сборка  
 
-Кастомные диски из репы включены по умолчанию. На своей разметке в flake.nix у хоста укажи `diskEnable = false`.
-
-### 4. Сборка ( Временно потребуется git, хотя бы через nix-shell)
+- Временно потребуется git, хотя бы через nix-shell (`nix-shell -p git`) :
 
 `git add . && sudo nixos-rebuild switch --flake .#darkside_nb`   # ноутбук
 `git add . && sudo nixos-rebuild switch --flake .#darkside_pc`   # ПК
 
+- Имя после `#` = имя папки в `hosts/`
+
 ### 5. Конфиги (dotfiles)
 
-Symlink’и на репозиторий задаются в modules/home-manager/dotfiles.nix и появляются после switch.
+ - Symlink’и на репозиторий задаются в `modules/home-manager/dotfiles.nix` и появляются после switch.
 Проверка :
 
 ```
 ls -la ~/.config/niri ~/.config/rofi ~/.config/noctalia
 ```
 
-Перед первой установкой ознакомьтесь с разделом [Troubleshoting](docs/troubleshooting.md)
-
-Подробнее о дереве модулей: [docs/structure.md](docs/structure.md)
+Перед первой установкой настоятельно ознакомьтесь с разделом [Troubleshooting](docs/troubleshooting.md), а также изучите : [Структуру проекта](docs/structure.md)
 
 Maintained by darkside 🐾

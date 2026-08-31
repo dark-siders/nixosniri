@@ -20,6 +20,8 @@ nix.settings.experimental-features = ["nix-command" "flakes"];
 
 home-manager.backupFileExtension = ".bak";
 
+nix.settings.auto-optimise-store = true;
+
 system.stateVersion = "26.05";
 
 }

@@ -25,11 +25,7 @@
     dbi = "dbibackend";
     };
     
-
     
-
-
-
     initContent = ''
     # source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
     # # source ~/powerlevel10k/powerlevel10k.zsh-theme
@@ -41,19 +37,12 @@
     # Oh My Zsh
     oh-my-zsh = {
       enable = true;
-      # theme  = "powerlevel10k/powerlevel10k";
       plugins = [ "git" "docker" "z" "fzf" "history" ];
     };
 
       };
 
-
-     # source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
-
-
-  # Опционально: сделать Powerlevel10k доступным в системных пакетах
   home.packages = [
-    pkgs.zsh-powerlevel10k
     pkgs.lsd
     pkgs.yt-dlp
   ];

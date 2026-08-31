@@ -53,7 +53,7 @@
         "fontScale": 1,
         "frameRadius": 12,
         "frameThickness": 8,
-        "hideOnOverview": false,
+        "hideOnOverview": true,
         "marginHorizontal": 170,
         "marginVertical": 4,
         "middleClickAction": "none",

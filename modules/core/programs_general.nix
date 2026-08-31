@@ -36,7 +36,6 @@
     tree # Дерево директорий
     pass # Менедер паролей
     brightnessctl # Яркость на ноутбуке
-    yazi # Консольный проводник
     less # Просмотр текстовых файлов построчно
     gnupg # GPG Шифрование
     lsd # Продвинутый LS
@@ -66,10 +65,7 @@
     gnome-disk-utility # Утилита для работы с дисками
     telegram-desktop # Клиент телеги
     swayidle # Менеджер электропитания
-    swaylock
-    swaybg
     caffeine-ng
-    hyprlock # Экран блокировки
     nautilus # Файловый менеджер
     swaynotificationcenter # Демон уведомлений (swaync)
     networkmanagerapplet # Управление сетью
@@ -87,10 +83,7 @@
     obsidian # Продвинутый заметочник
     vlc # Медиа плеер
     anydesk # клиент andesk
-#    spotify # клиент спотифай
-    # syncthing # Синхронизатор файлов
     qbittorrent # Торрент клиент
-    v2rayn
 
     #--- Доп софт  ---
     kdePackages.kdeconnect-kde
@@ -117,7 +110,6 @@
     libGL 
     libva 
     libvdpau 
-    #libpulseaudio 
     mesa-demos 
     virtualgl 
    virtualglLib 
@@ -125,7 +117,7 @@
     vulkan-loader 
     vulkan-validation-layers 
 ##########
-    papers
+    
     obs-studio # OBS
     wf-recorder # Как замена OBS для записи экрана 
     qdiskinfo # Мониторинг состояния дисков
@@ -162,6 +154,5 @@
     gnome-themes-extra # настройки цветовой схемы
     gtk4 # Поддержка GTK-4 тем
     dconf-editor # Редактор настроек GTK
-    matugen
   ];
 }

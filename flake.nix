@@ -29,82 +29,71 @@
   };
 
   outputs = { self, nixpkgs, home-manager, stylix, nix-flatpak, ... }@inputs:
+
   let
-    # ── единственное место, где меняешь имя пользователя ──
-    username = "darkside";
+    lib = nixpkgs.lib;
 
-    system = "x86_64-linux";
+    # ── автообнаружение хостов ──
+    hostEntries = builtins.readDir ./hosts;
 
-    # Общие модули для всех машин
-    commonModules = [
-      ./configuration.nix
+    # игнорируем служебные папки, если появятся
+    ignoredHosts = [ "common" "generated" ];
 
-      nix-flatpak.nixosModules.nix-flatpak
-      home-manager.nixosModules.home-manager
-      stylix.nixosModules.stylix
+    hostNames = lib.filter (name:
+      hostEntries.${name} == "directory"
+      && !(lib.elem name ignoredHosts)
+      && builtins.pathExists ./hosts/${name}/meta.nix
+    ) (builtins.attrNames hostEntries);
 
-      {
-        home-manager = {
-          useGlobalPkgs = true;
-          useUserPackages = true;
-          extraSpecialArgs = { inherit username inputs; };
-          users.${username} = import ./home.nix;
-        };
-      }
-    ];
+    getMeta = name: import ./hosts/${name}/meta.nix;
 
-    # Хелпер, чтобы не дублировать nixosSystem
-    mkHost = { hostname, hostModules ? [], diskEnable ? true }:
+    mkHost = name:
+      let
+        meta = getMeta name;
+
+        username      = meta.userName or "darkside";
+        hostname      = meta.hostName or name;
+        diskEnable    = meta.diskEnable or true;
+        gpuType       = meta.gpuType or "amd";
+        role          = meta.role or "desktop";
+        timeZone      = meta.timeZone or "Europe/Moscow";
+        defaultLocale = meta.defaultLocale or "ru_RU.UTF-8";
+        system        = meta.system or "x86_64-linux";
+      in
       nixpkgs.lib.nixosSystem {
         inherit system;
-        specialArgs = { inherit inputs username; };
-        modules = commonModules ++ hostModules ++ [
-          {
-            # опциональный диск — больше не нужно комментировать строки в flake
-            my.disk.enable = diskEnable;
 
+        specialArgs = {
+          inherit inputs username gpuType role timeZone defaultLocale;
+        };
+
+        modules = [
+          # host-specific (hardware, disk, gaming...)
+          ./hosts/${name}
+
+          # общие
+          ./configuration.nix
+          ./modules/gpu_drivers          # ← выбор GPU по gpuType
+
+          nix-flatpak.nixosModules.nix-flatpak
+          home-manager.nixosModules.home-manager
+          stylix.nixosModules.stylix
+
+          {
+            my.disk.enable = diskEnable;
             networking.hostName = hostname;
+
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              extraSpecialArgs = { inherit username inputs; };
+              users.${username} = import ./home.nix;
+            };
           }
         ];
       };
   in
   {
-    nixosConfigurations = {
-
-      # ── Ноутбук ──
-      darkside_nb = mkHost {
-        hostname = "darkside-nb";
-        hostModules = [
-          ./hosts/darkside_nb/hardware-configuration.nix
-          ./hosts/darkside_nb/modules/disk_nb.nix
-          ./hosts/darkside_nb/modules/intel_graphics.nix
-        ];
-        # diskEnable = false;  # раскомментируй, если ставишь на чужой hardware
-      };
-
-      # ── ПК ──
-      darkside_pc = mkHost {
-        hostname = "darkside-pc";
-        hostModules = [
-          ./hosts/darkside_pc/hardware-configuration.nix
-          ./hosts/darkside_pc/modules/amd_graphics.nix
-          ./hosts/darkside_pc/modules/disk_pc.nix
-          ./hosts/darkside_pc/modules/pc_soft.nix
-          ./hosts/darkside_pc/modules/gaming.nix
-        ];
-        # diskEnable = false;  # раскомментируй, если ставишь на чужой hardware
-
-      };
-
-
-      # Пример третьей машины (раскомментируй при необходимости):
-      # work = mkHost {
-      #   hostname = "work";
-      #   hostModules = [
-      #     ./hosts/work/hardware-configuration.nix
-      #   ];
-      #   diskEnable = false;
-      # };
-    };
+    nixosConfigurations = lib.genAttrs hostNames mkHost;
   };
 }

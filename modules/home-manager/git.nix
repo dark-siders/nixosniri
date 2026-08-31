@@ -5,8 +5,8 @@
 programs.git = {
     enable = true;
     settings = {
-        user.name = "dark_siders";
-        user.email = "dark_siders@test.ru";
+        user.name = "Your Name";
+        user.email = "emails@test.ru";
         init.defaultBranch = "main";
     };
 

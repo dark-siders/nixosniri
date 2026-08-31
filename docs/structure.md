@@ -2,64 +2,119 @@
 
 ## Хосты
 
-| Flake attr     | Каталог              | Назначение        |
-|----------------|----------------------|-------------------|
-| `darkside_nb`  | `hosts/darkside_nb/` | Ноутбук (Intel)   |
-| `darkside_pc`  | `hosts/darkside_pc/` | ПК (AMD + gaming) |
+Хосты определяются **автоматически**: любая папка в `hosts/`, в которой есть `meta.nix`, становится конфигурацией flake.
 
-Общее:
+| Flake attr     | Каталог              | GPU (meta) | Назначение        |
+|----------------|----------------------|------------|-------------------|
+| `darkside_nb`  | `hosts/darkside_nb/` | intel      | Ноутбук           |
+| `darkside_pc`  | `hosts/darkside_pc/` | amd        | ПК      |
 
-- `configuration.nix` → `modules/`
-- Home-Manager: `home.nix` → `modules/home-manager/`
+Имя атрибута flake = **имя папки**.  
+Системный hostname берётся из `meta.hostName`.
+
+### `meta.nix`
+
+В каждом хосте лежит `hosts/<name>/meta.nix`:
+
+```nix
+{
+  hostName = "darkside-nb";       # networking.hostName
+  userName = "darkside";          # пользователь Home-Manager
+  gpuType = "intel";              # intel | amd | nvidia | vm
+  role = "desktop";               # desktop | server | vm
+  timeZone = "Europe/Moscow";
+  defaultLocale = "ru_RU.UTF-8";
+  diskEnable = true;              # false — чужой hardware / своя разметка
+  system = "x86_64-linux";
+}
+
+`flake.nix` читает этот файл и больше не требует ручного добавления хоста.
+
+## Содержимое хоста
+
+hosts/<name>/
+├── meta.nix
+├── hardware-configuration.nix
+├── default.nix              # imports host-specific модулей
+└── modules/                 # disk, gaming, pc_soft и т.п.
+
+### Общее :
+    - configuration.nix → modules/
+    - Home-Manager: home.nix → modules/home-manager/
+
+## GPU / драйверы
+- Драйверы выбираются по gpuType из meta.nix:
+
+```
+modules/gpu_drivers/        
+├── default.nix               # imports ./${gpuType}.nix
+├── intel.nix
+├── amd.nix
+├── nvidia.nix
+└── vm.nix
+```
+
+-  Менять GPU = править одну строку в `meta.nix`, без правок flake.
 
 ## Диски
-
-`hosts/*/disk_*.nix` (или `modules/disk_*.nix`) обернуты в:
-
+- hosts/*/modules/disk_*.nix обёрнуты в:
 ```nix
 options.my.disk.enable = lib.mkEnableOption "...";
 config = lib.mkIf config.my.disk.enable { ... };
 ```
+- Включается/выключается через diskEnable в meta.nix (не в flake).
 
-В flake.nix у хоста: diskEnable = true|false.
+## DOTFILES
+- `modules/home-manager/dotfiles.nix` создаёт out-of-store symlink’и:
+`~/.config/<app>  →  ~/nixosniri/<app>/.config/<app>`
 
-## Dotfiles
+Плюсы: правки руками, git — источник правды.
 
-`modules/home-manager/dotfiles.nix` создаёт out-of-store symlink’и:
-
-```
-~/.config/<app>  →  ~/nixosniri/<app>/.config/<app>
-```
-
-Плюсы: правки руками, git остаётся источником правды, без stow, который использовался ранее.
-Минус: путь клонов должен совпадать с `repo` в `dotfiles.nix` (по умолчанию ~/nixosniri).
+Минус: путь клона должен совпадать с `repo` в `dotfiles.nix` (по умолчанию ~/nixosniri).
 
 ## Модули system
 
-| Каталог | Примеры |
-|---------|---------|
-| `modules/core` | packages, fonts, user, locale |
-| `modules/desktop` | niri, stylix, portals |
-| `modules/hardware` | sound, bluetooth, printers |
-| `modules/services` | flatpak, virt, network helpers |
-| `modules/others` | winbox, xbox и т.п. |
+| Каталог               | Примеры                              |
+|-----------------------|--------------------------------------|
+| `modules/core`        | packages, fonts, user, locale        |
+| `modules/desktop`     | niri, stylix, portals                |
+| `modules/hardware`    | sound, bluetooth, printers           |
+| `modules/services`    | flatpak, virt, network helpers       |
+| `modules/others`      | winbox, xbox и т.п.                  |
+| `modules/gpu_drivers` | intel / amd / nvidia / vm по gpuType |
 
-## Добавление нового хоста
 
-1. `hosts/newhost/hardware-configuration.nix`
-2. В `flake.nix`:
+## Добавление нового хоста :
+1. Создай каталог: `mkdir -p hosts/newhost/modules`
+2. Скопируй hardware: `sudo cp /etc/nixos/hardware-configuration.nix hosts/newhost/`
+3. Создай hosts/newhost/meta.nix:
 
+```nix
+{
+  hostName = "newhost";
+  userName = "darkside";
+  gpuType = "amd";           # intel | amd | nvidia | vm
+  role = "desktop";
+  timeZone = "Europe/Moscow";
+  defaultLocale = "ru_RU.UTF-8";
+  diskEnable = false;        # обычно false на чужом железе
+  system = "x86_64-linux";
+}
 ```
-newhost = mkHost {
-  hostname = "newhost";
-  hostModules = [
-    ./hosts/newhost/hardware-configuration.nix
+4. Создай hosts/newhost/default.nix
+```nix
+{ ... }:
+{
+  imports = [
+    ./hardware-configuration.nix
+    # ./modules/disk_xxx.nix   # если нужны свои диски
   ];
-  diskEnable = false;
-};
-
+}
 ```
-3. `sudo nixos-rebuild switch --flake .#newhost`
-
-
+5. Проверь и собери:
+```nix
+nix flake show                    # должен появиться newhost
+sudo nixos-rebuild switch --flake .#newhost
+```
+- flake.nix править не нужно — хост подхватится автоматически.
 
