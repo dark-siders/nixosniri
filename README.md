@@ -1,9 +1,4 @@
 
----
-
-## `README.md`
-
-```markdown
 <p align="center">
   <img src="assets/screens/PC.png" width="100%" alt="Desktop Station">
   <img src="assets/screens/nb.png" width="45%" alt="Laptop Station">
