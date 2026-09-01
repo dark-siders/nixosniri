@@ -5,8 +5,11 @@
     ./hardware-configuration.nix
     ./modules/disk_pc.nix
     ./modules/pc_soft.nix
-    ./modules/gaming.nix
     ./modules/flatpak.nix
     ./modules/zshAliasses.nix
+    #---Опциональное
+    ./../../modules/optional/common.nix
+    ../../modules/optional/gaming.nix
   ];
+  my.autoLogin.enable = true;   # ← включаем автологин для себя
 }

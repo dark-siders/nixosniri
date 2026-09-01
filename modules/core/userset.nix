@@ -1,37 +1,35 @@
-{config, pkgs, username, ...}:
+{ config, pkgs, lib, username, ... }:
 
+let
+  cfg = config.my.autoLogin;
+in
 {
-    
-  # -- Настройки пользователя
- programs.zsh = {
-    enable = true;
-};
-
-  users.users.${username} = {
-    isNormalUser = true;
-    description = username;
-    extraGroups = [ "networkmanager" "wheel" "storage" "disk" "plugdev" "libvirtd" "kvm" "video" ];
-    packages = with pkgs; [];
-    shell = pkgs.zsh;  #Включение ZSH По умолчанию
-
+  options.my.autoLogin = {
+    enable = lib.mkEnableOption "Enable automatic login";
   };
 
-# АВТОЛОГИН
+  config = {
+    # -- Настройки пользователя
+    programs.zsh.enable = true;
 
-services.displayManager.sddm = {
-  enable = false;  
-  wayland.enable = true;
+    users.users.${username} = {
+      isNormalUser = true;
+      description = username;
+      extraGroups = [ "networkmanager" "wheel" "storage" "disk" "plugdev" "libvirtd" "kvm" "video" ];
+      shell = pkgs.zsh;
+    };
 
-};
+    users.groups.video = {};
 
+    # Автологин
+    services.displayManager.autoLogin = lib.mkIf cfg.enable {
+      enable = true;
+      user = username;
+    };
 
-
-#Автологин без Юзер манагера
-services.displayManager.autoLogin = {
-  enable = true; # false для включения логин менеджера
-  user = username;
-};
-
- users.groups.video = {};
-#Група видео для пользователя чтоб яркостью на ноуте управлять
+    services.displayManager.sddm = {
+      enable = false;
+      wayland.enable = true;
+    };
+  };
 }

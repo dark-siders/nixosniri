@@ -103,6 +103,11 @@ cd hosts/darkside_pc && sudo cp /etc/nixos/hardware-configuration.nix . && cd ..
 ### 5. Конфиги (dotfiles)
 
  - Symlink’и на репозиторий задаются в `modules/home-manager/dotfiles.nix` и появляются после switch.
+ - Если это не так — укажи свой путь в `home.nix`:
+
+```nix
+my.dotfiles.repoPath = "/home/user/projects/nixosniri";
+```
 Проверка :
 
 ```
@@ -110,5 +115,30 @@ ls -la ~/.config/niri ~/.config/rofi ~/.config/noctalia
 ```
 
 Перед первой установкой настоятельно ознакомьтесь с разделом [Troubleshooting](docs/troubleshooting.md), а также изучите : [Структуру проекта](docs/structure.md)
+
+#---ENGLISH Version----
+
+## Overview
+
+Declarative NixOS configuration with **Niri** (scrollable tiling WM), **Noctalia Shell**, **Stylix** (Gruvbox) and Home-Manager.
+
+### Key features
+- Multi-host support via `meta.nix` (no need to edit `flake.nix`)
+- Easy GPU switching (`intel` / `amd` / `nvidia` / `vm`)
+- Out-of-store symlinks for dotfiles (editable + git as source of truth)
+- Ready-to-use host template
+
+> [!WARNING]
+> NVIDIA support is experimental and untested.
+
+### Quick Start
+1. Clone the repo
+2. Copy `hosts/templates` → `hosts/yourhostname`
+3. Edit `meta.nix` (username, hostname, gpuType...)
+4. Copy your `hardware-configuration.nix`
+5. `sudo nixos-rebuild switch --flake .#yourhostname`
+
+See [Structure](docs/structure.md) and [Troubleshooting](docs/troubleshooting.md) for details.
+
 
 Maintained by darkside 🐾

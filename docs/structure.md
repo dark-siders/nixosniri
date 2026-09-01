@@ -70,9 +70,20 @@ config = lib.mkIf config.my.disk.enable { ... };
 - `modules/home-manager/dotfiles.nix` создаёт out-of-store symlink’и:
 `~/.config/<app>  →  ~/nixosniri/<app>/.config/<app>`
 
-Плюсы: правки руками, git — источник правды.
+`modules/home-manager/dotfiles.nix` создаёт out-of-store symlink’и:
 
-Минус: путь клона должен совпадать с `repo` в `dotfiles.nix` (по умолчанию ~/nixosniri).
+`~/.config/<app> → <repoPath>/<app>/.config/<app>`
+
+По умолчанию `repoPath = ~/nixosniri`.
+
+Если ты клонировал репозиторий в другое место — просто укажи свой путь в `home.nix`:
+
+```nix
+{
+  my.dotfiles.enable = true;
+  my.dotfiles.repoPath = "/home/твой_юзер/путь/до/nixosniri";
+}
+```
 
 ## Модули system
 
