@@ -85,9 +85,9 @@ config = lib.mkIf config.my.disk.enable { ... };
 
 
 ## Добавление нового хоста :
-1. Создай каталог: `mkdir -p hosts/newhost/modules`
-2. Скопируй hardware: `sudo cp /etc/nixos/hardware-configuration.nix hosts/newhost/`
-3. Создай hosts/newhost/meta.nix:
+1. Используй подготовленный шаблон `hosts/templates`
+2. Скопируй hardware: `sudo cp /etc/nixos/hardware-configuration.nix hosts/templates/`
+3. Измени шаблонный`hosts/templates/meta.nix` по своим предпочтениям  (hostname/username/timezone/locale):
 
 ```nix
 {
@@ -101,20 +101,20 @@ config = lib.mkIf config.my.disk.enable { ... };
   system = "x86_64-linux";
 }
 ```
-4. Создай hosts/newhost/default.nix
+4. Подключи свои диски по образцу `hosts/templates/default.nix` при необходимости
 ```nix
 { ... }:
 {
   imports = [
     ./hardware-configuration.nix
-    # ./modules/disk_xxx.nix   # если нужны свои диски
+    # ./modules/disks.nix   # если нужны свои диски
   ];
 }
 ```
 5. Проверь и собери:
 ```nix
-nix flake show                    # должен появиться newhost
-sudo nixos-rebuild switch --flake .#newhost
+nix flake show                    # должен появиться templates
+sudo nixos-rebuild switch --flake .#templates
 ```
 - flake.nix править не нужно — хост подхватится автоматически.
 

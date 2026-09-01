@@ -14,13 +14,12 @@
     packages = with pkgs; [];
     shell = pkgs.zsh;  #Включение ZSH По умолчанию
 
-
   };
 
 # АВТОЛОГИН
 
 services.displayManager.sddm = {
-  enable = false;
+  enable = false;  
   wayland.enable = true;
 
 };
@@ -29,7 +28,7 @@ services.displayManager.sddm = {
 
 #Автологин без Юзер манагера
 services.displayManager.autoLogin = {
-  enable = true;
+  enable = true; # false для включения логин менеджера
   user = username;
 };
 

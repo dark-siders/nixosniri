@@ -1,5 +1,4 @@
-{ config, pkgs, ... }:
-
+{ config, pkgs,inputs, ... }:
 {
   # 1. Разрешаем несвободные пакеты (для прошивки)
   nixpkgs.config.allowUnfree = true;
@@ -18,4 +17,9 @@
 
   # 5. Блэклист стандартного драйвера, чтобы он не "воровал" устройство
   boot.blacklistedKernelModules = [ "xpad" ];
+
+environment.systemPackages = with pkgs; [
+
+linuxKernel.packages.linux_zen.xone
+];
 }

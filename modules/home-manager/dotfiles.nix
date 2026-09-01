@@ -1,27 +1,40 @@
 { config, lib, ... }:
 
 let
-  # Путь к клону репозитория (поправь, если лежит не в ~/nixosniri)
-  repo = "${config.home.homeDirectory}/nixosniri";
+  cfg = config.my.dotfiles;
 in
 {
-  # ── Niri ──────────────────────────────────────────────
-  xdg.configFile."niri".source =
-    config.lib.file.mkOutOfStoreSymlink "${repo}/niri/.config/niri";
+  options.my.dotfiles = {
+    enable = lib.mkEnableOption "Out-of-store symlinks for niri/rofi/noctalia/starship configs";
 
-  # ── Rofi ──────────────────────────────────────────────
-  xdg.configFile."rofi".source =
-    config.lib.file.mkOutOfStoreSymlink "${repo}/rofi/.config/rofi";
+    repoPath = lib.mkOption {
+      type = lib.types.str;
+      default = "${config.home.homeDirectory}/nixosniri";
+      example = "/home/user/src/nixosniri";
+      description = ''
+        Абсолютный путь к клонированному репозиторию.
+        Используется для mkOutOfStoreSymlink, что позволяет вручную редактировать конфигурации,
+        сохраняя при этом Git в качестве источника истины.
+        '';
+    };
+  };
 
-  # ── Starship ──────────────────────────────────────────
-  xdg.configFile."starship".source =
-    config.lib.file.mkOutOfStoreSymlink "${repo}/starship/.config/starship";
+  config = lib.mkIf cfg.enable {
+    # ── Niri ──────────────────────────────────────────────
+    xdg.configFile."niri".source =
+      config.lib.file.mkOutOfStoreSymlink "${cfg.repoPath}/niri/.config/niri";
 
-  # ── Matugen ───────────────────────────────────────────
-  # xdg.configFile."matugen".source =
-  #   config.lib.file.mkOutOfStoreSymlink "${repo}/matugen/.config/matugen";
+    # ── Rofi ──────────────────────────────────────────────
+    xdg.configFile."rofi".source =
+      config.lib.file.mkOutOfStoreSymlink "${cfg.repoPath}/rofi/.config/rofi";
 
-  # ── Noctalia ────────────────────────────
-  xdg.configFile."noctalia".source =
-    config.lib.file.mkOutOfStoreSymlink "${repo}/noctalia/.config/noctalia";
+    # ── Starship ──────────────────────────────────────────
+    xdg.configFile."starship".source =
+      config.lib.file.mkOutOfStoreSymlink "${cfg.repoPath}/starship/.config/starship";
+
+    # ── Noctalia ──────────────────────────────────────────
+    xdg.configFile."noctalia".source =
+      config.lib.file.mkOutOfStoreSymlink "${cfg.repoPath}/noctalia/.config/noctalia";
+
+     };
 }

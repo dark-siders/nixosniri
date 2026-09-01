@@ -3,5 +3,7 @@
 {
   imports = [
     (./. + "/${gpuType}.nix")
+    ./programs.nix
+    
   ];
 }

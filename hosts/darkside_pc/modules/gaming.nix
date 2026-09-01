@@ -10,11 +10,5 @@ programs.steam.package = pkgs.steam.override {
 };
 programs.gamemode.enable=true;
 programs.gamescope.enable = true;
-###Port Proton ###
-environment.systemPackages = with pkgs; [
-mangohud
-protonup-ng
-];
-
 
 }

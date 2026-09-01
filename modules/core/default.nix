@@ -7,7 +7,7 @@
     ./gpg.nix
     ./locale.nix
     ./mirrors.nix
-    ./programs_general.nix
+    ./programs.nix
     ./swap.nix
     ./userset.nix
   ];

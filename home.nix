@@ -2,6 +2,9 @@
 
 {
 
+my.dotfiles.enable = true;
+# при необходимости:
+# my.dotfiles.repoPath = "/home/YourUser/nixosniri";
  imports = [
     ./modules/home-manager #default.nix
    ];

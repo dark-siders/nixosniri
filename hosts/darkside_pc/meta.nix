@@ -3,6 +3,8 @@
   userName = "darkside";
   gpuType = "amd";   # intel | amd | nvidia | vm
   role = "desktop";
-  diskEnable = true;
+  timeZone = "Europe/Moscow"; # Часовой пояс
+  defaultLocale = "ru_RU.UTF-8"; # Дефолтная локаль
+  diskEnable = true; # False на чужом компе
   system = "x86_64-linux";
 }

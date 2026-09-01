@@ -86,7 +86,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
-              extraSpecialArgs = { inherit username inputs; };
+              extraSpecialArgs = { inherit username inputs timeZone defaultLocale role; };
               users.${username} = import ./home.nix;
             };
           }
