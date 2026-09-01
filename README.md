@@ -42,6 +42,11 @@
 Автологин: `modules/core/userset.nix`  
 Ориентир: **UEFI**. GPU выбирается через `gpuType` в `meta.nix` (intel / amd / nvidia / vm).
 
+> [!WARNING] NVIDIA — НЕ ТЕСТИРОВАЛОСЬ!
+> Модуль `gpuType = "nvidia"` существует только как базовый шаблон.  
+> На реальном NVIDIA-железе возможны проблемы (особенно Wayland + Niri).
+
+
 Хосты определяются **автоматически** по папкам в `hosts/` с файлом `meta.nix`.
 
 ### Пример хоста

@@ -50,11 +50,13 @@ modules/gpu_drivers/
 ├── default.nix               # imports ./${gpuType}.nix
 ├── intel.nix
 ├── amd.nix
-├── nvidia.nix
+├── nvidia.nix           < **Эксперементально, не тестировалось**
 └── vm.nix
 ```
-
 -  Менять GPU = править одну строку в `meta.nix`, без правок flake.
+
+
+
 
 ## Диски
 - hosts/*/modules/disk_*.nix обёрнуты в:

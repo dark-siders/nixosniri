@@ -11,14 +11,9 @@
 
     # Список приложений
     packages = [
-      "com.thincast.client"
-      "com.github.tchx84.Flatseal"
-      "net.armatik.Kitsune"
-      "ru.linux_gaming.PortProton"
-      "runtime/org.freedesktop.Platform.VulkanLayer.gamescope/x86_64/25.08"
-      "com.mikrotik.WinBox"
-      # "org.qbittorrent.qBittorrent"
-    ];
+     "com.github.tchx84.Flatseal"
+          
+          ];
 
     overrides = {
       # Глобальные настройки для ВСЕХ Flatpak
@@ -38,17 +33,7 @@
         };
       };
 
-      # Настройки для Thincast
-      "com.thincast.client" = {
-        Context = {
-          device = [ "all" ];
-          sockets = [ "wayland" "x11" "fallback-x11" ];
-        };
-        Environment = { 
-          "LD_LIBRARY_PATH" = "/run/opengl-driver/lib";
-          "XDG_ACTIVATION_TOKEN"= "1";
-        };
-      };
+     
     };
   };
 

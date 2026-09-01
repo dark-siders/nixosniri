@@ -1,23 +1,19 @@
 { config, pkgs, lib, timeZone ? "Europe/Moscow", defaultLocale ? "ru_RU.UTF-8", ... }:
 
 {
+  time.timeZone = timeZone;
 
-#--- Часовой пояс ---
-# time.timeZone = "Europe/Moscow";
+  i18n.defaultLocale = defaultLocale;
 
-#--- Локализация ---
-  i18n.defaultLocale = "ru_RU.UTF-8";
   i18n.extraLocaleSettings = {
-    LC_ADDRESS = "ru_RU.UTF-8";
-    LC_IDENTIFICATION = "ru_RU.UTF-8";
-    LC_MEASUREMENT = "ru_RU.UTF-8";
-    LC_MONETARY = "ru_RU.UTF-8";
-    LC_NAME = "ru_RU.UTF-8";
-    LC_NUMERIC = "ru_RU.UTF-8";
-    LC_PAPER = "ru_RU.UTF-8";
-    LC_TELEPHONE = "ru_RU.UTF-8";
-    LC_TIME = "ru_RU.UTF-8";
+    LC_ADDRESS        = defaultLocale;
+    LC_IDENTIFICATION = defaultLocale;
+    LC_MEASUREMENT    = defaultLocale;
+    LC_MONETARY       = defaultLocale;
+    LC_NAME           = defaultLocale;
+    LC_NUMERIC        = defaultLocale;
+    LC_PAPER          = defaultLocale;
+    LC_TELEPHONE      = defaultLocale;
+    LC_TIME           = defaultLocale;
   };
-
 }
-
