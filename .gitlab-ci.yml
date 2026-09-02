@@ -11,7 +11,10 @@ flake-check:
     - nix --version
   script:
     - mkdir -p hosts/templates
-    - echo "{ config, pkgs, modulesPath, ... }: {}" > hosts/templates/hardware-configuration.nix
+    - |
+      cat << 'EOF' > hosts/templates/hardware-configuration.nix
+      { config, pkgs, modulesPath, ... }: {}
+      EOF
     - nix flake show --all-systems
     - nix flake check --no-build --all-systems
   rules:
