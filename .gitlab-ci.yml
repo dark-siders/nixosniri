@@ -13,7 +13,9 @@ flake-check:
     - mkdir -p hosts/templates
     - |
       cat << 'EOF' > hosts/templates/hardware-configuration.nix
-      { config, pkgs, modulesPath, ... }: {}
+      { config, pkgs, modulesPath, ... }: {
+        fileSystems."/" = { device = "/dev/disk/by-uuid/dummy"; fsType = "ext4"; };
+}
       EOF
     - git add -N hosts/templates/hardware-configuration.nix
     - nix flake show --all-systems
