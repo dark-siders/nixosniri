@@ -3,7 +3,10 @@
 {
   services.flatpak = {
     enable = true;
-    
+    restartOnFailure = {
+    enable = true;
+    restartDelay = "60s";
+  };
     # Репозитории
     remotes = [
       { name = "flathub"; location = "https://dl.flathub.org/repo/flathub.flatpakrepo"; }
