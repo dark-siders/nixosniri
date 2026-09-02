@@ -4,10 +4,9 @@
 
 Хосты определяются **автоматически**: любая папка в `hosts/`, в которой есть `meta.nix`, становится конфигурацией flake.
 
-| Flake attr     | Каталог              | GPU (meta) | Назначение        |
-|----------------|----------------------|------------|-------------------|
-| `darkside_nb`  | `hosts/darkside_nb/` | intel      | Ноутбук           |
-| `darkside_pc`  | `hosts/darkside_pc/` | amd        | ПК      |
+| Flake attr     | Каталог              | GPU (meta)       | Назначение                     |
+|----------------|----------------------|------------------|--------------------------------|
+| `templates`    | `hosts/templates/`   | intel,amd,nvidia | Шаблон (Выбор GPU  в meta.nix) |
 
 Имя атрибута flake = **имя папки**.  
 Системный hostname берётся из `meta.hostName`.
@@ -98,7 +97,7 @@ config = lib.mkIf config.my.disk.enable { ... };
 
 
 ## Добавление нового хоста :
-1. Используй подготовленный шаблон `hosts/templates`
+1. Используй подготовленный шаблон `hosts/templates` или скопируй директорию шаблона и сделай своё имя шаблона
 2. Скопируй hardware: `sudo cp /etc/nixos/hardware-configuration.nix hosts/templates/`
 3. Измени шаблонный`hosts/templates/meta.nix` по своим предпочтениям  (hostname/username/timezone/locale):
 

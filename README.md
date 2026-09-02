@@ -83,10 +83,7 @@ git clone https://gitlab.com/dark_siders/nixosniri && cd nixosniri
 ### 3. Hardware
 
 ```
-# Ноутбук
-cd hosts/darkside_nb && sudo cp /etc/nixos/hardware-configuration.nix . && cd ../..
-# Пк
-cd hosts/darkside_pc && sudo cp /etc/nixos/hardware-configuration.nix . && cd ../..
+cd hosts/templates && sudo cp /etc/nixos/hardware-configuration.nix . && cd ../..
 ```
 - Кастомные диски из репы включаются через diskEnable в meta.nix (по умолчанию true)
 - На своей разметке поставь `diskEnable = false`
@@ -95,8 +92,7 @@ cd hosts/darkside_pc && sudo cp /etc/nixos/hardware-configuration.nix . && cd ..
 
 - Временно потребуется git, хотя бы через nix-shell (`nix-shell -p git`) :
 
-`git add . && sudo nixos-rebuild switch --flake .#darkside_nb`   # ноутбук
-`git add . && sudo nixos-rebuild switch --flake .#darkside_pc`   # ПК
+`git add . && sudo nixos-rebuild switch --flake .#templates`
 
 - Имя после `#` = имя папки в `hosts/`
 

@@ -1,0 +1,37 @@
+# .gitlab-ci.yml
+stages:
+  - check
+
+variables:
+  # Включаем flakes и nix-command
+  NIX_CONFIG: "experimental-features = nix-command flakes"
+
+flake-check:
+  stage: check
+  image: nixos/nix:latest          # официальный образ с Nix
+  # или более свежий: nixpkgs/nix-flakes:latest
+
+  before_script:
+    - nix --version
+    # Можно добавить substituters, если хочешь быстрее
+    # - mkdir -p ~/.config/nix
+    # - echo "substituters = https://cache.nixos.org https://nix-community.cachix.org" >> ~/.config/nix/nix.conf
+
+  script:
+    - nix flake show --all-systems
+    - nix flake check --no-build --all-systems
+    # --no-build = только оценка, без реальной сборки (быстро и достаточно)
+    # --all-systems полезно, если вдруг появятся aarch64 и т.д.
+
+  # Запускать на все пуши и MR
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH   # можно убрать, если хочешь только main + MR
+
+  # Кэш nix store (очень рекомендуется)
+  cache:
+    key: nix-store
+    paths:
+      - /nix/store
+    policy: pull-push
