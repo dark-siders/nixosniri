@@ -15,6 +15,7 @@ flake-check:
       cat << 'EOF' > hosts/templates/hardware-configuration.nix
       { config, pkgs, modulesPath, ... }: {}
       EOF
+    - git add -N hosts/templates/hardware-configuration.nix
     - nix flake show --all-systems
     - nix flake check --no-build --all-systems
   rules:
