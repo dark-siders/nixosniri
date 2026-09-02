@@ -18,10 +18,12 @@ flake-check:
     # - echo "substituters = https://cache.nixos.org https://nix-community.cachix.org" >> ~/.config/nix/nix.conf
 
   script:
+    - echo "{ config, pkgs, modulesPath,... }: {}" > hosts/templates/hardware-configuration.nix
     - nix flake show --all-systems
     - nix flake check --no-build --all-systems
     # --no-build = только оценка, без реальной сборки (быстро и достаточно)
     # --all-systems полезно, если вдруг появятся aarch64 и т.д.
+    
 
   # Запускать на все пуши и MR
   rules:
