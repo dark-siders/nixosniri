@@ -32,6 +32,11 @@ unzip
 libnotify
 ghostty
 kitty
+gnumake
+gcc
+libmtp
+mtpfs
+
   ];
 
 }

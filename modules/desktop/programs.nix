@@ -7,8 +7,12 @@ noctalia-shell
 rofi
 firefox
 nautilus
+dconf-editor
 gnome-disk-utility
-grim 
+gnome-themes-extra
+gtk4
+grim
+gsettings-desktop-schemas
 slurp
 wl-clipboard
 cliphist 
@@ -20,6 +24,19 @@ nwg-look
 adw-gtk3
 gnome-tweaks
 xwayland 
-xwayland-satellite 
- ];
+xwayland-satellite
+xdg-utils
+wev
+setxkbmap
+libxcursor
+libxcb
+libxcb-cursor
+swaynotificationcenter
+#---For  Neovim Soft---
+pyright
+nodejs
+python313Packages.lsprotocol
+python313
+uv
+];
 }
