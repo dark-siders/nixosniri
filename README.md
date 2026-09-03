@@ -12,6 +12,7 @@
   <img src="https://img.shields.io/badge/WM-Niri-orange?style=flat-square" alt="Niri">
   <img src="https://img.shields.io/badge/Theme-Gruvbox-red?style=flat-square" alt="Theme">
   <img src="https://img.shields.io/gitlab/last-commit/dark_siders/nixosniri?style=flat-square&color=fabd2f&logo=git&logoColor=white" alt="Last Commit">
+  <a href="README_en.md"><img src="https://img.shields.io/badge/🇬🇧_English-blue?style=flat-square" alt="English"></a>
 </p>
 
 ---
@@ -54,6 +55,10 @@
  -  `diskEnable = false`
  - нейтральный `userName = "user"`
  - подробные комментарии в `meta.nix`
+
+
+# Flatpak
+- Flatpak приложения по-умолчанию отсутствуют, если они необходимы - Вносите списком в `modules/services/flatpak.nix`, а затем пересобирайте систему
 
 ---
 
@@ -112,29 +117,6 @@ ls -la ~/.config/niri ~/.config/rofi ~/.config/noctalia
 
 Перед первой установкой настоятельно ознакомьтесь с разделом [Troubleshooting](docs/troubleshooting.md), а также изучите : [Структуру проекта](docs/structure.md)
 
-#---ENGLISH Version----
-
-## Overview
-
-Declarative NixOS configuration with **Niri** (scrollable tiling WM), **Noctalia Shell**, **Stylix** (Gruvbox) and Home-Manager.
-
-### Key features
-- Multi-host support via `meta.nix` (no need to edit `flake.nix`)
-- Easy GPU switching (`intel` / `amd` / `nvidia` / `vm`)
-- Out-of-store symlinks for dotfiles (editable + git as source of truth)
-- Ready-to-use host template
-
-> [!WARNING]
-> NVIDIA support is experimental and untested.
-
-### Quick Start
-1. Clone the repo
-2. Copy `hosts/templates` → `hosts/yourhostname`
-3. Edit `meta.nix` (username, hostname, gpuType...)
-4. Copy your `hardware-configuration.nix`
-5. `sudo nixos-rebuild switch --flake .#yourhostname`
-
-See [Structure](docs/structure.md) and [Troubleshooting](docs/troubleshooting.md) for details.
-
+---
 
 Maintained by darkside 🐾

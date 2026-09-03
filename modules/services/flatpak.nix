@@ -14,7 +14,7 @@
 
     # Список приложений
     packages = [
-     "com.github.tchx84.Flatseal"
+     # "com.github.tchx84.Flatseal"
           
           ];
 

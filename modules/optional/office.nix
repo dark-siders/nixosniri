@@ -8,5 +8,6 @@
     remmina
     chromium
     kdePackages.kdeconnect-kde
+    opencode
   ];
 }
