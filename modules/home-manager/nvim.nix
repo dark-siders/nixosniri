@@ -31,7 +31,6 @@
       pkgs.vimPlugins.nvim-comment
       pkgs.vimPlugins.toggleterm-nvim
       pkgs.vimPlugins.auto-save-nvim
-      pkgs.vimPlugins.null-ls-nvim
       pkgs.vimPlugins.markdown-preview-nvim
       pkgs.vimPlugins.mason-nvim
       pkgs.vimPlugins.lsp-progress-nvim

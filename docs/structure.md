@@ -25,6 +25,8 @@
   defaultLocale = "ru_RU.UTF-8";
   diskEnable = true;              # false — чужой hardware / своя разметка
   system = "x86_64-linux";
+  gitName = "Dark_Siders";        # Git user.name (заглушка в шаблоне)
+  gitEmail = "dark_siders@noreply.gitlab.com"; # Git user.email
 }
 
 `flake.nix` читает этот файл и больше не требует ручного добавления хоста.
@@ -111,6 +113,8 @@ config = lib.mkIf config.my.disk.enable { ... };
   defaultLocale = "ru_RU.UTF-8";
   diskEnable = false;        # обычно false на чужом железе
   system = "x86_64-linux";
+  gitName = "user";          # Git user.name (заглушка)
+  gitEmail = "user@test.com"; # Git user.email (заглушка)
 }
 ```
 4. Подключи свои диски по образцу `hosts/templates/default.nix` при необходимости

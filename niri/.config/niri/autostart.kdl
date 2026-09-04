@@ -1,5 +1,4 @@
 spawn-at-startup "noctalia-shell"
-spawn-at-startup "/run/current-system/sw/libeexec/polkit-gnome-authentication-agent-1"
 spawn-at-startup "nm-applet"
 spawn-at-startup "blueman"
 spawn-at-startup "blueman-applet"
@@ -14,8 +13,6 @@ spawn-at-startup "systemctl" "--user" "stop" "xdg-desktop-portal" "xdg-desktop-p
 spawn-at-startup "systemctl" "--user" "start" "xdg-desktop-portal"
 
 
-spawn-at-startup "hypridle"
-spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "caffeine"
 spawn-at-startup "swayidle" "-w" \
     "timeout" "300" "niri msg action power-off-monitors && noctalia-shell ipc call lockScreen lock"

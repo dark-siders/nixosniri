@@ -7,6 +7,28 @@
     vlc
   ];
 
+  xdg.desktopEntries.nvim-terminal = {
+    name = "Neovim (Terminal)";
+    exec = "ghostty -e nvim %F";
+    terminal = false;
+    mimeType = [
+      "text/plain"
+      "text/markdown"
+      "text/x-shellscript"
+      "application/x-shellscript"
+      "text/x-python"
+      "text/x-c"
+      "text/x-c++"
+      "text/css"
+      "text/html"
+      "application/json"
+      "application/x-yaml"
+      "application/toml"
+      "application/xml"
+      "application/x-nix"
+    ];
+  };
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
@@ -29,19 +51,20 @@
       "video/quicktime"   = [ "mpv.desktop" ]; # .mov
       "video/webm"        = [ "mpv.desktop" ];
   # Текстовые файлы и исходный код -> Neovim
-      "text/plain"               = [ "nvim.desktop" ];
-      "text/markdown"            = [ "nvim.desktop" ];
-      "text/x-shellscript"       = [ "nvim.desktop" ]; # .sh / bash scripts
-      "text/x-python"            = [ "nvim.desktop" ];
-      "text/x-c"                 = [ "nvim.desktop" ];
-      "text/x-c++"               = [ "nvim.desktop" ];
-      "text/css"                 = [ "nvim.desktop" ];
-      "text/html"                = [ "nvim.desktop" ];
-      "application/json"         = [ "nvim.desktop" ];
-      "application/x-yaml"       = [ "nvim.desktop" ];
-      "application/toml"         = [ "nvim.desktop" ];
-      "application/xml"          = [ "nvim.desktop" ];
-      "application/x-nix"        = [ "nvim.desktop" ]; # .nix файлы
+      "text/plain"               = [ "nvim-terminal.desktop" ];
+      "text/markdown"            = [ "nvim-terminal.desktop" ];
+      "text/x-shellscript"       = [ "nvim-terminal.desktop" ]; # .sh / bash scripts
+      "application/x-shellscript" = [ "nvim-terminal.desktop" ];
+      "text/x-python"            = [ "nvim-terminal.desktop" ];
+      "text/x-c"                 = [ "nvim-terminal.desktop" ];
+      "text/x-c++"               = [ "nvim-terminal.desktop" ];
+      "text/css"                 = [ "nvim-terminal.desktop" ];
+      "text/html"                = [ "nvim-terminal.desktop" ];
+      "application/json"         = [ "nvim-terminal.desktop" ];
+      "application/x-yaml"       = [ "nvim-terminal.desktop" ];
+      "application/toml"         = [ "nvim-terminal.desktop" ];
+      "application/xml"          = [ "nvim-terminal.desktop" ];
+      "application/x-nix"        = [ "nvim-terminal.desktop" ]; # .nix файлы
 
 
     # Аудио -> Amberol

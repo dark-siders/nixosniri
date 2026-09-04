@@ -7,4 +7,6 @@
   defaultLocale = "ru_RU.UTF-8"; # Дефолтная локаль
   diskEnable = true;          # false — если чужой hardware / своя разметка
   system = "x86_64-linux";
+  gitName = "Dark_Siders";
+  gitEmail = "dark_siders@noreply.gitlab.com";
 }

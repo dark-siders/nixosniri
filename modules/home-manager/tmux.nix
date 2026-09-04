@@ -19,14 +19,7 @@
 
     plugins = with pkgs.tmuxPlugins; [
       sensible
-      {
-        # Используем gruvbox из стандартных пакетов nixpkgs
-        plugin = gruvbox;
-        extraConfig = ''
-          set -g @catppuccin_flavor 'frappe'
-          set -g @catppuccin_window_tabs_enabled on # Пример опции для версии от dreamsofcode
-        '';
-      }
+      gruvbox
     ];
   };
 }

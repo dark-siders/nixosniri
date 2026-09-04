@@ -59,6 +59,8 @@
         timeZone      = meta.timeZone or "Europe/Moscow";
         defaultLocale = meta.defaultLocale or "ru_RU.UTF-8";
         system        = meta.system or "x86_64-linux";
+        gitName       = meta.gitName or "user";
+        gitEmail      = meta.gitEmail or "user@test.com";
       in
       nixpkgs.lib.nixosSystem {
         inherit system;
@@ -86,7 +88,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
-              extraSpecialArgs = { inherit username inputs timeZone defaultLocale role; };
+              extraSpecialArgs = { inherit username inputs timeZone defaultLocale role gitName gitEmail; };
               users.${username} = import ./home.nix;
             };
           }

@@ -7,4 +7,6 @@
   defaultLocale = "ru_RU.UTF-8"; # Дефолтная локаль
   diskEnable = false;          # false — если чужой hardware / своя разметка
   system = "x86_64-linux"; # Архитектура системы
+  gitName = "user";        # Git: имя пользователя (заглушка)
+  gitEmail = "user@test.com"; # Git: email (заглушка)
 }

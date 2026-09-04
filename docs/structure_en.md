@@ -25,6 +25,8 @@ Every host has `hosts/<name>/meta.nix`:
   defaultLocale = "ru_RU.UTF-8";
   diskEnable = true;              # false — foreign hardware / own partitioning
   system = "x86_64-linux";
+  gitName = "Dark_Siders";        # Git user.name (placeholder in template)
+  gitEmail = "dark_siders@noreply.gitlab.com"; # Git user.email
 }
 ```
 
@@ -108,6 +110,8 @@ If you cloned the repository somewhere else — just set your own path in `home.
   defaultLocale = "ru_RU.UTF-8";
   diskEnable = false;        # usually false on foreign hardware
   system = "x86_64-linux";
+  gitName = "user";          # Git user.name (placeholder)
+  gitEmail = "user@test.com"; # Git user.email (placeholder)
 }
 ```
 4. Connect your disks following the example of `hosts/templates/default.nix` if needed:
