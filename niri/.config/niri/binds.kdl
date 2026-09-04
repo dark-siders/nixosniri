@@ -110,8 +110,8 @@ Mod+Shift+Left  { focus-monitor-left; }
     Alt+Print { screenshot-window; }
     
     // Снимок всего экрана
-    Mod+Print { spawn "grim" "screenshot.png"; }
+    Mod+Print { spawn "sh" "-c" "FILE=\"/tmp/screenshot.png\" && grim \"$FILE\" && notify-send -i \"$FILE\" \"Скриншот\" \"Сохранён в $FILE\" -t 5000 && wl-copy < \"$FILE\" && rm -f \"$FILE\""; }
     // Выбор области (требуются grim и slurp)
-    Mod+XF86AudioMute { spawn "sh" "-c" "grim -g \"$(slurp)\" - | wl-copy"; }
+    Mod+XF86AudioMute { spawn "sh" "-c" "FILE=\"/tmp/screenshot.png\" && grim -g \"$(slurp)\" \"$FILE\" && notify-send -i \"$FILE\" \"Скриншот\" \"Область скопирована в буфер обмена\" -t 5000 && wl-copy < \"$FILE\" && rm -f \"$FILE\""; }
 
 }
