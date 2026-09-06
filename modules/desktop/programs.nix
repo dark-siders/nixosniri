@@ -23,6 +23,8 @@ power-profiles-daemon
 nwg-look 
 adw-gtk3
 gnome-tweaks
+qt6Packages.qt6ct
+kdePackages.qtstyleplugin-kvantum
 xwayland 
 xwayland-satellite
 xdg-utils

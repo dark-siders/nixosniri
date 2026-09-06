@@ -16,6 +16,7 @@
       shellAliases = {
         nrt = "sudo nixos-rebuild test";
         nrs = "sudo nixos-rebuild switch";
+        nrb = "sudo nixos-rebuild boot";
         record = "wf-recorder --audio --file=recording_with_audio.mp4";
         cls = "clear";
         ls  = "lsd";
