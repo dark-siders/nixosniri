@@ -40,7 +40,7 @@
 
 Цвета бара берутся из обоев.
 
-Автологин: `modules/core/userset.nix`  
+Автологин: `<Host>/default.nix`  
 Ориентир: **UEFI**. GPU выбирается через `gpuType` в `meta.nix` (intel / amd / nvidia / vm).
 
 > [!WARNING] NVIDIA — НЕ ТЕСТИРОВАЛОСЬ!

@@ -40,7 +40,7 @@ The config is **portable**: hosts are described via `meta.nix` and picked up aut
 
 Bar colors are taken from the wallpaper.
 
-Autologin: `modules/core/userset.nix`  
+Autologin: `<Host>/default.nix`  
 Target: **UEFI**. GPU is selected via `gpuType` in `meta.nix` (intel / amd / nvidia / vm).
 
 > [!WARNING] NVIDIA — NOT TESTED!

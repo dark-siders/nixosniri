@@ -1,0 +1,99 @@
+config_version = 14
+
+[location]
+address = "moscow"
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@Virtual-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 985.0
+    cy = 926.0
+    output = "DP-1"
+    placement_height = 1108.0
+    placement_width = 1969.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_variant"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@Virtual-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "Virtual-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@Virtual-1".settings]
+        background_color = "surface_variant"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[plugins]
+enabled = [ "icefish/phone-connect", "andrewdems/vpn-manager" ]
+
+[shell.panel]
+control_center_placement = "attached"
+control_center_position = "auto"
+shadow = false
+transparency_mode = "soft"
+
+[theme]
+builtin = "Noctalia"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+[wallpaper]
+directory = "/home/darkside/darkside_wallpapers"
+fill_mode = "crop"
+
+    [wallpaper.default]
+    path = "/home/darkside/darkside_wallpapers/wall.jpg"
+
+    [wallpaper.last]
+    path = "/home/darkside/darkside_wallpapers/wall.jpg"
+
+    [wallpaper.monitors.DP-1]
+    path = "/home/darkside/darkside_wallpapers/wall.jpg"
+
+    [wallpaper.monitors.Virtual-1]
+    path = "~/Загрузки/wallhaven-jev6lp.png"

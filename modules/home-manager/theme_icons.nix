@@ -5,6 +5,7 @@
   home.packages = with pkgs; [
     capitaine-cursors
     gruvbox-plus-icons
+    gruvbox-dark-icons-gtk
   ];
 
   home.sessionVariables = {

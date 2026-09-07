@@ -3,7 +3,7 @@
 
 environment.systemPackages = with pkgs; [
 niri 
-noctalia-shell
+noctalia
 rofi
 firefox
 nautilus

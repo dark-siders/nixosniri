@@ -1,0 +1,79 @@
+[bar.default]
+position = "top"
+thickness = 34
+background_opacity = 0.0
+capsule = true
+capsule_fill = "surface_variant"
+capsule_radius = 8.0
+capsule_thickness = 0.8
+border_width = 0.0
+radius = 12
+margin_edge = 4
+margin_ends = 170
+widget_spacing = 6
+font_scale = 1.0
+auto_hide = false
+smart_auto_hide = false
+show_on_workspace_switch = true
+reserve_space = true
+start = [ "workspaces", "active_window", "media" ]
+center = [ "clock", "battery", "power_profile", "brightness", "weather", "cpu", "temp", "ram" ]
+end = [ "tray", "notifications", "volume", "keyboard_layout", "vpn", "clipboard", "phone", "settings", "control-center", "session" ]
+
+[widget.clock]
+format = "{:%H:%M %a, %b %d}"
+
+[widget.workspaces]
+style = "regular"
+show_labels = true
+label_source = "id"
+labels_only_when_occupied = true
+focused_color = "primary"
+occupied_color = "secondary"
+empty_color = "secondary"
+pill_scale = 1.0
+hide_when_empty = false
+
+[widget.active_window]
+max_length = 145.0
+min_length = 80.0
+
+[widget.media]
+max_length = 145.0
+min_length = 80.0
+
+[widget.vpn]
+type = "andrewdems/vpn-manager:bar"
+icon_color = "primary"
+
+[widget.phone]
+type = "icefish/phone-connect:bar"
+
+[widget.power_profile]
+icon_color = "tertiary"
+
+[widget.weather]
+icon_color = "error"
+
+[widget.notifications]
+color = "primary"
+
+[widget.settings]
+icon_color = "primary"
+
+[widget.session]
+icon_color = "error"
+
+[shell.panel]
+launcher_placement = "attached"
+launcher_position = "auto"
+clipboard_placement = "attached"
+clipboard_position = "auto"
+control_center_placement = "attached"
+control_center_position = "auto"
+session_placement = "attached"
+session_position = "auto"
+open_near_click_launcher = true
+open_near_click_clipboard = true
+open_near_click_control_center = true
+open_near_click_session = true

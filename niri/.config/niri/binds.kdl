@@ -6,11 +6,11 @@
     Mod+RETURN hotkey-overlay-title="Открыть терминал: ghostty" { spawn "ghostty"; }
     Mod+D hotkey-overlay-title="Запустить приложение: rofi" { spawn-sh "rofi -show drun -theme $HOME/.config/rofi/rofi.rasi" ;}
     // Super+Shift+L hotkey-overlay-title="Заблокировать экран: swaylock" { spawn-sh "swaylock -C ~/.config/swaylock/swaylock"; }
-    Super+Shift+L hotkey-overlay-title="Заблокировать экран: swaylock" { spawn-sh "noctalia-shell ipc call lockScreen lock"; }
+    Super+Shift+L hotkey-overlay-title="Заблокировать экран: swaylock" { spawn "noctalia" "msg" "session" "lock"; }
 //keybinds Apps
 Mod+O {spawn-sh "obsidian";}
 Mod+N {spawn-sh "nautilus";}
-Mod+W {spawn-sh "noctalia-shell ipc call wallpaper toggle";}
+Mod+W {spawn "noctalia" "msg" "panel-toggle" "wallpaper";}
     //Sound
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
