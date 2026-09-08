@@ -9,4 +9,5 @@
   system = "x86_64-linux";
   gitName = "Dark_Siders";
   gitEmail = "dark_siders@noreply.gitlab.com";
+  portprotonEnable = true; # PortProtonQt из глобального flake-входа
 }

@@ -26,9 +26,14 @@
       url = "github:tinted-theming/schemes";
       flake = false;
     };
+
+    portproton = {
+      url = "gitlab:dark_siders/portprotonqt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, stylix, nix-flatpak, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, stylix, nix-flatpak, portproton, ... }@inputs:
 
   let
     lib = nixpkgs.lib;
@@ -61,12 +66,13 @@
         system        = meta.system or "x86_64-linux";
         gitName       = meta.gitName or "user";
         gitEmail      = meta.gitEmail or "user@test.com";
+        portprotonEnable = meta.portprotonEnable or false;
       in
       nixpkgs.lib.nixosSystem {
         inherit system;
 
         specialArgs = {
-          inherit inputs username gpuType role timeZone defaultLocale;
+          inherit inputs username gpuType role timeZone defaultLocale portprotonEnable;
         };
 
         modules = [
