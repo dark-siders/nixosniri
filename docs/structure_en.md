@@ -27,6 +27,7 @@ Every host has `hosts/<name>/meta.nix`:
   system = "x86_64-linux";
   gitName = "Dark_Siders";        # Git user.name (placeholder in template)
   gitEmail = "dark_siders@noreply.gitlab.com"; # Git user.email
+  portprotonEnable = false;       # enable PortProtonQt (disabled by default)
 }
 ```
 
@@ -84,6 +85,34 @@ If you cloned the repository somewhere else — just set your own path in `home.
 }
 ```
 
+## PortProtonQt
+
+A **PortProtonQt** GUI (PySide6) for PortProton/Steam/GOG ported to Nix by the author.
+It is wired in as a separate flake input and, when enabled, lands in `environment.systemPackages`.
+
+- **Package:** separate repository [portprotonqt-nix](https://gitlab.com/dark_siders/portprotonqt-nix) (`gitlab:dark_siders/portprotonqt-nix`).
+- **Input:** `portproton` in `flake.nix`, `nixpkgs.follows = "nixpkgs"`.
+- **Module:** `modules/others/portproton.nix` (imported from `modules/others/default.nix`):
+
+```nix
+{ lib, inputs, portprotonEnable, ... }:
+{
+  environment.systemPackages =
+    lib.mkIf portprotonEnable [
+      inputs.portproton.packages.x86_64-linux.portprotonqt
+    ];
+}
+```
+
+- **Enabling on a host:** `portprotonEnable = true;` in `hosts/<name>/meta.nix` (default is `false`), no flake edits needed.
+- **Status:** enabled on `darkside_pc`, disabled on `darkside_nb` and in the `templates` template.
+- **Local testing of package changes (before push):**
+
+```bash
+sudo nixos-rebuild switch --flake .#<host> \
+  --override-input portproton ~/portprotonqt-nix
+```
+
 ## System modules
 
 | Directory            | Examples                              |
@@ -92,7 +121,7 @@ If you cloned the repository somewhere else — just set your own path in `home.
 | `modules/desktop`    | niri, stylix, portals                 |
 | `modules/hardware`   | sound, bluetooth, printers            |
 | `modules/services`   | flatpak, virt, network helpers        |
-| `modules/others`     | winbox, xbox etc.                     |
+| `modules/others`     | portproton, winbox, xbox etc.        |
 | `modules/gpu_drivers`| intel / amd / nvidia / vm by `gpuType`|
 
 ## Adding a new host:
@@ -112,6 +141,7 @@ If you cloned the repository somewhere else — just set your own path in `home.
   system = "x86_64-linux";
   gitName = "user";          # Git user.name (placeholder)
   gitEmail = "user@test.com"; # Git user.email (placeholder)
+  portprotonEnable = false; # enable PortProtonQt (disabled by default)
 }
 ```
 4. Connect your disks following the example of `hosts/templates/default.nix` if needed:

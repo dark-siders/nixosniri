@@ -57,6 +57,19 @@
  - подробные комментарии в `meta.nix`
 
 
+## PortProtonQt
+
+**PortProtonQt** — современный GUI (PySide6) для запуска игр через PortProton,
+Steam, Epic Games Store и GOG. Автор портировал его на Nix в отдельном
+репозитории [portprotonqt-nix](https://gitlab.com/dark_siders/portprotonqt-nix)
+и подключил сюда flake-входом.
+
+- **Вход:** `portproton` в `flake.nix` (`gitlab:dark_siders/portprotonqt-nix`).
+- **Модуль:** `modules/others/portproton.nix` — добавляет пакет в `environment.systemPackages` через `mkIf`.
+- **Включение:** `portprotonEnable = true;` в `hosts/<name>/meta.nix` (по умолчанию `false`).
+- **Статус:** включён на ПК (`darkside_pc`), выключен на ноутбуке и в шаблоне.
+
+
 # Flatpak
 - Flatpak приложения по-умолчанию отсутствуют, если они необходимы - Вносите списком в `modules/services/flatpak.nix`, а затем пересобирайте систему
 
@@ -82,6 +95,7 @@ git clone https://gitlab.com/dark_siders/nixosniri && cd nixosniri
   defaultLocale = "ru_RU.UTF-8";
   diskEnable = true;           # false — своя разметка / чужой hardware
   system = "x86_64-linux";
+  portprotonEnable = false;    # включить PortProtonQt (портированный на Nix) — по умолчанию false
 }
 ```
 

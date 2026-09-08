@@ -27,6 +27,7 @@
   system = "x86_64-linux";
   gitName = "Dark_Siders";        # Git user.name (заглушка в шаблоне)
   gitEmail = "dark_siders@noreply.gitlab.com"; # Git user.email
+  portprotonEnable = false;       # включить PortProtonQt (по умолчанию выключен)
 }
 
 `flake.nix` читает этот файл и больше не требует ручного добавления хоста.
@@ -86,6 +87,34 @@ config = lib.mkIf config.my.disk.enable { ... };
 }
 ```
 
+## PortProtonQt
+
+Портированный автором на Nix GUI **PortProtonQt** (PySide6) для PortProton/Steam/GOG.
+Подключён как отдельный flake-вход и во включённом состоянии попадает в `environment.systemPackages`.
+
+- **Пакет:** отдельный репозиторий [portprotonqt-nix](https://gitlab.com/dark_siders/portprotonqt-nix) (`gitlab:dark_siders/portprotonqt-nix`).
+- **Вход:** `portproton` в `flake.nix`, `nixpkgs.follows = "nixpkgs"`.
+- **Модуль:** `modules/others/portproton.nix` (импортируется из `modules/others/default.nix`):
+
+```nix
+{ lib, inputs, portprotonEnable, ... }:
+{
+  environment.systemPackages =
+    lib.mkIf portprotonEnable [
+      inputs.portproton.packages.x86_64-linux.portprotonqt
+    ];
+}
+```
+
+- **Включение на хосте:** `portprotonEnable = true;` в `hosts/<name>/meta.nix` (по умолчанию `false`), правки flake не нужны.
+- **Статус:** включён на `darkside_pc`, выключен на `darkside_nb` и в шаблоне `templates`.
+- **Локальный тест правок пакета (до пуша):**
+
+```bash
+sudo nixos-rebuild switch --flake .#<host> \
+  --override-input portproton ~/portprotonqt-nix
+```
+
 ## Модули system
 
 | Каталог               | Примеры                              |
@@ -94,7 +123,7 @@ config = lib.mkIf config.my.disk.enable { ... };
 | `modules/desktop`     | niri, stylix, portals                |
 | `modules/hardware`    | sound, bluetooth, printers           |
 | `modules/services`    | flatpak, virt, network helpers       |
-| `modules/others`      | winbox, xbox и т.п.                  |
+| `modules/others`      | portproton, winbox, xbox и т.п.      |
 | `modules/gpu_drivers` | intel / amd / nvidia / vm по gpuType |
 
 
@@ -115,6 +144,7 @@ config = lib.mkIf config.my.disk.enable { ... };
   system = "x86_64-linux";
   gitName = "user";          # Git user.name (заглушка)
   gitEmail = "user@test.com"; # Git user.email (заглушка)
+  portprotonEnable = false; # включить PortProtonQt (по умолчанию выключен)
 }
 ```
 4. Подключи свои диски по образцу `hosts/templates/default.nix` при необходимости

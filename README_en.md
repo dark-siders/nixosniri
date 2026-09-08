@@ -55,6 +55,18 @@ There is a ready-made template in the repo at `hosts/templates/`:
  - neutral `userName = "user"`
  - detailed comments in `meta.nix`
 
+## PortProtonQt
+
+**PortProtonQt** — a modern GUI (PySide6) for launching games via PortProton,
+Steam, Epic Games Store and GOG. The author ported it to Nix in a separate
+repository [portprotonqt-nix](https://gitlab.com/dark_siders/portprotonqt-nix)
+and wired it in as a flake input.
+
+- **Input:** `portproton` in `flake.nix` (`gitlab:dark_siders/portprotonqt-nix`).
+- **Module:** `modules/others/portproton.nix` — adds the package to `environment.systemPackages` via `mkIf`.
+- **Enable:** `portprotonEnable = true;` in `hosts/<name>/meta.nix` (default is `false`).
+- **Status:** enabled on the PC (`darkside_pc`), disabled on the laptop and in the template.
+
 # Flatpak
 - Flatpak applications are absent by default; if you need them, add them to the list in `modules/services/flatpak.nix` and then rebuild the system.
 
@@ -80,6 +92,7 @@ git clone https://gitlab.com/dark_siders/nixosniri && cd nixosniri
   defaultLocale = "ru_RU.UTF-8";
   diskEnable = true;           # false — your own partitioning / foreign hardware
   system = "x86_64-linux";
+  portprotonEnable = false;    # enable PortProtonQt (ported to Nix) — default false
 }
 ```
 
