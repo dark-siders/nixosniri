@@ -67,7 +67,6 @@ Steam, Epic Games Store и GOG. Автор портировал его на Nix 
 - **Вход:** `portproton` в `flake.nix` (`gitlab:dark_siders/portprotonqt-nix`).
 - **Модуль:** `modules/others/portproton.nix` — добавляет пакет в `environment.systemPackages` через `mkIf`.
 - **Включение:** `portprotonEnable = true;` в `hosts/<name>/meta.nix` (по умолчанию `false`).
-- **Статус:** включён на ПК (`darkside_pc`), выключен на ноутбуке и в шаблоне.
 
 
 # Flatpak
@@ -87,7 +86,7 @@ git clone https://gitlab.com/dark_siders/nixosniri && cd nixosniri
 -  Всё задаётся в `hosts/<name>/meta.nix`:
 ```nix
 {
-  hostName = "darkside-nb";    #hostname
+  hostName = "nixos";         # hostname
   userName = "darkside";       # имя пользователя
   gpuType = "intel";           # intel | amd | nvidia | vm
   role = "desktop";

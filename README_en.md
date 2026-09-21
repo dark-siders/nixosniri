@@ -65,7 +65,6 @@ and wired it in as a flake input.
 - **Input:** `portproton` in `flake.nix` (`gitlab:dark_siders/portprotonqt-nix`).
 - **Module:** `modules/others/portproton.nix` — adds the package to `environment.systemPackages` via `mkIf`.
 - **Enable:** `portprotonEnable = true;` in `hosts/<name>/meta.nix` (default is `false`).
-- **Status:** enabled on the PC (`darkside_pc`), disabled on the laptop and in the template.
 
 # Flatpak
 - Flatpak applications are absent by default; if you need them, add them to the list in `modules/services/flatpak.nix` and then rebuild the system.
@@ -84,7 +83,7 @@ git clone https://gitlab.com/dark_siders/nixosniri && cd nixosniri
 - Everything is set in `hosts/<name>/meta.nix`:
 ```nix
 {
-  hostName = "darkside-nb";    #hostname
+  hostName = "nixos";         # hostname
   userName = "darkside";       # username
   gpuType = "intel";           # intel | amd | nvidia | vm
   role = "desktop";

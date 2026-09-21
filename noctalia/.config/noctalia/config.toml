@@ -72,7 +72,12 @@ icon_color = "primary"
 [widget.session]
 icon_color = "error"
 
+[shell]
+polkit_agent = true
+
 [shell.panel]
+polkit_placement = "floating"
+polkit_position = "center"
 launcher_placement = "attached"
 launcher_position = "auto"
 clipboard_placement = "attached"

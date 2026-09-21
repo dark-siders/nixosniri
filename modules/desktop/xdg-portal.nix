@@ -1,16 +1,14 @@
 { config, pkgs, ... }:
 
 {
-
-environment.sessionVariables = {
+  environment.sessionVariables = {
     OBS_USE_EGL = "1";
     NIXOS_OZONE_WL = "1";
-
-};
+  };
 
   xdg.portal = {
     enable = true;
-    
+
     # Настройки приоритетов для разных интерфейсов
     config = {
       common = {
@@ -21,19 +19,12 @@ environment.sessionVariables = {
       "org.freedesktop.impl.portal.FileChooser" = { default = [ "gtk" ]; };
     };
 
-    # Явное указание для сессии Niri
-    # config.niri.default = ["gtk"]; 
-
     extraPortals = with pkgs; [
-     # xdg-desktop-portal-gnome
       xdg-desktop-portal-gtk
-      xdg-desktop-portal-wlr 
-#лучше убрать, если используешь GNOME портал,
-      # чтобы избежать неопределенности при захвате экрана.
+      xdg-desktop-portal-wlr
     ];
 
     # Это поможет приложениям быстрее понимать, в какой они среде
-      xdgOpenUsePortal = true;
+    xdgOpenUsePortal = true;
   };
-
 }

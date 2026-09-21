@@ -17,7 +17,7 @@ Every host has `hosts/<name>/meta.nix`:
 
 ```nix
 {
-  hostName = "darkside-nb";       # networking.hostName
+  hostName = "nixos";             # networking.hostName
   userName = "darkside";          # Home-Manager user
   gpuType = "intel";              # intel | amd | nvidia | vm
   role = "desktop";               # desktop | server | vm
@@ -105,7 +105,6 @@ It is wired in as a separate flake input and, when enabled, lands in `environmen
 ```
 
 - **Enabling on a host:** `portprotonEnable = true;` in `hosts/<name>/meta.nix` (default is `false`), no flake edits needed.
-- **Status:** enabled on `darkside_pc`, disabled on `darkside_nb` and in the `templates` template.
 - **Local testing of package changes (before push):**
 
 ```bash

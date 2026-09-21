@@ -17,7 +17,7 @@
 
 ```nix
 {
-  hostName = "darkside-nb";       # networking.hostName
+  hostName = "nixos";             # networking.hostName
   userName = "darkside";          # пользователь Home-Manager
   gpuType = "intel";              # intel | amd | nvidia | vm
   role = "desktop";               # desktop | server | vm
@@ -107,7 +107,6 @@ config = lib.mkIf config.my.disk.enable { ... };
 ```
 
 - **Включение на хосте:** `portprotonEnable = true;` в `hosts/<name>/meta.nix` (по умолчанию `false`), правки flake не нужны.
-- **Статус:** включён на `darkside_pc`, выключен на `darkside_nb` и в шаблоне `templates`.
 - **Локальный тест правок пакета (до пуша):**
 
 ```bash

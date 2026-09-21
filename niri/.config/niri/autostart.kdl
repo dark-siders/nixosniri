@@ -1,16 +1,10 @@
 spawn-at-startup "noctalia"
 spawn-at-startup "nm-applet"
-spawn-at-startup "blueman"
 spawn-at-startup "blueman-applet"
 spawn-sh-at-startup "swaync"
 spawn-sh-at-startup "kdeconnect-indicator"
-
 spawn-sh-at-startup "xwayland-satellite"
-
-spawn-at-startup "dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
-
-spawn-at-startup "systemctl" "--user" "stop" "xdg-desktop-portal" "xdg-desktop-portal-gnome" "xdg-desktop-portal-gtk" "xdg-desktop-portal-wlr"
-spawn-at-startup "systemctl" "--user" "start" "xdg-desktop-portal"
+spawn-sh-at-startup "systemctl --user stop xdg-desktop-portal xdg-desktop-portal-gnome xdg-desktop-portal-gtk xdg-desktop-portal-wlr 2>/dev/null; systemctl --user start xdg-desktop-portal"
 
 spawn-at-startup "swayidle" "-w" \
     "timeout" "300" "niri msg action power-off-monitors && noctalia msg session lock"
@@ -19,6 +13,3 @@ spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 
 
-environment {
-    // DISPLAY ":0"
-}
