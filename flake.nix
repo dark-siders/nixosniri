@@ -56,23 +56,29 @@
       let
         meta = getMeta name;
 
-        username      = meta.userName or "darkside";
-        hostname      = meta.hostName or name;
-        diskEnable    = meta.diskEnable or true;
-        gpuType       = meta.gpuType or "amd";
-        role          = meta.role or "desktop";
-        timeZone      = meta.timeZone or "Europe/Moscow";
-        defaultLocale = meta.defaultLocale or "ru_RU.UTF-8";
-        system        = meta.system or "x86_64-linux";
-        gitName       = meta.gitName or "user";
-        gitEmail      = meta.gitEmail or "user@test.com";
+        username         = meta.userName or "darkside";
+        hostname         = meta.hostName or name;
+        diskEnable       = meta.diskEnable or true;
+        gpuType          = meta.gpuType or "amd";
+        role             = meta.role or "desktop";
+        timeZone         = meta.timeZone or "Europe/Moscow";
+        defaultLocale    = meta.defaultLocale or "ru_RU.UTF-8";
+        system           = meta.system or "x86_64-linux";
+        gitName          = meta.gitName or "user";
+        gitEmail         = meta.gitEmail or "user@test.com";
         portprotonEnable = meta.portprotonEnable or false;
+
+        # Инициализируем unstable-пакеты под систему хоста
+        pkgs-unstable = import inputs.nixpkgs-unstable {
+          inherit system;
+          config.allowUnfree = true;
+        };
       in
       nixpkgs.lib.nixosSystem {
         inherit system;
 
         specialArgs = {
-          inherit inputs username gpuType role timeZone defaultLocale portprotonEnable;
+          inherit inputs username gpuType role timeZone defaultLocale portprotonEnable pkgs-unstable;
         };
 
         modules = [
@@ -94,7 +100,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
-              extraSpecialArgs = { inherit username inputs timeZone defaultLocale role gitName gitEmail; };
+              extraSpecialArgs = { inherit username inputs timeZone defaultLocale role gitName gitEmail pkgs-unstable; };
               users.${username} = import ./home.nix;
             };
           }

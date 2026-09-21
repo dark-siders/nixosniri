@@ -70,7 +70,7 @@ window-rule {
     open-on-workspace "finder"
 }
 window-rule {
-    match app-id="md.Obsidian"
+    match app-id="md.obsidian.Obsidian"
     open-on-workspace "obsidian"
     open-maximized true
 }

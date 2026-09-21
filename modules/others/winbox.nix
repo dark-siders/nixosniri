@@ -41,8 +41,11 @@ let
       # Принудительный XWayland для Niri
       export QT_QPA_PLATFORM=xcb
       
+      # Рабочая папка = папка с бинарником, чтобы бекапы писались на диск
+      cd /home/darkside/Загрузки/WinBox_Linux
+
       # Путь к бинарнику
-      exec /home/darkside/Загрузки/WinBox_Linux/WinBox "$@"
+      exec ./WinBox "$@"
     '';
   };
 

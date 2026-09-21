@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, pkgs-unstable, ... }:
 {
   environment.systemPackages = with pkgs; [
     telegram-desktop
@@ -8,6 +8,6 @@
     remmina
     chromium
     kdePackages.kdeconnect-kde
-    opencode
+    pkgs-unstable.opencode
   ];
 }

@@ -17,7 +17,6 @@
       "com.thincast.client"
       "com.github.tchx84.Flatseal"
       "net.armatik.Kitsune"
-      "com.mikrotik.WinBox"
       # "org.qbittorrent.qBittorrent"
     ];
 

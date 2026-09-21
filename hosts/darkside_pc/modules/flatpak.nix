@@ -18,7 +18,6 @@
       "com.github.tchx84.Flatseal"
       "net.armatik.Kitsune"
       "runtime/org.freedesktop.Platform.VulkanLayer.gamescope/x86_64/25.08"
-      "com.mikrotik.WinBox"
     ];
 
     overrides = {
