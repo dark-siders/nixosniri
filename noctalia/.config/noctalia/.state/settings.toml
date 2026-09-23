@@ -126,9 +126,6 @@ widget_order = [
         show_unlock_hint = true
         show_weather = true
 
-[plugin_settings."andrewdems/vpn-manager"]
-auto_connect_enabled = true
-
 [plugins]
 enabled = [ "andrewdems/vpn-manager" ]
 
@@ -149,13 +146,13 @@ directory = "/home/darkside/darkside_wallpapers"
 fill_mode = "crop"
 
     [wallpaper.default]
-    path = "/home/darkside/darkside_wallpapers/aot-sad-mikasa-ackerman-desktop-wallpaper.jpg"
+    path = "/home/darkside/darkside_wallpapers/Titans.jpg"
 
     [wallpaper.last]
-    path = "/home/darkside/darkside_wallpapers/aot-sad-mikasa-ackerman-desktop-wallpaper.jpg"
+    path = "/home/darkside/darkside_wallpapers/Titans.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/darkside/darkside_wallpapers/aot-sad-mikasa-ackerman-desktop-wallpaper.jpg"
+    path = "/home/darkside/darkside_wallpapers/Titans.jpg"
 
     [wallpaper.monitors.Virtual-1]
     path = "~/Загрузки/wallhaven-jev6lp.png"

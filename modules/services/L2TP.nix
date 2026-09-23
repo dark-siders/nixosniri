@@ -1,11 +1,20 @@
 { pkgs, ... }:
 
+let
+  # strongSwan 6.1.0 собран без поддержки IKEv1 (нужен для L2TP/IPsec),
+  # поэтому пересобираем его с явным флагом --enable-ikev1
+  strongswanWithIKEv1 = pkgs.strongswan.overrideAttrs (old: {
+    configureFlags = old.configureFlags ++ [ "--enable-ikev1" ];
+  });
+  # В nm-l2tp зашит абсолютный путь к ipsec, поэтому пересобираем плагин под наш strongswan
+  networkmanagerL2TP = pkgs.networkmanager-l2tp.override { strongswan = strongswanWithIKEv1; };
+in
 {
   networking.networkmanager = {
     enable = true;
     # NixOS теперь требует добавлять оба плагина в этот список
     plugins = [ 
-      pkgs.networkmanager-l2tp 
+      networkmanagerL2TP 
       pkgs.networkmanager-strongswan 
     ];
   };
@@ -35,9 +44,9 @@
   services.strongswan.enable = false;
 
   environment.systemPackages = with pkgs; [
-    networkmanager-l2tp
+    networkmanagerL2TP
     networkmanager-strongswan
-    strongswan
+    strongswanWithIKEv1
     xl2tpd
   ];
 }
