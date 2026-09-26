@@ -10,8 +10,6 @@ networkmanagerapplet
 networkmanager-l2tp 
 xl2tpd 
 libreswan
-networkmanager-sstp 
-sstp 
 strongswan
 wireguard-tools
 

@@ -1,5 +1,16 @@
 config_version = 14
 
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
 [location]
 address = "moscow"
 
@@ -146,13 +157,13 @@ directory = "/home/darkside/darkside_wallpapers"
 fill_mode = "crop"
 
     [wallpaper.default]
-    path = "/home/darkside/darkside_wallpapers/Titans.jpg"
+    path = "/home/darkside/darkside_wallpapers/PinkCatGirl.jpg"
 
     [wallpaper.last]
-    path = "/home/darkside/darkside_wallpapers/Titans.jpg"
+    path = "/home/darkside/darkside_wallpapers/PinkCatGirl.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/darkside/darkside_wallpapers/Titans.jpg"
+    path = "/home/darkside/darkside_wallpapers/PinkCatGirl.jpg"
 
     [wallpaper.monitors.Virtual-1]
     path = "~/Загрузки/wallhaven-jev6lp.png"
