@@ -94,6 +94,14 @@
             install_url = "https://github.com/ilyhalight/voice-over-translation/releases/download/1.11.6/vot-extension-firefox-1.11.6.xpi";
         };
 
+    #Youtube_Ambilight
+
+        "{60493d8c-aec8-448e-a247-5d2cfa047d69}" = {
+            installation_mode = "force_installed";
+            install_url = "https://addons.mozilla.org/firefox/downloads/file/4618615/ambient_light_for_youtube-2.38.17.xpi";
+
+        };
+
 
        }; # end Extension Settings
 

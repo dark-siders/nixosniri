@@ -22,6 +22,7 @@
         ls  = "lsd";
         yt_music = "yt-dlp -x --audio-format flac";
         gs = "git status";
+        mirrors = "--option substituters";
       } // config.my.zsh.extraAliases;
 
       initContent = ''

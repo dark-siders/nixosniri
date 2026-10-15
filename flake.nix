@@ -27,6 +27,11 @@
       flake = false;
     };
 
+    # keyboard-center = {
+    #   url = "gitlab:dark_siders/keyboard-control";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
+
     portproton = {
       url = "gitlab:dark_siders/portprotonqt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -92,6 +97,7 @@
           nix-flatpak.nixosModules.nix-flatpak
           home-manager.nixosModules.home-manager
           stylix.nixosModules.stylix
+          # keyboard-center.nixosModules.default
 
           {
             my.disk.enable = diskEnable;

@@ -4,6 +4,7 @@
   environment.sessionVariables = {
     OBS_USE_EGL = "1";
     NIXOS_OZONE_WL = "1";
+    QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
   };
 
   xdg.portal = {

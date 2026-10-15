@@ -7,6 +7,7 @@
     ./modules/pc_soft.nix
     ./modules/flatpak.nix
     ./modules/zshAliasses.nix
+    # ./modules/keyboard_center.nix
     #---Опциональное
     ./../../modules/optional/common.nix
     ../../modules/optional/gaming.nix
