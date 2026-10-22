@@ -119,8 +119,11 @@ window-rule {
 
 window-rule {
     match app-id="steam"
+    match app-id=r#"^steam_"#
     open-on-workspace "game"
     open-maximized true
+    open-fullscreen true
+    open-focused true
 }
 
 window-rule {
@@ -128,3 +131,17 @@ window-rule {
     open-floating true
     default-column-width { proportion 2.0; } // Пытаемся задать двойную ширину
 }
+
+// window-rule {
+//    match app-id="steam_proton"
+//    open-focused true
+//
+// }
+
+
+// window-rule {
+//     match app-id=r#"^steam_app_"#
+//     open-focused true
+//     open-maximized true
+//
+// }

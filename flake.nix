@@ -27,10 +27,10 @@
       flake = false;
     };
 
-    # keyboard-center = {
-    #   url = "gitlab:dark_siders/keyboard-control";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    keyboard-center = {
+      url = "gitlab:dark_siders/keyboard-control";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     portproton = {
       url = "gitlab:dark_siders/portprotonqt-nix";
@@ -38,7 +38,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, stylix, nix-flatpak, portproton, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, stylix, nix-flatpak, portproton, keyboard-center, ... }@inputs:
 
   let
     lib = nixpkgs.lib;
@@ -97,7 +97,7 @@
           nix-flatpak.nixosModules.nix-flatpak
           home-manager.nixosModules.home-manager
           stylix.nixosModules.stylix
-          # keyboard-center.nixosModules.default
+          keyboard-center.nixosModules.default
 
           {
             my.disk.enable = diskEnable;

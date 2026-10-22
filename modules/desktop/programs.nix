@@ -23,5 +23,6 @@ nodejs
 python313Packages.lsprotocol
 python313
 uv
+
 ];
 }
