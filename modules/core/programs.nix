@@ -36,7 +36,7 @@ gnumake
 gcc
 libmtp
 mtpfs
-
-  ];
+android-tools
+];
 
 }

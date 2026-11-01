@@ -5,7 +5,7 @@
 
   config = lib.mkIf config.my.ssh.enable {
     services.openssh = {
-      enable = true;
+      enable = false;
       settings = {
         PermitRootLogin = "no";
         PasswordAuthentication = true;  # лучше потом перейти на ключи

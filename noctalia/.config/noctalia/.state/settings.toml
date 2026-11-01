@@ -1,5 +1,20 @@
 config_version = 14
 
+[bar.default]
+end = [
+    "recorder",
+    "tray",
+    "notifications",
+    "volume",
+    "keyboard_layout",
+    "vpn",
+    "clipboard",
+    "phone",
+    "settings",
+    "control-center",
+    "session"
+]
+
 [desktop_widgets]
 schema_version = 2
 widget_order = []
@@ -157,13 +172,16 @@ directory = "/home/darkside/darkside_wallpapers"
 fill_mode = "crop"
 
     [wallpaper.default]
-    path = "/home/darkside/darkside_wallpapers/PinkCatGirl.jpg"
+    path = "/home/darkside/darkside_wallpapers/wallhaven-zx6d2y.jpg"
 
     [wallpaper.last]
-    path = "/home/darkside/darkside_wallpapers/PinkCatGirl.jpg"
+    path = "/home/darkside/darkside_wallpapers/wallhaven-zx6d2y.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/darkside/darkside_wallpapers/PinkCatGirl.jpg"
+    path = "/home/darkside/darkside_wallpapers/wallhaven-zx6d2y.jpg"
 
     [wallpaper.monitors.Virtual-1]
     path = "~/Загрузки/wallhaven-jev6lp.png"
+
+[widget.recorder]
+type = "noctalia/screen_recorder:recorder"
