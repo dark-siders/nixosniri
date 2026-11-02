@@ -14,6 +14,10 @@
         StartPage = "homepage";
              };
 
+    Certificates = {
+        ImportEnterpriseRoots = true;
+  };
+
 
 
  Preferences = {

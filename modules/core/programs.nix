@@ -37,6 +37,7 @@ gcc
 libmtp
 mtpfs
 android-tools
+gzip
 ];
 
 }
