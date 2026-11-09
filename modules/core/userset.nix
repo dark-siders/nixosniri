@@ -15,7 +15,7 @@ in
     users.users.${username} = {
       isNormalUser = true;
       description = username;
-      extraGroups = [ "networkmanager" "wheel" "storage" "disk" "plugdev" "libvirtd" "kvm" "video" ];
+      extraGroups = [ "networkmanager" "wheel" "storage" "disk" "plugdev" "libvirtd" "kvm" "video" "docker" ];
       shell = pkgs.zsh;
     };
 
