@@ -50,3 +50,35 @@ Then run `nixos-rebuild switch`.
 > Most often these are `~/.config/ghostty` or `~/.config/gtk-3.0` + `~/.config/gtk-4.0`
 
 - Solution: Just delete the conflicting files `rm -rf ~/.config/ghostty;rm -rf ~/.config/gtk-3.0;rm -rf ~/.config/gtk-4.0` and rerun the system rebuild. On rebuild the files will be created again.
+
+## No sound, PipeWire does not start (`Unit pipewire.service could not be found`)
+
+- Cause: `~/.config/systemd/user/` still contains broken symlinks pointing to an old `/nix/store` path that has already been garbage-collected (for example `h6y56...-pipewire-1.6.6`). The user directory takes priority over `/etc/systemd/user`, so systemd sees a non-working unit and never starts the NixOS-provided one.
+- Such links appear if you manually run `systemctl --user enable pipewire pipewire-pulse`: they point straight into `/nix/store`, and the weekly `nix.gc` (module `modules/core/autoclean.nix`) eventually deletes that path.
+- Symptoms: no sound, `systemctl --user status pipewire` says `Unit pipewire.service could not be found`, and `wireplumber` is `inactive (dead)`.
+- Diagnostics:
+
+```
+systemctl --user list-unit-files | grep -Ei 'pipewire|wireplumber'   # pipewire will be "bad"
+journalctl --user -b | grep -i 'Failed to open.*pipewire'            # shows the ~/.config/systemd/user/... path
+find ~/.config/systemd/user -xtype l                                  # list broken symlinks
+```
+
+- Solution: delete only the broken links (`-xtype l` = symlink whose target does not exist; valid home-manager links are not touched), reload the units and start them:
+
+```
+find ~/.config/systemd/user -xtype l -delete
+systemctl --user daemon-reload
+systemctl --user start pipewire.socket pipewire-pulse.socket
+```
+
+- If sound is back but silent — check that the speakers are not muted and set the volume:
+
+```
+wpctl status
+wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
+wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.5
+```
+
+> [!WARNING]
+> Do not enable PipeWire manually with `systemctl --user enable pipewire pipewire-pulse` — on NixOS this creates links into `/nix/store` that `nix.gc` later removes. The units are enabled declaratively via `services.pipewire` and land in `/etc/systemd/user` on rebuild.

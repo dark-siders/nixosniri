@@ -50,3 +50,35 @@ my.dotfiles.repoPath = "/полный/путь/до/репозитория";
 > Зачастую это `~/.config/ghostty` или `~/.config/gtk-3.0` + `~/.config/gtk-4.0`
 
 - Решение: Просто удаляем конфликтующие файлы `rm -rf ~/.config/ghostty;rm -rf ~/.config/gtk-3.0;rm -rf ~/.config/gtk-4.0` и запускаем пересборку системы. При пересборке файлы создадутся снова.
+
+## Нет звука, PipeWire не стартует (`Unit pipewire.service could not be found`)
+
+- Причина: в `~/.config/systemd/user/` остались битые симлинки на старый, уже собранный `nix.gc` путь в `/nix/store` (например, `h6y56...-pipewire-1.6.6`). Пользовательский каталог имеет приоритет над `/etc/systemd/user`, поэтому systemd видит нерабочий юнит и не запускает системный от NixOS.
+- Такие ссылки появляются, если вручную выполнить `systemctl --user enable pipewire pipewire-pulse`: они указывают прямо в `/nix/store`, а еженедельный `nix.gc` (модуль `modules/core/autoclean.nix`) со временем удаляет этот путь.
+- Симптомы: звука нет, `systemctl --user status pipewire` пишет `Unit pipewire.service could not be found`, `wireplumber` при этом `inactive (dead)`.
+- Диагностика:
+
+```
+systemctl --user list-unit-files | grep -Ei 'pipewire|wireplumber'   # у pipewire будет статус bad
+journalctl --user -b | grep -i 'Failed to open.*pipewire'            # покажет путь ~/.config/systemd/user/...
+find ~/.config/systemd/user -xtype l                                  # список битых ссылок
+```
+
+- Решение: удалить только битые ссылки (`-xtype l` = симлинк, цель которого не существует; нормальные ссылки home-manager не затрагиваются), перечитать юниты и запустить их:
+
+```
+find ~/.config/systemd/user -xtype l -delete
+systemctl --user daemon-reload
+systemctl --user start pipewire.socket pipewire-pulse.socket
+```
+
+- Если звук появился, но тишина — проверить, что динамики не в mute, и выставить громкость:
+
+```
+wpctl status
+wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
+wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.5
+```
+
+> [!WARNING]
+> Не включайте PipeWire вручную через `systemctl --user enable pipewire pipewire-pulse` — на NixOS это создаёт ссылки в `/nix/store`, которые потом удаляет `nix.gc`. Юниты включаются декларативно через `services.pipewire` и попадают в `/etc/systemd/user` при пересборке.
