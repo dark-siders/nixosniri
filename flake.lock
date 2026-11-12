@@ -235,11 +235,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792051545,
-        "narHash": "sha256-Mc1gJQar1fgZiZh/Hhva8Fu8to0SXBhUuXNg+7vvIy8=",
+        "lastModified": 1794388965,
+        "narHash": "sha256-TSL1Fn1LapCLqUh65ymi9cHxbRCzniOgDpEvrXlMwkQ=",
         "owner": "dark_siders",
         "repo": "keyboard-control",
-        "rev": "f6f0081323b6488d607a6f347b98764a17b63737",
+        "rev": "e80d791c2d70fb914f81b2ae171c8957721dee56",
         "type": "gitlab"
       },
       "original": {
