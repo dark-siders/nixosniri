@@ -1,0 +1,56 @@
+# --- CI для nixosniri (Forgejo Actions, altlinux.space) ---
+# Проверяет флейк: show + check без сборки (то же, что прогонялось в GitLab CI).
+# Раннер: общедоступный als-huge (до 5 часов), образ nixos/nix.
+# Локальный аналог: nix flake check --no-build --all-systems
+#
+# Кэш /nix/store намеренно не используется: контейнер эфемерный,
+# а заливать весь стор в кэш дороже, чем скачать заново.
+
+name: flake-check
+
+on:
+  push:
+  pull_request:
+
+env:
+  # sandbox выключен: внутри контейнера Docker user-namespace может быть недоступен
+  NIX_CONFIG: |
+    experimental-features = nix-command flakes
+    sandbox = false
+
+jobs:
+  flake-check:
+    runs-on: als-huge
+    container:
+      image: nixos/nix:latest
+    steps:
+      # actions/checkout не используем: это JS-действие требует node в контейнере,
+      # а в nixos/nix его нет. Клон делаем обычным git — репозиторий публичный.
+      - name: Клонировать репозиторий
+        run: |
+          git config --global --add safe.directory '*'
+          git init -q .
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_REF:-refs/heads/main}"
+          git checkout -q -f FETCH_HEAD
+
+      - name: Версия Nix
+        run: nix --version
+
+      # hardware-configuration.nix хостов лежит в git, а у шаблона его нет —
+      # без заглушки flake не соберётся.
+      - name: Заглушка hosts/templates/hardware-configuration.nix
+        run: |
+          mkdir -p hosts/templates
+          cat > hosts/templates/hardware-configuration.nix <<'EOF'
+          { config, pkgs, modulesPath, ... }: {
+            fileSystems."/" = { device = "/dev/disk/by-uuid/dummy"; fsType = "ext4"; };
+          }
+          EOF
+          git add -N hosts/templates/hardware-configuration.nix
+
+      - name: nix flake show
+        run: nix flake show --all-systems
+
+      - name: nix flake check
+        run: nix flake check --no-build --all-systems

@@ -11,8 +11,8 @@
   <img src="https://img.shields.io/badge/OS-NixOS_26.05-blue?logo=nixos&logoColor=white&style=flat-square" alt="NixOS Version">
   <img src="https://img.shields.io/badge/WM-Niri-orange?style=flat-square" alt="Niri">
   <img src="https://img.shields.io/badge/Theme-Gruvbox-red?style=flat-square" alt="Theme">
-  <img src="https://img.shields.io/gitlab/last-commit/dark_siders/nixosniri?style=flat-square&color=fabd2f&logo=git&logoColor=white" alt="Last Commit">
-  <a href="README.md"><img src="https://img.shields.io/badge/🇷🇺_Русский-blue?style=flat-square" alt="Русский"></a>
+  <a href="https://altlinux.space/dark-siders/nixosniri"><img src="https://img.shields.io/badge/Forgejo-altlinux.space-fabd2f?style=flat-square&logo=gitea&logoColor=white" alt="Repository"></a>
+  <a href="https://altlinux.space/dark-siders/nixosniri/src/branch/main/README.md"><img src="https://img.shields.io/badge/🇷🇺_Русский-blue?style=flat-square" alt="Русский"></a>
 </p>
 
 ---
@@ -59,10 +59,10 @@ There is a ready-made template in the repo at `hosts/templates/`:
 
 **PortProtonQt** — a modern GUI (PySide6) for launching games via PortProton,
 Steam, Epic Games Store and GOG. The author ported it to Nix in a separate
-repository [portprotonqt-nix](https://gitlab.com/dark_siders/portprotonqt-nix)
+repository [portprotonqt-nix](https://altlinux.space/dark-siders/portprotonqt-nix)
 and wired it in as a flake input.
 
-- **Input:** `portproton` in `flake.nix` (`gitlab:dark_siders/portprotonqt-nix`).
+- **Input:** `portproton` in `flake.nix` (`git+https://altlinux.space/dark-siders/portprotonqt-nix`).
 - **Module:** `modules/others/portproton.nix` — adds the package to `environment.systemPackages` via `mkIf`.
 - **Enable:** `portprotonEnable = true;` in `hosts/<name>/meta.nix` (default is `false`).
 
@@ -76,7 +76,7 @@ and wired it in as a flake input.
 ### 1. Clone
 
 ```bash
-git clone https://gitlab.com/dark_siders/nixosniri && cd nixosniri
+git clone https://altlinux.space/dark-siders/nixosniri && cd nixosniri
 ```
 
 ### 2. Username / hostname / GPU

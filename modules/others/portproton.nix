@@ -1,6 +1,6 @@
 { lib, inputs, portprotonEnable, ... }:
 
-# PortProtonQt из GitLab flake-входа (см. flake.nix)
+# PortProtonQt из flake-входа (см. flake.nix)
 # Включается на хосте через meta.nix: portprotonEnable = true;
 # Для локального теста правок:
 #   sudo nixos-rebuild switch --flake .#<host> \

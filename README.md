@@ -11,8 +11,8 @@
   <img src="https://img.shields.io/badge/OS-NixOS_26.05-blue?logo=nixos&logoColor=white&style=flat-square" alt="NixOS Version">
   <img src="https://img.shields.io/badge/WM-Niri-orange?style=flat-square" alt="Niri">
   <img src="https://img.shields.io/badge/Theme-Gruvbox-red?style=flat-square" alt="Theme">
-  <img src="https://img.shields.io/gitlab/last-commit/dark_siders/nixosniri?style=flat-square&color=fabd2f&logo=git&logoColor=white" alt="Last Commit">
-  <a href="README_en.md"><img src="https://img.shields.io/badge/🇬🇧_English-blue?style=flat-square" alt="English"></a>
+  <a href="https://altlinux.space/dark-siders/nixosniri"><img src="https://img.shields.io/badge/Forgejo-altlinux.space-fabd2f?style=flat-square&logo=gitea&logoColor=white" alt="Репозиторий"></a>
+  <a href="https://altlinux.space/dark-siders/nixosniri/src/branch/main/README_en.md"><img src="https://img.shields.io/badge/🇬🇧_English-blue?style=flat-square" alt="English"></a>
 </p>
 
 ---
@@ -61,10 +61,10 @@
 
 **PortProtonQt** — современный GUI (PySide6) для запуска игр через PortProton,
 Steam, Epic Games Store и GOG. Автор портировал его на Nix в отдельном
-репозитории [portprotonqt-nix](https://gitlab.com/dark_siders/portprotonqt-nix)
+репозитории [portprotonqt-nix](https://altlinux.space/dark-siders/portprotonqt-nix)
 и подключил сюда flake-входом.
 
-- **Вход:** `portproton` в `flake.nix` (`gitlab:dark_siders/portprotonqt-nix`).
+- **Вход:** `portproton` в `flake.nix` (`git+https://altlinux.space/dark-siders/portprotonqt-nix`).
 - **Модуль:** `modules/others/portproton.nix` — добавляет пакет в `environment.systemPackages` через `mkIf`.
 - **Включение:** `portprotonEnable = true;` в `hosts/<name>/meta.nix` (по умолчанию `false`).
 
@@ -79,7 +79,7 @@ Steam, Epic Games Store и GOG. Автор портировал его на Nix 
 ### 1. Клон
 
 ```bash
-git clone https://gitlab.com/dark_siders/nixosniri && cd nixosniri
+git clone https://altlinux.space/dark-siders/nixosniri && cd nixosniri
 ```
 
 ### 2. Username / hostname / GPU

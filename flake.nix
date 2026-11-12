@@ -33,7 +33,7 @@
     };
 
     portproton = {
-      url = "gitlab:dark_siders/portprotonqt-nix";
+      url = "git+https://altlinux.space/dark-siders/portprotonqt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

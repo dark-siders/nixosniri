@@ -90,7 +90,7 @@ If you cloned the repository somewhere else — just set your own path in `home.
 A **PortProtonQt** GUI (PySide6) for PortProton/Steam/GOG ported to Nix by the author.
 It is wired in as a separate flake input and, when enabled, lands in `environment.systemPackages`.
 
-- **Package:** separate repository [portprotonqt-nix](https://gitlab.com/dark_siders/portprotonqt-nix) (`gitlab:dark_siders/portprotonqt-nix`).
+- **Package:** separate repository [portprotonqt-nix](https://altlinux.space/dark-siders/portprotonqt-nix) (`git+https://altlinux.space/dark-siders/portprotonqt-nix`).
 - **Input:** `portproton` in `flake.nix`, `nixpkgs.follows = "nixpkgs"`.
 - **Module:** `modules/others/portproton.nix` (imported from `modules/others/default.nix`):
 

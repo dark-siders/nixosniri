@@ -92,7 +92,7 @@ config = lib.mkIf config.my.disk.enable { ... };
 Портированный автором на Nix GUI **PortProtonQt** (PySide6) для PortProton/Steam/GOG.
 Подключён как отдельный flake-вход и во включённом состоянии попадает в `environment.systemPackages`.
 
-- **Пакет:** отдельный репозиторий [portprotonqt-nix](https://gitlab.com/dark_siders/portprotonqt-nix) (`gitlab:dark_siders/portprotonqt-nix`).
+- **Пакет:** отдельный репозиторий [portprotonqt-nix](https://altlinux.space/dark-siders/portprotonqt-nix) (`git+https://altlinux.space/dark-siders/portprotonqt-nix`).
 - **Вход:** `portproton` в `flake.nix`, `nixpkgs.follows = "nixpkgs"`.
 - **Модуль:** `modules/others/portproton.nix` (импортируется из `modules/others/default.nix`):
 
