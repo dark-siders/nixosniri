@@ -28,7 +28,7 @@
     };
 
     keyboard-center = {
-      url = "gitlab:dark_siders/keyboard-control";
+      url = "git+https://altlinux.space/dark-siders/keyboard-control";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

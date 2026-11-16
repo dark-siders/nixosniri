@@ -235,17 +235,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1794388965,
-        "narHash": "sha256-TSL1Fn1LapCLqUh65ymi9cHxbRCzniOgDpEvrXlMwkQ=",
-        "owner": "dark_siders",
-        "repo": "keyboard-control",
-        "rev": "e80d791c2d70fb914f81b2ae171c8957721dee56",
-        "type": "gitlab"
+        "lastModified": 1794857961,
+        "narHash": "sha256-xto1DnS5s8NdXeEfR4g2tIFULv98+y2xf4btyTGBfjk=",
+        "ref": "refs/heads/main",
+        "rev": "05a31d92845bd50e9bbe33ded56708c8aaa97d9e",
+        "revCount": 59,
+        "type": "git",
+        "url": "https://altlinux.space/dark-siders/keyboard-control"
       },
       "original": {
-        "owner": "dark_siders",
-        "repo": "keyboard-control",
-        "type": "gitlab"
+        "type": "git",
+        "url": "https://altlinux.space/dark-siders/keyboard-control"
       }
     },
     "nix-flatpak": {
