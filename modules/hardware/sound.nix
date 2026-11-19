@@ -19,27 +19,25 @@
         wireplumber.enable = true;
           };
 
-  #--- AirPlay: ВРЕМЕННО ОТКЛЮЧЕНО ---------------------------------------
-  # Приёмник 192.168.88.12:7000 — AirPlay 2 (features бит 38, buffered
-  # audio type 103), а PipeWire 1.6.6 умеет только none / RSA / auth_setup.
-  # Синк появлялся, но при воспроизведении исчезал, а TCP уходил мимо
-  # чтобы звук стабильно шёл на динамики ноутбука.
-  #
-  #services.pipewire.raopOpenFirewall = true;
-  #
-  #services.pipewire.extraConfig.pipewire."10-airplay-static" = {
-  #  "context.modules" = [
-  #    {
-  #      name = "libpipewire-module-raop-sink";
-  #      args = {
-  #        "raop.ip" = "192.168.88.12";
-  #        "raop.port" = 7000;
-  #        "raop.name" = "Koto AirPlay";
-  #        "raop.encryption.type" = "auth_setup";
-  #      };
-  #    }
-  #  ];
-  #};
+  #--- AirPlay ----------------------------------------------------------
+  # Приёмник AirPlay 1 (shairport-sync-mini) на Станции Миди: 5000/tcp.
+  # PipeWire 1.6.6 умеет только классический RAOP, поэтому AirPlay 2
+  # (station-airplay на 7000) как вывод не используется.
+  services.pipewire.raopOpenFirewall = true;
+
+  services.pipewire.extraConfig.pipewire."10-airplay-static" = {
+    "context.modules" = [
+      {
+        name = "libpipewire-module-raop-sink";
+        args = {
+          "raop.ip" = "192.168.88.12";
+          "raop.port" = 5000;
+          "raop.name" = "Koto AirPlay";
+          "raop.encryption.type" = "none";
+        };
+      }
+    ];
+  };
 
 hardware.enableAllFirmware = true;
 
