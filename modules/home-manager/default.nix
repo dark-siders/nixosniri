@@ -13,5 +13,6 @@
     ./theme_icons.nix
     ./nvim.nix
     ./mimeApps.nix
+    ./night_colors.nix
   ];
 }
