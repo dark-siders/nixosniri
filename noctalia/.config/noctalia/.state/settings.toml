@@ -172,13 +172,13 @@ directory = "/home/darkside/darkside_wallpapers"
 fill_mode = "crop"
 
     [wallpaper.default]
-    path = "/home/darkside/darkside_wallpapers/wallhaven-6l5wpl.png"
+    path = "/home/darkside/darkside_wallpapers/wall.jpg"
 
     [wallpaper.last]
-    path = "/home/darkside/darkside_wallpapers/wallhaven-6l5wpl.png"
+    path = "/home/darkside/darkside_wallpapers/wall.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/darkside/darkside_wallpapers/wallhaven-6l5wpl.png"
+    path = "/home/darkside/darkside_wallpapers/wall.jpg"
 
     [wallpaper.monitors.Virtual-1]
     path = "~/Загрузки/wallhaven-jev6lp.png"
