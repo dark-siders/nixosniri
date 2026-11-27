@@ -11,9 +11,7 @@
     #---Опциональное
     ./../../modules/optional/common.nix
     ../../modules/optional/gaming.nix
-    ../../modules/optional/luch.nix
     ./modules/ollama.nix
   ];
   my.autoLogin.enable = true;   # ← включаем автологин для себя
-  my.luch.role = "sender";      # ← ПК транслирует экран на ноутбук
 }
