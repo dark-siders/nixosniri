@@ -3,7 +3,6 @@
 environment.systemPackages = with pkgs; [
     # Игровые Лаунчены и софт ддля адекватной работы графики 
     lutris
-    heroic
     steam
     corectrl
     libpulseaudio

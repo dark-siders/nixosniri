@@ -9,5 +9,7 @@
     chromium
     kdePackages.kdeconnect-kde
     pkgs-unstable.opencode
+    nicotine-plus
+    
   ];
 }

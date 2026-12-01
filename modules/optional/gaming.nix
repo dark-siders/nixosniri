@@ -13,9 +13,7 @@
 
   environment.systemPackages = with pkgs; [
     mangohud
-    protonup-ng
     lutris
-    heroic
     # linuxKernel.packages.linux_zen.xone  # если нужно
   ];
 }
