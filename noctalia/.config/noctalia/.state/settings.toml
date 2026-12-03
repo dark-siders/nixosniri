@@ -184,4 +184,5 @@ fill_mode = "crop"
     path = "~/Загрузки/wallhaven-jev6lp.png"
 
 [widget.recorder]
+enabled = false
 type = "noctalia/screen_recorder:recorder"
