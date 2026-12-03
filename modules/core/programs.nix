@@ -35,7 +35,7 @@ kitty
 gnumake
 gcc
 libmtp
-mtpfs
+go-mtpfs
 android-tools
 gzip
 ];

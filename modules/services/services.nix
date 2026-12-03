@@ -48,7 +48,7 @@ libGLU
 
 
 programs.dconf.enable = true;
-services.dbus.packages = [ pkgs.gcr ];
+services.dbus.packages = [ pkgs.gcr_3 ];
 
 
 }

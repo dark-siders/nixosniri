@@ -15,7 +15,8 @@
     	alsa.enable = true;
     	alsa.support32Bit = true;
     	pulse.enable = true;
-    	jack.enable = true;
+    	# jack.enable = true;  # устарело в 26.11: глобальный LD_LIBRARY_PATH.
+    	# При необходимости запускать JACK-приложения через `pw-jack <app>`.
         wireplumber.enable = true;
           };
 
