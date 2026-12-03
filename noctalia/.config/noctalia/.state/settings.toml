@@ -1,4 +1,4 @@
-config_version = 14
+config_version = 20
 
 [bar.default]
 end = [
@@ -30,12 +30,16 @@ widget_order = []
 address = "moscow"
 
 [lockscreen_widgets]
-enabled = false
+enabled = true
 schema_version = 2
 widget_order = [
+    "lockscreen-avatar@DP-2",
     "lockscreen-login-box@DP-2",
+    "lockscreen-avatar@eDP-1",
     "lockscreen-login-box@eDP-1",
+    "lockscreen-avatar@DP-1",
     "lockscreen-login-box@DP-1",
+    "lockscreen-avatar@Virtual-1",
     "lockscreen-login-box@Virtual-1"
 ]
 
@@ -43,6 +47,70 @@ widget_order = [
     cell_size = 16
     major_interval = 4
     visible = true
+
+    [lockscreen_widgets.widget."lockscreen-avatar@DP-1"]
+    box_height = 256.0
+    box_width = 256.0
+    cx = 985.0
+    cy = 554.0
+    output = "DP-1"
+    placement_height = 1108.0
+    placement_width = 1969.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget."lockscreen-avatar@DP-1".settings]
+        background = false
+        image_path = "/home/darkside/.face"
+        opacity = 1.0
+
+    [lockscreen_widgets.widget."lockscreen-avatar@DP-2"]
+    box_height = 256.0
+    box_width = 256.0
+    cx = 960.0
+    cy = 540.0
+    output = "DP-2"
+    placement_height = 0.0
+    placement_width = 0.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget."lockscreen-avatar@DP-2".settings]
+        background = false
+        image_path = "/home/darkside/.face"
+        opacity = 1.0
+
+    [lockscreen_widgets.widget."lockscreen-avatar@Virtual-1"]
+    box_height = 256.0
+    box_width = 256.0
+    cx = 960.0
+    cy = 540.0
+    output = "Virtual-1"
+    placement_height = 0.0
+    placement_width = 0.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget."lockscreen-avatar@Virtual-1".settings]
+        background = false
+        image_path = "/home/darkside/.face"
+        opacity = 1.0
+
+    [lockscreen_widgets.widget."lockscreen-avatar@eDP-1"]
+    box_height = 256.0
+    box_width = 256.0
+    cx = 960.0
+    cy = 540.0
+    output = "eDP-1"
+    placement_height = 0.0
+    placement_width = 0.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget."lockscreen-avatar@eDP-1".settings]
+        background = false
+        image_path = "/home/darkside/.face"
+        opacity = 1.0
 
     [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
     box_height = 196.0
@@ -56,7 +124,7 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -83,7 +151,7 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -110,7 +178,7 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@Virtual-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -137,7 +205,7 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -155,11 +223,14 @@ widget_order = [
 [plugins]
 enabled = [ "andrewdems/vpn-manager" ]
 
-[shell.panel]
-control_center_placement = "attached"
-control_center_position = "auto"
-shadow = false
-transparency_mode = "soft"
+[shell]
+avatar_path = "/home/darkside/Downloads/Acsolotl-gruv.jpg"
+
+    [shell.panel]
+    control_center_placement = "attached"
+    control_center_position = "auto"
+    shadow = false
+    transparency_mode = "soft"
 
 [theme]
 builtin = "Noctalia"

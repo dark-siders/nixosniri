@@ -74,6 +74,7 @@ icon_color = "error"
 
 [shell]
 polkit_agent = true
+avatar_path = "/home/darkside/.face"
 
 [shell.panel]
 polkit_placement = "floating"
