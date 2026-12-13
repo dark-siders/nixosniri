@@ -1,19 +1,7 @@
 config_version = 20
 
 [bar.default]
-end = [
-    "recorder",
-    "tray",
-    "notifications",
-    "volume",
-    "keyboard_layout",
-    "vpn",
-    "clipboard",
-    "phone",
-    "settings",
-    "control-center",
-    "session"
-]
+end = [ "tray", "notifications", "volume", "keyboard_layout", "vpn", "clipboard", "settings", "control-center", "session" ]
 
 [desktop_widgets]
 schema_version = 2
@@ -220,8 +208,26 @@ widget_order = [
         show_unlock_hint = true
         show_weather = true
 
+[plugin_settings."dark_siders/nothing-x"]
+accent = "#F9D53C"
+
 [plugins]
-enabled = [ "andrewdems/vpn-manager" ]
+enabled = [ "andrewdems/vpn-manager", "dark_siders/nothing-x" ]
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/official-plugins"
+    name = "official"
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/community-plugins"
+    name = "community"
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://altlinux.space/dark-siders/Nothing-X-Noctalia.git"
+    name = "nothing-x"
 
 [shell]
 avatar_path = "/home/darkside/Downloads/Acsolotl-gruv.jpg"
@@ -253,7 +259,3 @@ fill_mode = "crop"
 
     [wallpaper.monitors.Virtual-1]
     path = "~/Загрузки/wallhaven-jev6lp.png"
-
-[widget.recorder]
-enabled = false
-type = "noctalia/screen_recorder:recorder"

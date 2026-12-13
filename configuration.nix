@@ -14,7 +14,6 @@
 # networking.hostName = "nixos"; # Define your hostname.
 
 documentation.enable=false;
-
 ##Enable Flakes
 nix.settings.experimental-features = ["nix-command" "flakes"];
 

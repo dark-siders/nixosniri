@@ -36,9 +36,15 @@
       url = "git+https://altlinux.space/dark-siders/portprotonqt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+
+nothing-x.url = "git+https://altlinux.space/dark-siders/Nothing-X-Noctalia.git";
+
+
+
   };
 
-  outputs = { self, nixpkgs, home-manager, stylix, nix-flatpak, portproton, keyboard-center, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, stylix, nothing-x, nix-flatpak, portproton, keyboard-center, ... }@inputs:
 
   let
     lib = nixpkgs.lib;

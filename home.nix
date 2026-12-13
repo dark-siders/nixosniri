@@ -15,5 +15,6 @@ my.dotfiles.enable = true;
       firefox.enable = false;
   };
 
+
   home.stateVersion = "26.05";
 }
