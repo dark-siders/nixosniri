@@ -7,5 +7,6 @@
     ./programs.nix
     ./stylix.nix
     ./xdg-portal.nix
+    ./jes.nix
   ];
 }

@@ -40,11 +40,15 @@
 
 nothing-x.url = "git+https://altlinux.space/dark-siders/Nothing-X-Noctalia.git";
 
+jes = { 
+    url = "github:ORFLEM/just_enough_shell";
+    inputs.nixpkgs.follows = "nixpkgs";
 
+};
 
   };
 
-  outputs = { self, nixpkgs, home-manager, stylix, nothing-x, nix-flatpak, portproton, keyboard-center, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, stylix, nothing-x, nix-flatpak, portproton, keyboard-center, jes, ... }@inputs:
 
   let
     lib = nixpkgs.lib;
@@ -104,6 +108,7 @@ nothing-x.url = "git+https://altlinux.space/dark-siders/Nothing-X-Noctalia.git";
           home-manager.nixosModules.home-manager
           stylix.nixosModules.stylix
           keyboard-center.nixosModules.default
+          jes.nixosModules.default
 
           {
             my.disk.enable = diskEnable;

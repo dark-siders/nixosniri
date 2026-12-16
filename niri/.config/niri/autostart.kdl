@@ -1,4 +1,5 @@
-spawn-at-startup "noctalia"
+// spawn-at-startup "noctalia"
+spawn-at-startup "jes-cli" "start-daemon"
 spawn-at-startup "nm-applet"
 spawn-at-startup "blueman-applet"
 spawn-sh-at-startup "swaync"

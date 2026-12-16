@@ -228,6 +228,27 @@
         "type": "github"
       }
     },
+    "jes": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "vw": "vw"
+      },
+      "locked": {
+        "lastModified": 1797440985,
+        "narHash": "sha256-ccBJ/BNmS+Md/9/yr2AD7oT3cR8sVtNSWocRMW6GgnI=",
+        "owner": "ORFLEM",
+        "repo": "just_enough_shell",
+        "rev": "1c4b3e574b83c01229d3fef92f063784d1140d8e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ORFLEM",
+        "repo": "just_enough_shell",
+        "type": "github"
+      }
+    },
     "keyboard-center": {
       "inputs": {
         "crane": "crane",
@@ -400,6 +421,7 @@
       "inputs": {
         "base16-schemes": "base16-schemes",
         "home-manager": "home-manager",
+        "jes": "jes",
         "keyboard-center": "keyboard-center",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",
@@ -551,6 +573,45 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "base16-zed",
+        "type": "github"
+      }
+    },
+    "vw": {
+      "inputs": {
+        "nixpkgs": [
+          "jes",
+          "nixpkgs"
+        ],
+        "zwwm": "zwwm"
+      },
+      "locked": {
+        "lastModified": 1797189131,
+        "narHash": "sha256-16V/ZnZtZmainI5NJ4pQcqamRxiCShblbsq3ZPL+OdQ=",
+        "owner": "binarylinuxx",
+        "repo": "vw",
+        "rev": "e2d90b4e46a633c4741dd14e97d3010f31476b0b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "binarylinuxx",
+        "repo": "vw",
+        "rev": "e2d90b4e46a633c4741dd14e97d3010f31476b0b",
+        "type": "github"
+      }
+    },
+    "zwwm": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796305492,
+        "narHash": "sha256-wgOdyLgCgHLiQms59fj8HAWTbVBq3VFGky8zCcdMiHI=",
+        "owner": "zwwmWM",
+        "repo": "zwwm",
+        "rev": "b119f376134ccc8ed5d21323126f3280724ac6cf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zwwmWM",
+        "repo": "zwwm",
         "type": "github"
       }
     }
