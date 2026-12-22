@@ -6,7 +6,6 @@ layout {
         active-color "#fabd2f"
     }
 
-    background-color "transparent"
     always-center-single-column
 
     focus-ring {
@@ -14,11 +13,4 @@ layout {
         active-color "7fc8ff00"
         width 3
     }
-}
-
-layer-rule {
-    // Noctalia рисует обои отдельным layer-surface; это выводит его в backdrop,
-    // чтобы в overview по краям был виден фон обоев, а не серая заливка.
-    match namespace="^noctalia-wallpaper.*$"
-    place-within-backdrop true
 }
