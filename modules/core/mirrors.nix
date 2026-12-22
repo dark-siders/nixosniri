@@ -4,15 +4,16 @@
   nix.settings = {
     # Список серверов, где Nix будет искать готовые бинарные кэши (в порядке приоритета)
     substituters = [
-      "https://cache.nixos.kz"
       "https://cache.nixos.org/"
       "https://mirror.yandex.ru/nixos/" # Оставляем как резервный
+      "https://cache.nixos.kz"
     ];
 
     # Разрешаем использовать эти зеркала пользователям вне root (если необходимо)
     trusted-substituters = [
-      "https://cache.nixos.kz"
       "https://mirror.yandex.ru/nixos/"
+      "https://cache.nixos.kz"
+      "https://cache.nixos.kz"
     ];
 
     # Ключи для проверки подлинности пакетов с зеркал

@@ -1,8 +1,8 @@
-{config, pkgs, inputs, ...}:
+{config, pkgs, inputs, pkgs-unstable, ...}:
 {
 
 environment.systemPackages = with pkgs; [
-noctalia
+pkgs-unstable.noctalia
 rofi
 grim
 slurp
