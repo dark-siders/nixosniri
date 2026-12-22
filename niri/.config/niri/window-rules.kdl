@@ -80,6 +80,7 @@ window-rule {
     match app-id="com.thincast.rdc"
     open-on-workspace "work"
     open-maximized true
+    open-focused true
 }
 
 window-rule {
