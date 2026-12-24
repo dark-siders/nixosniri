@@ -1,7 +1,7 @@
 {
   hostName = "darkside-pc";
   userName = "darkside";
-  gpuType = "amd";   # intel | amd | nvidia | vm
+  gpuType = "amd"; # intel | amd | nvidia | vm
   role = "desktop";
   timeZone = "Europe/Moscow"; # Часовой пояс
   defaultLocale = "ru_RU.UTF-8"; # Дефолтная локаль

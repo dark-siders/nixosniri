@@ -4,12 +4,15 @@
   services.flatpak = {
     enable = true;
     restartOnFailure = {
-    enable = true;
-    restartDelay = "60s";
-  };
+      enable = true;
+      restartDelay = "60s";
+    };
     # Репозитории
     remotes = [
-      { name = "flathub"; location = "https://dl.flathub.org/repo/flathub.flatpakrepo"; }
+      {
+        name = "flathub";
+        location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+      }
     ];
 
     # Список приложений
@@ -32,9 +35,9 @@
           ];
         };
         Environment = {
-          # Заставляем GTK внутри Flatpak брать стандартный движок Adwaita, 
+          # Заставляем GTK внутри Flatpak брать стандартный движок Adwaita,
           # чтобы он читал наш gtk.css, а не искал несуществующую тему Stylix
-          "GTK_THEME" = "Adwaita:dark"; 
+          "GTK_THEME" = "Adwaita:dark";
         };
       };
 
@@ -42,11 +45,15 @@
       "com.thincast.client" = {
         Context = {
           device = [ "all" ];
-          sockets = [ "wayland" "x11" "fallback-x11" ];
+          sockets = [
+            "wayland"
+            "x11"
+            "fallback-x11"
+          ];
         };
-        Environment = { 
+        Environment = {
           "LD_LIBRARY_PATH" = "/run/opengl-driver/lib";
-          "XDG_ACTIVATION_TOKEN"= "1";
+          "XDG_ACTIVATION_TOKEN" = "1";
         };
       };
     };

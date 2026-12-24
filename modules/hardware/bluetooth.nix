@@ -1,4 +1,4 @@
-# --- Настройки Bluetooth --- 
+# --- Настройки Bluetooth ---
 { config, pkgs, ... }:
 
 {
@@ -13,7 +13,7 @@
   };
   services.blueman.enable = true;
 
- # Кастомные настройки WirePlumber для Bluetooth
+  # Кастомные настройки WirePlumber для Bluetooth
   environment.etc = {
     "wireplumber/bluetooth.lua.d/51-bluez-config.lua".text = ''
       bluez_monitor.rules = {

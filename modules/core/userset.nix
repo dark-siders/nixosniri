@@ -1,4 +1,10 @@
-{ config, pkgs, lib, username, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  username,
+  ...
+}:
 
 let
   cfg = config.my.autoLogin;
@@ -15,11 +21,21 @@ in
     users.users.${username} = {
       isNormalUser = true;
       description = username;
-      extraGroups = [ "networkmanager" "wheel" "storage" "disk" "plugdev" "libvirtd" "kvm" "video" "docker" ];
+      extraGroups = [
+        "networkmanager"
+        "wheel"
+        "storage"
+        "disk"
+        "plugdev"
+        "libvirtd"
+        "kvm"
+        "video"
+        "docker"
+      ];
       shell = pkgs.zsh;
     };
 
-    users.groups.video = {};
+    users.groups.video = { };
 
     # Автологин
     services.displayManager.autoLogin = lib.mkIf cfg.enable {

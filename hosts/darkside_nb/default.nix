@@ -7,7 +7,7 @@
     ./modules/zshAliasses.nix
     ./modules/flatpak.nix
     #---Опциональное
-   ../../modules/optional/common.nix 
+    ../../modules/optional/common.nix
   ];
-  my.autoLogin.enable = true;   # ← включаем автологин для себя
+  my.autoLogin.enable = true; # ← включаем автологин для себя
 }

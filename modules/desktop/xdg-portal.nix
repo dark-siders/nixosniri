@@ -13,11 +13,18 @@
     # Настройки приоритетов для разных интерфейсов
     config = {
       common = {
-        default = [ "gnome" "gtk" ];
+        default = [
+          "gnome"
+          "gtk"
+        ];
       };
       # Для настроек и выбора файлов в Niri/GNOME окружении лучше всего подходит GTK
-      "org.freedesktop.impl.portal.Settings" = { default = [ "gtk" ]; };
-      "org.freedesktop.impl.portal.FileChooser" = { default = [ "gtk" ]; };
+      "org.freedesktop.impl.portal.Settings" = {
+        default = [ "gtk" ];
+      };
+      "org.freedesktop.impl.portal.FileChooser" = {
+        default = [ "gtk" ];
+      };
     };
 
     extraPortals = with pkgs; [

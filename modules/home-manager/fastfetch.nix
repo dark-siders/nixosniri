@@ -5,11 +5,11 @@
     enable = true;
     settings = {
       "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
-     logo =  {
-         source = "/home/${username}/nixosniri/assets/pic/m.jpg";
-         type = "auto";
+      logo = {
+        source = "/home/${username}/nixosniri/assets/pic/m.jpg";
+        type = "auto";
 
-     };
+      };
       font = "JetBrainsMono Nerd Font";
 
       display = {

@@ -20,7 +20,7 @@
       name = "Gruvbox-Plus-Dark";
       package = pkgs.gruvbox-plus-icons;
     };
-    
+
     cursorTheme = {
       name = "capitaine-cursors";
       package = pkgs.capitaine-cursors;

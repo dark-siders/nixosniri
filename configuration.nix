@@ -1,26 +1,35 @@
- { config, pkgs, lib, inputs, username, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  inputs,
+  username,
+  ...
+}:
 
 {
-  imports =
-    [ 
-    ./modules #default.nix
-    ];
+  imports = [
+    ./modules # default.nix
+  ];
 
-#--- Загрузчик ---
+  #--- Загрузчик ---
   boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true; 
+  boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_zen;
 
-# networking.hostName = "nixos"; # Define your hostname.
+  # networking.hostName = "nixos"; # Define your hostname.
 
-documentation.enable=false;
-##Enable Flakes
-nix.settings.experimental-features = ["nix-command" "flakes"];
+  documentation.enable = false;
+  ##Enable Flakes
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
-home-manager.backupFileExtension = ".bak";
+  home-manager.backupFileExtension = ".bak";
 
-nix.settings.auto-optimise-store = true;
+  nix.settings.auto-optimise-store = true;
 
-system.stateVersion = "26.05";
+  system.stateVersion = "26.05";
 
 }

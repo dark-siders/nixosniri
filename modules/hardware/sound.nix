@@ -1,24 +1,24 @@
-{config, pkgs, ...}:
+{ config, pkgs, ... }:
 
 {
 
-      ## Настройка звука
-  
-#sound.enable = true;
+  ## Настройка звука
+
+  #sound.enable = true;
 
   services.pulseaudio = {
-    enable = false;  # Отключаем PulseAudio, если используем PipeWire
+    enable = false; # Отключаем PulseAudio, если используем PipeWire
   };
 
   services.pipewire = {
-	enable = true;
-    	alsa.enable = true;
-    	alsa.support32Bit = true;
-    	pulse.enable = true;
-    	# jack.enable = true;  # устарело в 26.11: глобальный LD_LIBRARY_PATH.
-    	# При необходимости запускать JACK-приложения через `pw-jack <app>`.
-        wireplumber.enable = true;
-          };
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    # jack.enable = true;  # устарело в 26.11: глобальный LD_LIBRARY_PATH.
+    # При необходимости запускать JACK-приложения через `pw-jack <app>`.
+    wireplumber.enable = true;
+  };
 
   #--- AirPlay ----------------------------------------------------------
   # Приёмник AirPlay 1 (shairport-sync-mini) на Станции Миди: 5000/tcp.
@@ -40,6 +40,6 @@
     ];
   };
 
-hardware.enableAllFirmware = true;
+  hardware.enableAllFirmware = true;
 
 }

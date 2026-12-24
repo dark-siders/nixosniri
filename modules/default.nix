@@ -6,6 +6,6 @@
     ./hardware
     ./desktop
     ./services
-    ./others        
-     ];
+    ./others
+  ];
 }

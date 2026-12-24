@@ -8,7 +8,7 @@
       enable = false;
       settings = {
         PermitRootLogin = "no";
-        PasswordAuthentication = true;  # лучше потом перейти на ключи
+        PasswordAuthentication = true; # лучше потом перейти на ключи
       };
     };
 

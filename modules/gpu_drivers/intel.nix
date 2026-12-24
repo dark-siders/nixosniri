@@ -5,10 +5,10 @@
   boot.kernelParams = [
     # Включаем HDMI-аудио в видеодрайвере Intel
     "i915.enable_audio=1"
-    
+
     # Использование SOF DSP для Dell 10th Gen
     "snd_intel_dspcfg.dsp_driver=3"
-    
+
     # Включаем Silent Stream для HDMI
     "snd_hda_codec_hdmi.enable_silent_stream=1"
   ];

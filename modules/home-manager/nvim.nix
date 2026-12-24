@@ -22,7 +22,7 @@
       pkgs.vimPlugins.bufferline-nvim
       pkgs.vimPlugins.nvim-web-devicons
       pkgs.vimPlugins.telescope-nvim
-  
+
       pkgs.vimPlugins.telescope-fzf-native-nvim
       pkgs.vimPlugins.neo-tree-nvim
       pkgs.vimPlugins.nui-nvim
@@ -50,7 +50,7 @@
       vim.opt.softtabstop = 4
       vim.opt.shiftwidth = 4
       vim.opt.expandtab = true
- 
+
       vim.opt.autoindent = true
       vim.opt.fileformat = "unix"
       vim.opt.smartindent = true
@@ -58,14 +58,14 @@
       vim.opt.splitright = true
       vim.opt.termguicolors = true
       vim.opt.clipboard = "unnamedplus"
-      
+
       vim.cmd("colorscheme gruvbox")
 
       -- 2. Горячие клавиши
       vim.g.mapleader = " "
       vim.keymap.set("n", "<leader>n", ":Neotree<CR>", { noremap = true })
       vim.keymap.set("i", "jj", "<Esc>", { noremap = true })
-      vim.keymap.set("n", ",<Space>", ":nohlsearch<CR>", { noremap = true })
+      vim.keymap.set("n", "jk", ":nohlsearch<CR>", { noremap = true })
       vim.keymap.set("n", "<leader>f", ":Telescope find_files<CR>", { noremap = true })
       vim.keymap.set("n", "<leader>fg", ":Telescope live_grep<CR>", { noremap = true })
       vim.keymap.set("n", "<leader>e", ":bn<CR>")
@@ -73,7 +73,7 @@
       vim.keymap.set("n", "<leader>x", ":bd<CR>")
       vim.keymap.set("n", "<leader>wh", ":wincmd h<CR>")
       vim.keymap.set("n", "<leader>wj", ":wincmd j<CR>")
-     
+
       vim.keymap.set("n", "<leader>wk", ":wincmd k<CR>")
       vim.keymap.set("n", "<leader>wl", ":wincmd l<CR>")
       vim.keymap.set("n", "<leader>mp", ":MarkdownPreviewToggle<CR>")
@@ -111,7 +111,7 @@
       require("nvim_comment").setup({ line_mapping = "<leader>cl", operator_mapping = "<leader>c" })
 
       -- 5. LSP Настройка (Новое Native API для Neovim 0.12+)
-      
+
       -- Назначаем глобальные бинды для LSP через стандартное событие LspAttach ядра
       vim.api.nvim_create_autocmd("LspAttach", {
         callback = function(args)
@@ -121,12 +121,20 @@
           vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
           vim.keymap.set("n", "<space>rn", vim.lsp.buf.rename, opts)
           vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+          if vim.bo[bufnr].filetype == "nix" then
+            vim.keymap.set("n", "<leader>nf", function()
+              local ok, err = pcall(vim.lsp.buf.format, { bufnr = bufnr, async = false })
+              if not ok then
+                vim.notify("Ошибка форматирования Nix: " .. tostring(err), vim.log.levels.ERROR, { title = "Nix" })
+              end
+            end, opts)
+          end
         end,
       })
 
       -- Получаем дефолтные реквесты от cmp_nvim_lsp
       local capabilities = require("cmp_nvim_lsp").default_capabilities()
- 
+
       -- Прописываем общие capabilities для абсолютно ВСЕХ серверов одной строкой
       vim.lsp.config("*", { capabilities = capabilities })
 
@@ -145,15 +153,15 @@
       })
 
       -- 7. Терминал и Настройки окружения
-      require("toggleterm").setup({ open_mapping = [[<c-\>]] })
-      
+      require("toggleterm").setup({ open_mapping = [[<leader>t]] })
+
       function _G.set_terminal_keymaps()
         local opts = {buffer = 0}
         vim.keymap.set('t', '<esc>', [[<C-\><C-n>]], opts)
         vim.keymap.set('t', 'jk', [[<C-\><C-n>]], opts)
       end
       vim.cmd('autocmd! TermOpen term://* lua set_terminal_keymaps()')
-      
+
       require("neo-tree").setup({})
 
       -- 8. Командная строка плашкой (как в LazyVim / noice.nvim)
@@ -189,6 +197,39 @@
           command_palette = true,        -- командная строка и автодополнение в одной плашке
           long_message_to_split = true,  -- длинные сообщения в отдельный сплит
         },
+      })
+
+      -- 9. Форматирование Nix через nixfmt (LSP nixd)
+      vim.lsp.config("nixd", {
+        settings = {
+          nixd = {
+            formatting = { command = { "nixfmt" } },
+          },
+        },
+      })
+      vim.lsp.enable("nixd")
+
+      -- 10. Уведомления об ошибках Nix после выхода из insert-режима
+      local function notify_nix_errors(bufnr)
+        local diags = vim.diagnostic.get(bufnr, { severity = vim.diagnostic.severity.ERROR })
+        if #diags == 0 then return end
+        local lines = {}
+        for _, d in ipairs(diags) do
+          lines[#lines + 1] = string.format("строка %d: %s", d.lnum + 1, d.message)
+        end
+        vim.notify(table.concat(lines, "\n"), vim.log.levels.ERROR, { title = "Nix" })
+      end
+
+      vim.api.nvim_create_autocmd("InsertLeave", {
+        pattern = "*.nix",
+        callback = function(args)
+          local bufnr = args.buf
+          vim.defer_fn(function()
+            if vim.api.nvim_buf_is_valid(bufnr) then
+              notify_nix_errors(bufnr)
+            end
+          end, 300)
+        end,
       })
     '';
   };

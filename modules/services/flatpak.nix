@@ -4,19 +4,22 @@
   services.flatpak = {
     enable = true;
     restartOnFailure = {
-    enable = true;
-    restartDelay = "60s";
-  };
+      enable = true;
+      restartDelay = "60s";
+    };
     # Репозитории
     remotes = [
-      { name = "flathub"; location = "https://dl.flathub.org/repo/flathub.flatpakrepo"; }
+      {
+        name = "flathub";
+        location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+      }
     ];
 
     # Список приложений
     packages = [
-     # "com.github.tchx84.Flatseal"
-          
-          ];
+      # "com.github.tchx84.Flatseal"
+
+    ];
 
     overrides = {
       # Глобальные настройки для ВСЕХ Flatpak
@@ -30,13 +33,12 @@
           ];
         };
         Environment = {
-          # Заставляем GTK внутри Flatpak брать стандартный движок Adwaita, 
+          # Заставляем GTK внутри Flatpak брать стандартный движок Adwaita,
           # чтобы он читал наш gtk.css, а не искал несуществующую тему Stylix
-          "GTK_THEME" = "Adwaita:dark"; 
+          "GTK_THEME" = "Adwaita:dark";
         };
       };
 
-     
     };
   };
 

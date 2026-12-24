@@ -1,4 +1,9 @@
-{ lib, inputs, portprotonEnable, ... }:
+{
+  lib,
+  inputs,
+  portprotonEnable,
+  ...
+}:
 
 # PortProtonQt из flake-входа (см. flake.nix)
 # Включается на хосте через meta.nix: portprotonEnable = true;
@@ -7,8 +12,7 @@
 #     --override-input portproton <путь-до-локальной-копии>
 
 {
-  environment.systemPackages =
-    lib.mkIf portprotonEnable [
-      inputs.portproton.packages.x86_64-linux.portprotonqt
-    ];
+  environment.systemPackages = lib.mkIf portprotonEnable [
+    inputs.portproton.packages.x86_64-linux.portprotonqt
+  ];
 }

@@ -1,7 +1,7 @@
-{config, pkgs, ...}:
+{ config, pkgs, ... }:
 {
 
-   # --- Управление раскладкой клавиатуры 
+  # --- Управление раскладкой клавиатуры
   services.xserver.xkb = {
     layout = "us,ru";
     variant = "";

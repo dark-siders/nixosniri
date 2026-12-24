@@ -15,7 +15,7 @@ in
         Абсолютный путь к клонированному репозиторию.
         Используется для mkOutOfStoreSymlink, что позволяет вручную редактировать конфигурации,
         сохраняя при этом Git в качестве источника истины.
-        '';
+      '';
     };
   };
 
@@ -39,8 +39,7 @@ in
     # GUI overrides (settings.toml) live in the repo as well; Noctalia
     # writes through the symlink.
     home.file.".local/state/noctalia/settings.toml".source =
-      config.lib.file.mkOutOfStoreSymlink
-        "${cfg.repoPath}/noctalia/.config/noctalia/.state/settings.toml";
+      config.lib.file.mkOutOfStoreSymlink "${cfg.repoPath}/noctalia/.config/noctalia/.state/settings.toml";
 
-     };
+  };
 }

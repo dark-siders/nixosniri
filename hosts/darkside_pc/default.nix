@@ -13,5 +13,5 @@
     ../../modules/optional/gaming.nix
     # ./modules/ollama.nix
   ];
-  my.autoLogin.enable = true;   # ← включаем автологин для себя
+  my.autoLogin.enable = true; # ← включаем автологин для себя
 }

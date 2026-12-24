@@ -13,9 +13,9 @@ in
   networking.networkmanager = {
     enable = true;
     # NixOS теперь требует добавлять оба плагина в этот список
-    plugins = [ 
-      networkmanagerL2TP 
-      pkgs.networkmanager-strongswan 
+    plugins = [
+      networkmanagerL2TP
+      pkgs.networkmanager-strongswan
     ];
   };
 

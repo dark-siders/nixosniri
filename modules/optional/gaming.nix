@@ -4,7 +4,11 @@
     enable = true;
     gamescopeSession.enable = true;
     package = pkgs.steam.override {
-      extraPkgs = pkgs: with pkgs; [ libdrm wayland ];
+      extraPkgs =
+        pkgs: with pkgs; [
+          libdrm
+          wayland
+        ];
     };
   };
 

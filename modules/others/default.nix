@@ -6,5 +6,5 @@
     ./xbox.nix
     ./portproton.nix
     ./winbox.nix
-    ];
+  ];
 }

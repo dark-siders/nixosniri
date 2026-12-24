@@ -37,89 +37,125 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-
-nothing-x.url = "git+https://altlinux.space/dark-siders/Nothing-X-Noctalia.git";
-
-
+    nothing-x.url = "git+https://altlinux.space/dark-siders/Nothing-X-Noctalia.git";
 
   };
 
-  outputs = { self, nixpkgs, home-manager, stylix, nothing-x, nix-flatpak, portproton, keyboard-center, ... }@inputs:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      stylix,
+      nothing-x,
+      nix-flatpak,
+      portproton,
+      keyboard-center,
+      ...
+    }@inputs:
 
-  let
-    lib = nixpkgs.lib;
+    let
+      lib = nixpkgs.lib;
 
-    # ── автообнаружение хостов ──
-    hostEntries = builtins.readDir ./hosts;
+      # ── автообнаружение хостов ──
+      hostEntries = builtins.readDir ./hosts;
 
-    # игнорируем служебные папки, если появятся
-    ignoredHosts = [ "common" "generated" ];
+      # игнорируем служебные папки, если появятся
+      ignoredHosts = [
+        "common"
+        "generated"
+      ];
 
-    hostNames = lib.filter (name:
-      hostEntries.${name} == "directory"
-      && !(lib.elem name ignoredHosts)
-      && builtins.pathExists ./hosts/${name}/meta.nix
-    ) (builtins.attrNames hostEntries);
+      hostNames = lib.filter (
+        name:
+        hostEntries.${name} == "directory"
+        && !(lib.elem name ignoredHosts)
+        && builtins.pathExists ./hosts/${name}/meta.nix
+      ) (builtins.attrNames hostEntries);
 
-    getMeta = name: import ./hosts/${name}/meta.nix;
+      getMeta = name: import ./hosts/${name}/meta.nix;
 
-    mkHost = name:
-      let
-        meta = getMeta name;
+      mkHost =
+        name:
+        let
+          meta = getMeta name;
 
-        username         = meta.userName or "darkside";
-        hostname         = meta.hostName or name;
-        diskEnable       = meta.diskEnable or true;
-        gpuType          = meta.gpuType or "amd";
-        role             = meta.role or "desktop";
-        timeZone         = meta.timeZone or "Europe/Moscow";
-        defaultLocale    = meta.defaultLocale or "ru_RU.UTF-8";
-        system           = meta.system or "x86_64-linux";
-        gitName          = meta.gitName or "user";
-        gitEmail         = meta.gitEmail or "user@test.com";
-        portprotonEnable = meta.portprotonEnable or false;
+          username = meta.userName or "darkside";
+          hostname = meta.hostName or name;
+          diskEnable = meta.diskEnable or true;
+          gpuType = meta.gpuType or "amd";
+          role = meta.role or "desktop";
+          timeZone = meta.timeZone or "Europe/Moscow";
+          defaultLocale = meta.defaultLocale or "ru_RU.UTF-8";
+          system = meta.system or "x86_64-linux";
+          gitName = meta.gitName or "user";
+          gitEmail = meta.gitEmail or "user@test.com";
+          portprotonEnable = meta.portprotonEnable or false;
 
-        # Инициализируем unstable-пакеты под систему хоста
-        pkgs-unstable = import inputs.nixpkgs-unstable {
+          # Инициализируем unstable-пакеты под систему хоста
+          pkgs-unstable = import inputs.nixpkgs-unstable {
+            inherit system;
+            config.allowUnfree = true;
+          };
+        in
+        nixpkgs.lib.nixosSystem {
           inherit system;
-          config.allowUnfree = true;
+
+          specialArgs = {
+            inherit
+              inputs
+              username
+              gpuType
+              role
+              timeZone
+              defaultLocale
+              portprotonEnable
+              pkgs-unstable
+              ;
+          };
+
+          modules = [
+            # host-specific (hardware, disk, gaming...)
+            ./hosts/${name}
+
+            # общие
+            ./configuration.nix
+            ./modules/gpu_drivers # ← выбор GPU по gpuType
+
+            nix-flatpak.nixosModules.nix-flatpak
+            home-manager.nixosModules.home-manager
+            stylix.nixosModules.stylix
+            keyboard-center.nixosModules.default
+
+            {
+              my.disk.enable = diskEnable;
+              networking.hostName = hostname;
+
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = {
+                  inherit
+                    username
+                    inputs
+                    timeZone
+                    defaultLocale
+                    role
+                    gitName
+                    gitEmail
+                    pkgs-unstable
+                    ;
+                };
+                users.${username} = import ./home.nix;
+              };
+            }
+          ];
         };
-      in
-      nixpkgs.lib.nixosSystem {
-        inherit system;
+    in
+    {
+      nixosConfigurations = lib.genAttrs hostNames mkHost;
 
-        specialArgs = {
-          inherit inputs username gpuType role timeZone defaultLocale portprotonEnable pkgs-unstable;
-        };
-
-        modules = [
-          # host-specific (hardware, disk, gaming...)
-          ./hosts/${name}
-
-          # общие
-          ./configuration.nix
-          ./modules/gpu_drivers          # ← выбор GPU по gpuType
-
-          nix-flatpak.nixosModules.nix-flatpak
-          home-manager.nixosModules.home-manager
-          stylix.nixosModules.stylix
-          keyboard-center.nixosModules.default
-
-          {
-            my.disk.enable = diskEnable;
-            networking.hostName = hostname;
-
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              extraSpecialArgs = { inherit username inputs timeZone defaultLocale role gitName gitEmail pkgs-unstable; };
-              users.${username} = import ./home.nix;
-            };
-          }
-        ];
-      };
-  in
-  {
-    nixosConfigurations = lib.genAttrs hostNames mkHost;
-  };
+      # --- форматирование всех .nix файлов проекта через официальный nixfmt ---
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+    };
 }

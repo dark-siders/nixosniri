@@ -1,12 +1,12 @@
-{config, pkgs, ...}:
+{ config, pkgs, ... }:
 
 {
-	fonts.packages = with pkgs; [
-  	noto-fonts-cjk-sans
+  fonts.packages = with pkgs; [
+    noto-fonts-cjk-sans
     font-awesome
-	powerline-fonts
-   	powerline-symbols
-	jetbrains-mono
+    powerline-fonts
+    powerline-symbols
+    jetbrains-mono
     nerd-fonts.jetbrains-mono
     iosevka
     noto-fonts
@@ -14,8 +14,6 @@
     nerd-fonts.symbols-only
     liberation_ttf
     dejavu_fonts
-	];
+  ];
 
- }
-
-
+}

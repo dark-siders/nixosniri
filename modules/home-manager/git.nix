@@ -1,16 +1,20 @@
-{ pkgs, gitName ? "user", gitEmail ? "user@test.com", ... }:
+{
+  pkgs,
+  gitName ? "user",
+  gitEmail ? "user@test.com",
+  ...
+}:
 
 {
 
-programs.git = {
+  programs.git = {
     enable = true;
     settings = {
-        user.name = gitName;
-        user.email = gitEmail;
-        init.defaultBranch = "main";
+      user.name = gitName;
+      user.email = gitEmail;
+      init.defaultBranch = "main";
     };
 
   };
 
- }
-
+}
