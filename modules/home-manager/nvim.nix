@@ -34,6 +34,8 @@
       pkgs.vimPlugins.markdown-preview-nvim
       pkgs.vimPlugins.mason-nvim
       pkgs.vimPlugins.lsp-progress-nvim
+      pkgs.vimPlugins.nvim-notify
+      pkgs.vimPlugins.noice-nvim
     ];
     initLua = ''
       -- 1. Базовые настройки
@@ -153,6 +155,41 @@
       vim.cmd('autocmd! TermOpen term://* lua set_terminal_keymaps()')
       
       require("neo-tree").setup({})
+
+      -- 8. Командная строка плашкой (как в LazyVim / noice.nvim)
+      require("notify").setup({
+        background_colour = "#1d2021", -- под фон Gruvbox
+        stages = "fade",
+        timeout = 2500,
+      })
+
+      require("noice").setup({
+        lsp = {
+          override = {
+            ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
+            ["vim.lsp.util.stylize_markdown"] = true,
+            ["cmp.entry.get_documentation"] = true,
+          },
+        },
+        routes = {
+          {
+            filter = {
+              event = "msg_show",
+              any = {
+                { find = "%d+L, %d+B" },
+                { find = "; after #%d+" },
+                { find = "; before #%d+" },
+              },
+            },
+            view = "mini",
+          },
+        },
+        presets = {
+          bottom_search = true,          -- поиск / и ? оставляем внизу
+          command_palette = true,        -- командная строка и автодополнение в одной плашке
+          long_message_to_split = true,  -- длинные сообщения в отдельный сплит
+        },
+      })
     '';
   };
 }
