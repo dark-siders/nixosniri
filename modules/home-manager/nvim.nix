@@ -62,8 +62,7 @@
       -- 2. Горячие клавиши
       vim.g.mapleader = " "
       vim.keymap.set("n", "<leader>n", ":Neotree<CR>", { noremap = true })
- 
-      vim.keymap.set("i", "jk", "<Esc>", { noremap = true })
+      vim.keymap.set("i", "jj", "<Esc>", { noremap = true })
       vim.keymap.set("n", ",<Space>", ":nohlsearch<CR>", { noremap = true })
       vim.keymap.set("n", "<leader>f", ":Telescope find_files<CR>", { noremap = true })
       vim.keymap.set("n", "<leader>fg", ":Telescope live_grep<CR>", { noremap = true })
