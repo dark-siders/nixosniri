@@ -26,7 +26,6 @@
       pkgs.vimPlugins.telescope-fzf-native-nvim
       pkgs.vimPlugins.neo-tree-nvim
       pkgs.vimPlugins.nui-nvim
-      pkgs.vimPlugins.fzf-lua
       pkgs.vimPlugins.nvim-autopairs
       pkgs.vimPlugins.nvim-comment
       pkgs.vimPlugins.toggleterm-nvim
@@ -36,6 +35,7 @@
       pkgs.vimPlugins.lsp-progress-nvim
       pkgs.vimPlugins.nvim-notify
       pkgs.vimPlugins.noice-nvim
+      pkgs.vimPlugins.which-key-nvim
     ];
     initLua = ''
       -- 1. Базовые настройки
@@ -63,22 +63,28 @@
 
       vim.cmd("colorscheme gruvbox")
 
-      -- 2. Горячие клавиши
+      -- 2. Горячие клавиши (описания подхватывает which-key)
       vim.g.mapleader = " "
-      vim.keymap.set("n", "<leader>n", ":Neotree<CR>", { noremap = true })
-      vim.keymap.set("i", "jj", "<Esc>", { noremap = true })
-      vim.keymap.set("n", "jk", ":nohlsearch<CR>", { noremap = true })
-      vim.keymap.set("n", "<leader>f", ":Telescope find_files<CR>", { noremap = true })
-      vim.keymap.set("n", "<leader>fg", ":Telescope live_grep<CR>", { noremap = true })
-      vim.keymap.set("n", "<leader>e", ":bn<CR>")
-      vim.keymap.set("n", "<leader>w", ":bp<CR>")
-      vim.keymap.set("n", "<leader>x", ":bd<CR>")
-      vim.keymap.set("n", "<leader>wh", ":wincmd h<CR>")
-      vim.keymap.set("n", "<leader>wj", ":wincmd j<CR>")
+      require("which-key").setup({})
+      require("which-key").add({
+        { "<leader>m", group = "Markdown" },
+        { "<leader>r", group = "LSP" },
+      })
 
-      vim.keymap.set("n", "<leader>wk", ":wincmd k<CR>")
-      vim.keymap.set("n", "<leader>wl", ":wincmd l<CR>")
-      vim.keymap.set("n", "<leader>mp", ":MarkdownPreviewToggle<CR>")
+      vim.keymap.set("n", "<leader>b", function() require("which-key").show({ keys = "<leader>" }) end, { noremap = true, desc = "Показать бинды с лидером" })
+      vim.keymap.set("n", "<leader>n", ":Neotree<CR>", { noremap = true, desc = "Открыть Neotree" })
+      vim.keymap.set("i", "jj", "<Esc>", { noremap = true, desc = "Выйти из режима вставки" })
+      vim.keymap.set("n", "jk", ":nohlsearch<CR>", { noremap = true, desc = "Снять подсветку поиска" })
+      vim.keymap.set("n", "<leader>f", ":Telescope find_files<CR>", { noremap = true, desc = "Найти файлы" })
+      vim.keymap.set("n", "<leader>fg", ":Telescope live_grep<CR>", { noremap = true, desc = "Поиск по тексту в файлах" })
+      vim.keymap.set("n", "<leader>e", ":bn<CR>", { desc = "Следующий буфер" })
+      vim.keymap.set("n", "<leader>w", ":bp<CR>", { desc = "Предыдущий буфер" })
+      vim.keymap.set("n", "<leader>x", ":bd<CR>", { desc = "Закрыть буфер" })
+      vim.keymap.set("n", "<leader>wh", ":wincmd h<CR>", { desc = "Окно слева" })
+      vim.keymap.set("n", "<leader>wj", ":wincmd j<CR>", { desc = "Окно снизу" })
+      vim.keymap.set("n", "<leader>wk", ":wincmd k<CR>", { desc = "Окно сверху" })
+      vim.keymap.set("n", "<leader>wl", ":wincmd l<CR>", { desc = "Окно справа" })
+      vim.keymap.set("n", "<leader>mp", ":MarkdownPreviewToggle<CR>", { desc = "Предпросмотр Markdown" })
 
       -- 3. Настройка плагинов (Автопары, Буферы)
       require("nvim-autopairs").setup({})
@@ -111,6 +117,10 @@
       })
 
       require("nvim_comment").setup({ line_mapping = "<leader>cl", operator_mapping = "<leader>c" })
+      require("which-key").add({
+        { "<leader>cl", desc = "Закомментировать строку" },
+        { "<leader>c", desc = "Комментировать движение/выделение" },
+      })
 
       -- 5. LSP Настройка (Новое Native API для Neovim 0.12+)
 
@@ -118,18 +128,20 @@
       vim.api.nvim_create_autocmd("LspAttach", {
         callback = function(args)
           local bufnr = args.buf
-          local opts = { buffer = bufnr, noremap = true, silent = true }
-          vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
-          vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
-          vim.keymap.set("n", "<space>rn", vim.lsp.buf.rename, opts)
-          vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+          local function lsp_opts(desc)
+            return { buffer = bufnr, noremap = true, silent = true, desc = desc }
+          end
+          vim.keymap.set("n", "gd", vim.lsp.buf.definition, lsp_opts("Переход к определению"))
+          vim.keymap.set("n", "K", vim.lsp.buf.hover, lsp_opts("Подсказка по символу"))
+          vim.keymap.set("n", "<space>rn", vim.lsp.buf.rename, lsp_opts("Переименовать символ"))
+          vim.keymap.set("n", "gr", vim.lsp.buf.references, lsp_opts("Ссылки на символ"))
           if vim.bo[bufnr].filetype == "nix" then
             vim.keymap.set("n", "<leader>nf", function()
               local ok, err = pcall(vim.lsp.buf.format, { bufnr = bufnr, async = false })
               if not ok then
                 vim.notify("Ошибка форматирования Nix: " .. tostring(err), vim.log.levels.ERROR, { title = "Nix" })
               end
-            end, opts)
+            end, lsp_opts("Форматировать Nix (nixfmt)"))
           end
         end,
       })
@@ -156,11 +168,13 @@
 
       -- 7. Терминал и Настройки окружения
       require("toggleterm").setup({ open_mapping = [[<leader>t]] })
+      require("which-key").add({
+        { "<leader>t", desc = "Открыть/скрыть терминал" },
+      })
 
       function _G.set_terminal_keymaps()
-        local opts = {buffer = 0}
-        vim.keymap.set('t', '<esc>', [[<C-\><C-n>]], opts)
-        vim.keymap.set('t', 'jk', [[<C-\><C-n>]], opts)
+        vim.keymap.set('t', '<esc>', [[<C-\><C-n>]], { buffer = 0, desc = "Выйти из терминала" })
+        vim.keymap.set('t', 'jk', [[<C-\><C-n>]], { buffer = 0, desc = "Выйти из терминала" })
       end
       vim.cmd('autocmd! TermOpen term://* lua set_terminal_keymaps()')
 
